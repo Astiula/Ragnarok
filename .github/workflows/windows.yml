@@ -20,9 +20,9 @@ jobs:
           godot --headless --path . --editor --quit
       - name: Zbuduj plik EXE
         run: |
-          godot --headless --path . --export-release "Windows Desktop" build/Bogowie-Wikingow.exe
-          test -s build/Bogowie-Wikingow.exe
+          godot --headless --path . --export-release "Windows Desktop" build/Viking-Gods.exe
+          test -s build/Viking-Gods.exe
       - uses: actions/upload-artifact@v4
         with:
-          name: Bogowie-Wikingow-Windows
-          path: build/Bogowie-Wikingow.exe
+          name: Viking-Gods-Windows
+          path: build/Viking-Gods.exe
