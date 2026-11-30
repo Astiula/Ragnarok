@@ -14,6 +14,8 @@ var current_side := 0
 var chosen := -1
 var turn_number := 1
 var game_over := false
+var battle_active := false
+const BattleView = preload("res://scripts/battle_view.gd")
 var log_lines: Array[String] = []
 var button_end: Button
 var button_new: Button
@@ -169,6 +171,8 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
     return result
 
 func _input(event: InputEvent) -> void:
+    if battle_active:
+        return
     if event is InputEventMouseMotion:
         hover_hex = _hex_at(event.position)
         queue_redraw()
@@ -206,6 +210,11 @@ func _combat(attacker: int, defender: int) -> void:
     var d: Dictionary = pieces[defender]
     var roll := randi_range(1, 6)
     var score := int(a.power) - int(d.power) + roll
+    battle_active = true
+    var battle := BattleView.new()
+    add_child(battle)
+    battle.finished.connect(func(): battle_active = false)
+    battle.play(a, d, score >= 5)
     # TYMCZASOWA tabela: NIE jest to wynik z TSR.
     if score >= 5:
         _add_log("%s pokonuje %s (k%d, suma %d)" % [a.label, d.label, roll, score])
