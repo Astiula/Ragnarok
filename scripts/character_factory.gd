@@ -1,0 +1,99 @@
+extends Node3D
+## Procedural low-poly character prototypes; no external assets.
+static func material(color: Color, metal: float = 0.0) -> StandardMaterial3D:
+    var m := StandardMaterial3D.new()
+    m.albedo_color = color
+    m.metallic = metal
+    m.roughness = 0.65
+    return m
+
+static func part(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, metal: float = 0.0) -> MeshInstance3D:
+    var n := MeshInstance3D.new()
+    n.mesh = mesh
+    n.material_override = material(color, metal)
+    parent.add_child(n)
+    n.position = pos
+    return n
+
+static func sphere(parent: Node3D, pos: Vector3, scale_value: Vector3, color: Color) -> MeshInstance3D:
+    var mesh := SphereMesh.new()
+    var n := part(parent, mesh, pos, color)
+    n.scale = scale_value
+    return n
+
+static func box(parent: Node3D, pos: Vector3, dimensions: Vector3, color: Color, metal: float = 0.0) -> MeshInstance3D:
+    var mesh := BoxMesh.new()
+    mesh.size = dimensions
+    return part(parent, mesh, pos, color, metal)
+
+static func cylinder(parent: Node3D, pos: Vector3, radius: float, height: float, color: Color) -> MeshInstance3D:
+    var mesh := CylinderMesh.new()
+    mesh.top_radius = radius
+    mesh.bottom_radius = radius
+    mesh.height = height
+    return part(parent, mesh, pos, color)
+
+static func make_character(label: String, team: int) -> Node3D:
+    var root := Node3D.new()
+    root.name = "Character"
+    var blue := Color("#315e89")
+    var gold := Color("#a97a32")
+    var faction := blue if team == 0 else gold
+    if team == 2:
+        faction = Color("#59446b")
+    var steel := Color("#8d9ba4")
+    var skin := Color("#c59b7b")
+    var leather := Color("#48352b")
+    cylinder(root, Vector3(0, 0.08, 0), 0.75, 0.16, faction)
+    if label in ["Fenris", "Garm", "Freke/Gere"]:
+        var fur := Color("#4c5059") if label != "Garm" else Color("#382b29")
+        sphere(root, Vector3(0, 0.85, 0), Vector3(0.8, 0.8, 1.65), fur)
+        sphere(root, Vector3(0, 1.2, -0.75), Vector3(0.65, 0.7, 0.65), fur)
+        box(root, Vector3(0, 1.1, -1.12), Vector3(0.35, 0.28, 0.5), fur)
+        for x in [-0.28, 0.28]:
+            for z in [-0.55, 0.55]:
+                cylinder(root, Vector3(x, 0.45, z), 0.11, 0.65, fur)
+            var ear := CylinderMesh.new()
+            ear.top_radius = 0.0
+            ear.bottom_radius = 0.13
+            ear.height = 0.35
+            part(root, ear, Vector3(x * 0.65, 1.62, -0.72), fur)
+        return root
+    if label == "Yggdrasill":
+        cylinder(root, Vector3(0, 1.1, 0), 0.22, 2.0, leather)
+        for i in range(7):
+            var a := float(i) * TAU / 7.0
+            sphere(root, Vector3(cos(a)*0.55, 2.1 + 0.2*sin(a*3), sin(a)*0.55), Vector3(0.95, 1.1, 0.95), Color("#47723c"))
+        return root
+    var body := Node3D.new()
+    body.name = "Body"
+    root.add_child(body)
+    for x in [-0.21, 0.21]:
+        cylinder(body, Vector3(x, 0.57, 0), 0.15, 0.82, leather)
+        box(body, Vector3(x, 0.23, -0.12), Vector3(0.32, 0.24, 0.52), leather)
+    sphere(body, Vector3(0, 1.25, 0), Vector3(0.9, 1.05, 0.55), faction)
+    box(body, Vector3(0, 0.97, 0), Vector3(0.77, 0.15, 0.56), leather)
+    sphere(body, Vector3(0, 1.99, 0), Vector3(0.47, 0.57, 0.46), skin)
+    sphere(body, Vector3(0, 2.15, 0.03), Vector3(0.54, 0.35, 0.53), steel)
+    if label in ["Odin", "Thor", "Dwalin"]:
+        sphere(body, Vector3(0, 1.78, -0.18), Vector3(0.37, 0.45, 0.25), Color("#a86a3c") if label == "Thor" else Color("#a9a5a0"))
+    for x in [-0.52, 0.52]:
+        sphere(body, Vector3(x, 1.53, 0), Vector3(0.42, 0.4, 0.45), steel)
+        cylinder(body, Vector3(x, 1.19, 0), 0.13, 0.55, faction)
+        sphere(body, Vector3(x, 0.94, 0), Vector3(0.24, 0.24, 0.24), skin)
+    var weapon := Node3D.new()
+    weapon.name = "Weapon"
+    body.add_child(weapon)
+    weapon.position = Vector3(0.52, 0.95, 0)
+    cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
+    if label == "Thor":
+        box(weapon, Vector3(0, 1.03, 0), Vector3(0.55, 0.32, 0.35), steel, 0.8)
+    else:
+        box(weapon, Vector3(0, 1.02, 0), Vector3(0.13, 0.8, 0.055), steel, 0.8)
+    var shield := cylinder(body, Vector3(-0.53, 1.1, -0.26), 0.37, 0.09, faction)
+    shield.rotation.x = PI / 2.0
+    if label.contains("gigant"):
+        body.scale = Vector3(1.35, 1.45, 1.35)
+    if label == "Dwalin":
+        body.scale = Vector3(1.1, 0.75, 1.1)
+    return root
