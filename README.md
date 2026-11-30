@@ -1,4 +1,4 @@
-# Bogowie Wikingów — Remake
+# Viking Gods — Remake
 
 **Stan: grywalny prototyp mechaniki, a NIE zweryfikowana adaptacja 1:1 zasad Viking Gods (TSR 1982).**
 
@@ -6,7 +6,7 @@ Godot 4.3, Windows i Linux. Dwóch graczy przy jednym komputerze. Plansza heksag
 
 ## Uruchamianie
 1. Otwórz projekt w Godot 4.3 i naciśnij F6/F5.
-2. Albo pobierz artefakt **Bogowie-Wikingow-Windows** z karty **Actions** po udanej kompilacji, rozpakuj ZIP i uruchom plik EXE.
+2. Albo pobierz artefakt **Viking-Gods-Windows** z karty **Actions** po udanej kompilacji, rozpakuj ZIP i uruchom plik EXE.
 
 ## Obsługa
 Kliknij własny żeton, a następnie zielony heks ruchu lub czerwony heks ataku. Przycisk **Koniec tury** zmienia aktywnego gracza. **Nowa gra**, **Zapisz** i **Wczytaj** są po prawej stronie planszy.
