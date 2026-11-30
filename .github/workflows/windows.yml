@@ -1,0 +1,28 @@
+name: Windows EXE
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Przygotuj eksport
+        run: |
+          mkdir -p ~/.local/share/godot/export_templates
+          cp -r /root/.local/share/godot/export_templates/4.3.stable ~/.local/share/godot/export_templates/ || true
+          mkdir -p build
+          godot --headless --path . --editor --quit
+      - name: Zbuduj plik EXE
+        run: |
+          godot --headless --path . --export-release "Windows Desktop" build/Bogowie-Wikingow.exe
+          test -s build/Bogowie-Wikingow.exe
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bogowie-Wikingow-Windows
+          path: build/Bogowie-Wikingow.exe
