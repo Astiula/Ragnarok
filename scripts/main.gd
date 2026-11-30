@@ -2,10 +2,10 @@ extends Control
 ## Grywalny prototyp. Reguly walki i rozmieszczenie SA TYMCZASOWE.
 const COLS := 16
 const ROWS := 11
-const RADIUS := 33.0
-const DX := 57.16
-const DY := 49.5
-const ORIGIN := Vector2(70, 116)
+const RADIUS := 36.0
+const DX := 62.35
+const DY := 54.0
+const ORIGIN := Vector2(42, 116)
 const BLUE := Color("#6ab9e8")
 const GOLD := Color("#f0be59")
 const DARK := Color("#07121e")
@@ -36,7 +36,7 @@ func _setup_controls() -> void:
     stack.add_theme_constant_override("separation", 13)
     panel.add_child(stack)
     var title := Label.new()
-    title.text = "BOGOWIE WIKINGOW"
+    title.text = "VIKING GODS"
     title.add_theme_font_size_override("font_size", 25)
     stack.add_child(title)
     var subtitle := Label.new()
@@ -54,6 +54,10 @@ func _setup_controls() -> void:
     button_save.pressed.connect(save_game)
     button_load = _new_button(stack, "Wczytaj gre")
     button_load.pressed.connect(load_game)
+    var combat_help := _new_button(stack, "Tabela walki")
+    combat_help.tooltip_text = "Tabela prototypu (nie TSR)\nK6 + sila ataku - sila obrony >= 5: obronca pokonany.\nPonizej 5: atak odparty."
+    var terrain_help := _new_button(stack, "Legenda")
+    terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: most\nNiebieskie zetony: Odin\nZlote zetony: Loki"
     var note := Label.new()
     note.text = "KLIKNIJ ZETON, POTEM HEKS.\nZielony = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nWalka i teren: PROWIZORYCZNE.\nBez AI i bez pelnych zasad TSR."
     note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -289,7 +293,7 @@ func load_game() -> void:
 
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
-    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "BOGOWIE WIKINGOW  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
+    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
     draw_string(ThemeDB.fallback_font, Vector2(47, 82), "Prototyp gry dla dwoch osob — zasady w trakcie rekonstrukcji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
         for col in range(COLS):
@@ -343,7 +347,7 @@ func _draw() -> void:
             draw_line(location + Vector2(-16, -16), location + Vector2(16, 16), Color(0.8, 0.8, 0.8, 0.65), 2)
     if hover_hex.x >= 0:
         draw_arc(_center(hover_hex), 30, 0, TAU, 40, Color(1, 1, 1, 0.35), 2)
-    draw_rect(Rect2(24, 710, 987, 154), Color("#152235"), true)
+    draw_rect(Rect2(24, 704, 1000, 170), Color("#152235"), true)
     draw_string(ThemeDB.fallback_font, Vector2(40, 740), "DZIENNIK ROZGRYWKI", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#e8cb85"))
     for n in range(log_lines.size()):
         draw_string(ThemeDB.fallback_font, Vector2(45, 767 + 19 * n), log_lines[n], HORIZONTAL_ALIGNMENT_LEFT, 940, 14, Color("#dce4ef"))
