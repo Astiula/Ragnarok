@@ -4,7 +4,6 @@ const HEADINGS = ["GINNUNGAGAP","NARODZINY YMIRA","STWORZENIE ŚWIATA","ASGARD",
 const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
 const Factory = preload("res://scripts/character_factory.gd")
 var narration: AudioStreamPlayer
-var video: VideoStreamPlayer
 var page := 0
 var elapsed := 0.0
 var stage: Node3D
@@ -26,11 +25,6 @@ func _ready() -> void:
     view.add_child(vp)
     stage = Node3D.new()
     vp.add_child(stage)
-    video = VideoStreamPlayer.new()
-    add_child(video)
-    video.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-    video.expand = true
-    video.hide()
     narration = AudioStreamPlayer.new()
     add_child(narration)
     var overlay := ColorRect.new()
@@ -78,17 +72,10 @@ func _scene() -> void:
     heading.text = HEADINGS[page]
     caption.text = PAGES[page]
     narration.stop()
-    video.stop()
-    video.hide()
     var base := "res://assets/packs/default/intro/scene_%02d" % (page+1)
     if ResourceLoader.exists(base+".ogg"):
         narration.stream = load(base+".ogg") as AudioStream
         narration.play()
-    if ResourceLoader.exists(base+".ogv"):
-        video.stream = load(base+".ogv") as VideoStream
-        if video.stream != null:
-            video.show()
-            video.play()
     camera = Camera3D.new()
     stage.add_child(camera)
     camera.current = true
@@ -165,7 +152,7 @@ func _process(delta: float) -> void:
             actor.scale = Vector3.ONE*clampf(elapsed*0.35,0.05,2.0)
         elif page == 5:
             actor.position.x = move_toward(actor.position.x,0,delta*0.35)
-    if elapsed >= TIMES[page] and not narration.playing and not video.is_playing():
+    if elapsed >= TIMES[page] and not narration.playing:
         page += 1
         if page >= PAGES.size():
             set_process(false)
