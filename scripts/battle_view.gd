@@ -1,6 +1,7 @@
 extends Control
 signal finished
 const Factory = preload("res://scripts/character_factory.gd")
+const Audio = preload("res://scripts/audio_factory.gd")
 var closed := false
 func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -24,6 +25,10 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     cam.position = Vector3(0,4.4,8)
     cam.look_at(Vector3(0,1.3,0))
     cam.current = true
+    cam.make_current()
+    var listener := AudioListener3D.new()
+    cam.add_child(listener)
+    listener.make_current()
     var settings: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://settings/defaults.json"))
     if settings.get("battle_view", "fpp") == "fpp":
         cam.position = Vector3(-2.0, 1.8, 0.0)
@@ -38,7 +43,23 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     fill.position = Vector3(0,4,3)
     fill.omni_range = 15
     fill.light_energy = 2
-    Factory.box(world, Vector3(0,-0.2,0), Vector3(18,0.4,14), Color("#655d4d"))
+    var terrain: String = str(a.get("terrain","rownina"))
+    var ground := Color("#655d4d")
+    match terrain:
+        "las": ground = Color("#354c30")
+        "lodowiec": ground = Color("#b4dce8")
+        "rzeka": ground = Color("#456e86")
+        "wzgorza": ground = Color("#82745a")
+        "most": ground = Color("#987248")
+    Factory.box(world, Vector3(0,-0.2,0), Vector3(18,0.4,14), ground)
+    for i in range(12):
+        var x := -7.0 + float(i%6)*2.8
+        var z := -4.0 if i<6 else 4.0
+        if terrain == "las":
+            Factory.box(world,Vector3(x,1.5,z),Vector3(0.35,3,0.35),Color("#49382a"))
+            Factory.box(world,Vector3(x,3,z),Vector3(1.7,2,1.7),Color("#28452e"))
+        elif terrain in ["lodowiec","wzgorza"]:
+            Factory.box(world,Vector3(x,0.35,z),Vector3(1.5,0.7,1.5),ground.lightened(0.15))
     var left: Node3D = Factory.make_character(str(a.label), int(a.team))
     var right: Node3D = Factory.make_character(str(d.label), int(d.team))
     world.add_child(left)
@@ -59,7 +80,19 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     add_child(skip)
     skip.pressed.connect(_finish)
     var t := create_tween()
+    if settings.get("battle_view","fpp") == "fpp":
+        left.position.x = -4.0
+        left.visible = false
+        cam.position = Vector3(-4,1.8,0)
+        cam.look_at(Vector3(2,1.4,0))
+        for i in range(4):
+            t.tween_callback(func(): Audio.spatial(world,"step",cam.position-Vector3(0,1.5,0)))
+            t.tween_property(cam,"position",Vector3(-4.0+float(i+1)*0.5,1.8+0.04*(-1 if i%2==0 else 1),0),0.32)
+        t.tween_callback(func(): left.position.x = -2; left.visible = true)
+        var target := Transform3D(Basis.IDENTITY,Vector3(-5,5,6)).looking_at(Vector3(0,1.1,0))
+        t.tween_property(cam,"transform",target,1.2).set_trans(Tween.TRANS_SINE)
     t.tween_property(left,"position:x",-0.65,0.65)
+    t.tween_callback(func(): Audio.spatial(world,"impact",Vector3(0,1,0)))
     t.tween_property(left,"rotation:z",-0.22,0.18)
     t.tween_property(left,"rotation:z",0.0,0.22)
     if settings.get("camera_shake", true) and str(a.label) == "Thor":
