@@ -2,6 +2,7 @@ extends Control
 signal finished
 const Factory = preload("res://scripts/character_factory.gd")
 const Audio = preload("res://scripts/audio_factory.gd")
+const FX = preload("res://scripts/cinematic_fx.gd")
 var closed := false
 func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -60,10 +61,14 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
             Factory.box(world,Vector3(x,3,z),Vector3(1.7,2,1.7),Color("#28452e"))
         elif terrain in ["lodowiec","wzgorza"]:
             Factory.box(world,Vector3(x,0.35,z),Vector3(1.5,0.7,1.5),ground.lightened(0.15))
+    if terrain == "lodowiec":
+        FX.atmosphere(world,"snow")
     var left: Node3D = Factory.make_character(str(a.label), int(a.team))
     var right: Node3D = Factory.make_character(str(d.label), int(d.team))
     world.add_child(left)
     world.add_child(right)
+    FX.animate(left,["idle","Idle"])
+    FX.animate(right,["idle","Idle"])
     left.position.x = -2
     right.position.x = 2
     left.rotation.y = -PI/2
@@ -123,7 +128,9 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
         t.tween_callback(func(): left.position.x = -2; left.visible = true)
         var target := Transform3D(Basis.IDENTITY,Vector3(-6,6,6)).looking_at(Vector3(0,1.1,0))
         t.tween_property(cam,"transform",target,1.2).set_trans(Tween.TRANS_SINE)
+    t.tween_callback(func(): FX.animate(left,["walk","Walk"]))
     t.tween_property(left,"position:x",-0.65,0.65)
+    t.tween_callback(func(): FX.animate(left,["attack","Attack"]))
     t.tween_callback(func(): Audio.spatial(world,"impact",Vector3(0,1,0)))
     t.tween_property(left,"rotation:z",-0.22,0.18)
     t.tween_property(left,"rotation:z",0.0,0.22)
