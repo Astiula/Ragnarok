@@ -326,6 +326,8 @@ func _combat(attacker: int, defender: int) -> void:
         battle.finished.connect(func(): battle_active = false)
         var visual_a := a.duplicate()
         visual_a["terrain"] = _terrain(_pos(a))
+        visual_a["roll"] = roll
+        visual_a["result"] = result
         battle.play(visual_a,d,result == "BP")
     match result:
         "BP": _remove_piece(d)
