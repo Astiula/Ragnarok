@@ -13,6 +13,8 @@ var pieces: Array[Dictionary] = []
 var current_side := 1
 var solo := true
 var difficulty := 1
+var free_disengage := true
+var disengage_picker: OptionButton
 var difficulty_picker: OptionButton
 var attack_phase := false
 var advanced := true
@@ -68,6 +70,11 @@ func _setup_controls() -> void:
         difficulty_picker.add_item(level)
     difficulty_picker.select(1)
     stack.add_child(difficulty_picker)
+    disengage_picker = OptionButton.new()
+    disengage_picker.add_item("Wycofanie: według trudności")
+    disengage_picker.add_item("Swobodne wycofanie")
+    disengage_picker.add_item("Oryginalna blokada ruchu")
+    stack.add_child(disengage_picker)
     rule_picker = OptionButton.new()
     rule_picker.add_item("Encore rozszerzone")
     rule_picker.add_item("Encore podstawowe")
@@ -100,6 +107,7 @@ func new_game() -> void:
     pieces.clear()
     solo = mode_picker.selected == 0
     difficulty = difficulty_picker.selected
+    free_disengage = disengage_picker.selected == 1 or (disengage_picker.selected == 0 and difficulty <= 1)
     advanced = rule_picker.selected == 0
     current_side = 1
     attack_phase = false
@@ -181,7 +189,7 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
     if attack_phase or p.acted or int(p.team) != current_side or p.label == "Yggdrasill":
         return result
     var start := Vector2i(int(p.q), int(p.r))
-    if _enemy_near(start, current_side):
+    if not free_disengage and _enemy_near(start, current_side):
         return result
     var frontier: Array[Vector2i] = [start]
     var costs := {start: 0}
@@ -403,7 +411,7 @@ func _refresh() -> void:
     queue_redraw()
 
 func save_game() -> void:
-    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "advanced": advanced, "attack_phase": attack_phase}
+    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase}
     var file := FileAccess.open("user://viking_save.json", FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
@@ -437,6 +445,8 @@ func load_game() -> void:
     solo = bool(parsed.get("solo",true))
     difficulty = clampi(int(parsed.get("difficulty",1)),0,3)
     difficulty_picker.select(difficulty)
+    free_disengage = bool(parsed.get("free_disengage",difficulty <= 1))
+    disengage_picker.select(clampi(int(parsed.get("disengage_option",0)),0,2))
     advanced = bool(parsed.get("advanced",true))
     attack_phase = bool(parsed.get("attack_phase",false))
     mode_picker.select(0 if solo else 1)
