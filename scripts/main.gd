@@ -38,6 +38,11 @@ var hover_hex := Vector2i(-1, -1)
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_PASS
     _setup_controls()
+    var music := AudioStreamPlayer.new()
+    add_child(music)
+    music.stream = preload("res://scripts/audio_factory.gd").sound("music")
+    music.volume_db = -14
+    music.play()
     new_game()
     var intro = preload("res://scripts/intro.gd").new()
     add_child(intro)
@@ -301,6 +306,11 @@ func _combat(attacker: int, defender: int) -> void:
     var a: Dictionary = pieces[attacker]
     var d: Dictionary = pieces[defender]
     var roll := randi_range(1,6)
+    var dice_audio := AudioStreamPlayer.new()
+    add_child(dice_audio)
+    dice_audio.stream = preload("res://scripts/audio_factory.gd").sound("dice")
+    dice_audio.finished.connect(dice_audio.queue_free)
+    dice_audio.play()
     var support: Array[String] = []
     for p in pieces:
         if p != a and p.team == a.team and _distance(_pos(p),_pos(a)) == 1:
@@ -314,7 +324,9 @@ func _combat(attacker: int, defender: int) -> void:
         var battle := BattleView.new()
         add_child(battle)
         battle.finished.connect(func(): battle_active = false)
-        battle.play(a,d,result == "BP")
+        var visual_a := a.duplicate()
+        visual_a["terrain"] = _terrain(_pos(a))
+        battle.play(visual_a,d,result == "BP")
     match result:
         "BP": _remove_piece(d)
         "AP": _remove_piece(a)
