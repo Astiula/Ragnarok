@@ -95,6 +95,23 @@ static func make_character(label: String, team: int) -> Node3D:
         sphere(body, Vector3(x, 1.53, 0), Vector3(0.42, 0.4, 0.45), steel)
         cylinder(body, Vector3(x, 1.19, 0), 0.13, 0.55, faction)
         sphere(body, Vector3(x, 0.94, 0), Vector3(0.24, 0.24, 0.24), skin)
+    var hair := Color("#a65b30") if label == "Thor" else Color("#504039")
+    if label == "Odin":
+        hair = Color("#b9b6ae")
+    for x in [-0.105,0.105]:
+        sphere(body,Vector3(x,2.025,-0.215),Vector3(0.095,0.045,0.035),Color("#dedbd2"))
+        sphere(body,Vector3(x,2.025,-0.235),Vector3(0.035,0.035,0.018),Color("#37444a"))
+        box(body,Vector3(x,2.075,-0.22),Vector3(0.13,0.025,0.035),hair)
+        sphere(body,Vector3(x*2.15,1.99,0),Vector3(0.09,0.17,0.11),skin)
+    sphere(body,Vector3(0,1.98,-0.245),Vector3(0.09,0.13,0.11),skin)
+    box(body,Vector3(0,1.91,-0.225),Vector3(0.12,0.022,0.025),Color("#754c42"))
+    for i in range(12):
+        var a := float(i)*TAU/12.0
+        sphere(body,Vector3(cos(a)*0.245,2.12,sin(a)*0.245),Vector3(0.075,0.075,0.075),gold)
+    for x in [-0.52,0.52]:
+        for i in range(3):
+            cylinder(body,Vector3(x,1.03+float(i)*0.09,0),0.145,0.055,steel)
+    box(body,Vector3(0,0.97,-0.30),Vector3(0.18,0.14,0.065),gold,0.8)
     var weapon := Node3D.new()
     weapon.name = "Weapon"
     body.add_child(weapon)
@@ -119,6 +136,10 @@ static func make_character(label: String, team: int) -> Node3D:
         box(weapon, Vector3(0, 1.02, 0), Vector3(0.13, 0.8, 0.055), steel, 0.8)
     var shield := cylinder(body, Vector3(-0.53, 1.1, -0.26), 0.37, 0.09, faction)
     shield.rotation.x = PI / 2.0
+    sphere(body,Vector3(-0.53,1.1,-0.34),Vector3(0.23,0.23,0.14),steel)
+    for i in range(16):
+        var a := float(i)*TAU/16.0
+        sphere(body,Vector3(-0.53+cos(a)*0.33,1.1+sin(a)*0.33,-0.32),Vector3(0.055,0.055,0.055),gold)
     for x in [-0.21,0.21]:
         for i in range(4):
             box(body,Vector3(x,0.38+float(i)*0.12,-0.135),Vector3(0.24,0.075,0.045),steel,0.65)
