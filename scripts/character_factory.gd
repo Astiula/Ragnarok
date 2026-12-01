@@ -62,6 +62,8 @@ static func cylinder(parent: Node3D, pos: Vector3, radius: float, height: float,
     return part(parent, mesh, pos, color)
 
 static func make_character(label: String, team: int) -> Node3D:
+    var aliases := {"Dvalin":"Dwalin","Yggdrasil":"Yggdrasill","Valkyries":"Walkirie","Einheriar":"Wojownicy","Fire Giants":"Plomienny gigant","Frost Giants":"Lodowy gigant","Thyrm":"Thrym","Forsetti":"Forseti"}
+    label = str(aliases.get(label,label))
     var custom: PackedScene = preload("res://scripts/asset_registry.gd").model("default", label.to_lower().replace("/", "_").replace(" ", "_"))
     if custom != null:
         var instance := custom.instantiate()
@@ -177,11 +179,29 @@ static func make_character(label: String, team: int) -> Node3D:
     if label in ["Odin","Loki","Hela","Heimdall"]:
         var cape := box(body,Vector3(0,1.13,0.31),Vector3(0.78,1.15,0.08),Color("#26232f") if label in ["Loki","Hela"] else faction)
         cape.rotation.x = -0.12
+    if label in ["Walkirie","Sif","Hela"]:
+        for side in [-1,1]:
+            sphere(body,Vector3(float(side)*0.20,1.88,0.12),Vector3(0.18,0.65,0.22),hair)
+    if label == "Uller":
+        for i in range(12):
+            var angle := -PI/2+float(i)*PI/11
+            sphere(weapon,Vector3(cos(angle)*0.28,sin(angle)*0.65+0.6,0),Vector3(0.08,0.15,0.08),leather)
+    if label in ["Loki","Hela"]:
+        for side in [-1,1]:
+            var horn := CylinderMesh.new()
+            horn.top_radius = 0.0
+            horn.bottom_radius = 0.08
+            horn.height = 0.42
+            var h := part(body,horn,Vector3(float(side)*0.19,2.38,0),gold,0.6)
+            h.rotation.z = float(side)*-0.35
     if label == "Odin":
         box(body,Vector3(-0.10,2.01,-0.225),Vector3(0.16,0.075,0.035),Color("#17171a"))
     if label in ["Surtur","Thrym","Thyrm","Ymir"]:
         body.scale = Vector3(1.45,1.65,1.45)
     if label.contains("gigant"):
+        var tint := Color("#a9d8e8") if label == "Lodowy gigant" else Color("#a84a26")
+        for side in [-1,1]:
+            sphere(body,Vector3(float(side)*0.52,1.53,0),Vector3(0.46,0.43,0.48),tint)
         body.scale = Vector3(1.35, 1.45, 1.35)
     if label == "Dwalin":
         body.scale = Vector3(1.1, 0.75, 1.1)
