@@ -12,6 +12,8 @@ const DARK := Color("#07121e")
 var pieces: Array[Dictionary] = []
 var current_side := 1
 var solo := true
+var difficulty := 1
+var difficulty_picker: OptionButton
 var attack_phase := false
 var advanced := true
 var ai_busy := false
@@ -61,6 +63,11 @@ func _setup_controls() -> void:
     mode_picker.add_item("1 gracz — Asgard kontra komputer")
     mode_picker.add_item("2 graczy — lokalnie")
     stack.add_child(mode_picker)
+    difficulty_picker = OptionButton.new()
+    for level in ["Łatwy", "Normalny", "Trudny", "Ekspert"]:
+        difficulty_picker.add_item(level)
+    difficulty_picker.select(1)
+    stack.add_child(difficulty_picker)
     rule_picker = OptionButton.new()
     rule_picker.add_item("Encore rozszerzone")
     rule_picker.add_item("Encore podstawowe")
@@ -92,6 +99,7 @@ func _new_button(parent: Node, title: String) -> Button:
 func new_game() -> void:
     pieces.clear()
     solo = mode_picker.selected == 0
+    difficulty = difficulty_picker.selected
     advanced = rule_picker.selected == 0
     current_side = 1
     attack_phase = false
@@ -351,14 +359,32 @@ func _process(_delta: float) -> void:
                 if d.label == "Yggdrasill":
                     goal = _pos(d)
             var best := _pos(p)
-            for cell in _movement_cells(idx):
-                if _distance(cell,goal) < _distance(best,goal):
-                    best = cell
+            var options := _movement_cells(idx)
+            if difficulty == 0 and not options.is_empty():
+                best = options.pick_random()
+            else:
+                for cell in options:
+                    if _ai_move_score(cell,goal,p) > _ai_move_score(best,goal,p):
+                        best = cell
             p.q = best.x
             p.r = best.y
             p.acted = true
     ai_busy = false
     end_turn()
+
+func _ai_move_score(cell: Vector2i, goal: Vector2i, p: Dictionary) -> float:
+    var score := -float(_distance(cell,goal))
+    if difficulty >= 2:
+        for other in pieces:
+            if other == p:
+                continue
+            if int(other.team) == 1 and _distance(cell,_pos(other)) == 1:
+                score += 0.35
+            if int(other.team) == 2 and _distance(cell,_pos(other)) <= 2:
+                score -= 4.0
+            if difficulty == 3 and int(other.team) == 0 and _distance(cell,_pos(other)) == 1:
+                score += 0.25 * (int(p.power)-int(other.power))
+    return score
 
 func _add_log(line: String) -> void:
     log_lines.push_front(line)
@@ -377,7 +403,7 @@ func _refresh() -> void:
     queue_redraw()
 
 func save_game() -> void:
-    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "advanced": advanced, "attack_phase": attack_phase}
+    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "advanced": advanced, "attack_phase": attack_phase}
     var file := FileAccess.open("user://viking_save.json", FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
@@ -409,6 +435,8 @@ func load_game() -> void:
     turn_number = int(parsed.get("turn", 1))
     game_over = bool(parsed.get("over", false))
     solo = bool(parsed.get("solo",true))
+    difficulty = clampi(int(parsed.get("difficulty",1)),0,3)
+    difficulty_picker.select(difficulty)
     advanced = bool(parsed.get("advanced",true))
     attack_phase = bool(parsed.get("attack_phase",false))
     mode_picker.select(0 if solo else 1)
