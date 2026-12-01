@@ -1,5 +1,10 @@
 extends RefCounted
-static func sound(kind: String) -> AudioStreamWAV:
+static func sound(kind: String) -> AudioStream:
+    var path := "res://assets/packs/default/audio/" + kind + ".ogg"
+    if ResourceLoader.exists(path):
+        var custom := load(path) as AudioStream
+        if custom != null:
+            return custom
     var rate := 22050
     var duration := 8.0 if kind == "music" else (0.32 if kind == "step" else 0.65)
     var bytes := PackedByteArray()
