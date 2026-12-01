@@ -28,6 +28,8 @@ func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_PASS
     _setup_controls()
     new_game()
+    var intro = preload("res://scripts/intro.gd").new()
+    add_child(intro)
 
 func _setup_controls() -> void:
     var panel := PanelContainer.new()
@@ -170,8 +172,26 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
                 frontier.append(nxt)
     return result
 
+const LORE = {"Odin":"Bóg mądrości, poezji i czarów, znawca run. Oddał oko za łyk z krynicy Mimira. Włada oszczepem Gungnir.","Thor":"Syn Odyna, bóg piorunów. Włada Mjolnirem i nieustannie walczy z gigantami.","Tyr":"Bóg wojny. Stracił dłoń podczas pętania Fenrisa.","Heimdall":"Strażnik Tęczowego Mostu. Jego niezwykły słuch pozwala wykryć nawet najcichsze zagrożenie.","Loki":"Bóg psot i figli. Wygnany z Asgardu i przykuty do skały. Ojciec Heli, Fenrisa i Jormungandra.","Hela":"Bogini umarłych, potomkini Lokiego.","Fenris":"Potężny wilk, potomstwo Lokiego. Podczas pętania odgryzł dłoń Tyra.","Jormangandr":"Wąż, potomstwo Lokiego, uczestnik Ragnaröku.","Surtur":"Przywódca płomiennych gigantów podczas Ragnaröku.","Thrym":"Przywódca lodowych gigantów podczas Ragnaröku.","Yggdrasill":"Drzewo Życia. Jego korzenie sięgają pod całym światem, a konary rozciągają się nad nim.","Dwalin":"Krasnolud, twórca oszczepu Gungnir.","Wojownicy":"Poległych wielkich wojowników Walkirie i Odyn zabierają do Asgardu, gdzie przygotowują się do dalszej walki.","Plomienny gigant":"Giganci z południa, prowadzeni przez Surtura podczas Ragnaröku.","Lodowy gigant":"Giganci z północy, prowadzeni przez Thryma podczas Ragnaröku.","Walkirie":"Wybierają poległych wojowników i zabierają ich do Asgardu."}
+var lore_popup: AcceptDialog
+func _show_lore(index: int) -> void:
+    if index < 0:
+        return
+    var p: Dictionary = pieces[index]
+    if not is_instance_valid(lore_popup):
+        lore_popup = AcceptDialog.new()
+        add_child(lore_popup)
+    lore_popup.title = str(p.label)
+    lore_popup.dialog_text = "Siła: " + (str(p.power) if int(p.team) != 2 else "—") + "\n\n" + str(LORE.get(str(p.label), "Brak opisu tej postaci w dostarczonym tekście."))
+    lore_popup.popup_centered(Vector2i(580,240))
+
 func _input(event: InputEvent) -> void:
     if battle_active:
+        return
+    if is_instance_valid(lore_popup) and lore_popup.visible:
+        return
+    if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_RIGHT:
+        _show_lore(_occupied(_hex_at(event.position)))
         return
     if event is InputEventMouseMotion:
         hover_hex = _hex_at(event.position)
