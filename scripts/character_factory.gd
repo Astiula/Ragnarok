@@ -34,6 +34,12 @@ static func cylinder(parent: Node3D, pos: Vector3, radius: float, height: float,
     return part(parent, mesh, pos, color)
 
 static func make_character(label: String, team: int) -> Node3D:
+    var custom: PackedScene = preload("res://scripts/asset_registry.gd").model("default", label.to_lower().replace("/", "_").replace(" ", "_"))
+    if custom != null:
+        var instance := custom.instantiate()
+        if instance is Node3D:
+            return instance as Node3D
+        instance.free()
     var root := Node3D.new()
     root.name = "Character"
     var blue := Color("#315e89")
