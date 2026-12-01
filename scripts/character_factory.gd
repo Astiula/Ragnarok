@@ -64,13 +64,13 @@ static func make_character(label: String, team: int) -> Node3D:
             ear.bottom_radius = 0.13
             ear.height = 0.35
             part(root, ear, Vector3(x * 0.65, 1.62, -0.72), fur)
-        return root
+        return finish_model(root)
     if label == "Yggdrasill":
         cylinder(root, Vector3(0, 1.1, 0), 0.22, 2.0, leather)
         for i in range(7):
             var a := float(i) * TAU / 7.0
             sphere(root, Vector3(cos(a)*0.55, 2.1 + 0.2*sin(a*3), sin(a)*0.55), Vector3(0.95, 1.1, 0.95), Color("#47723c"))
-        return root
+        return finish_model(root)
     if label.to_lower() in ["jormangandr","jormungandr"]:
         for i in range(24):
             var angle := float(i)*0.32
@@ -78,7 +78,7 @@ static func make_character(label: String, team: int) -> Node3D:
         var head := sphere(root,Vector3(0.4,1.45,0.75),Vector3(0.65,0.5,0.8),Color("#536846"))
         for x in [-0.18,0.18]:
             sphere(head,Vector3(x,0.15,-0.35),Vector3(0.12,0.12,0.12),Color("#e9ad32"))
-        return root
+        return finish_model(root)
     var body := Node3D.new()
     body.name = "Body"
     root.add_child(body)
@@ -136,4 +136,57 @@ static func make_character(label: String, team: int) -> Node3D:
         body.scale = Vector3(1.35, 1.45, 1.35)
     if label == "Dwalin":
         body.scale = Vector3(1.1, 0.75, 1.1)
+    return finish_model(root)
+
+static func finish_model(root: Node3D) -> Node3D:
+    var collision := Area3D.new()
+    collision.name = "SelectionArea"
+    root.add_child(collision)
+    var shape := CollisionShape3D.new()
+    var capsule := CapsuleShape3D.new()
+    capsule.radius = 0.7
+    capsule.height = 2.5
+    shape.shape = capsule
+    collision.add_child(shape)
+    shape.position.y = 1.25
+    var body := root.get_node_or_null("Body") as Node3D
+    if body == null:
+        return root
+    var player := AnimationPlayer.new()
+    root.add_child(player)
+    var library := AnimationLibrary.new()
+    for clip in ["idle","walk","attack","hit","death"]:
+        var anim := Animation.new()
+        anim.length = 1.0
+        if clip in ["idle","walk"]:
+            anim.loop_mode = Animation.LOOP_LINEAR
+        var track := anim.add_track(Animation.TYPE_VALUE)
+        anim.track_set_path(track,NodePath("Body:rotation"))
+        var amplitude := 0.035 if clip == "idle" else 0.12
+        if clip == "attack":
+            amplitude = 0.55
+        if clip == "hit":
+            amplitude = -0.3
+        anim.track_insert_key(track,0.0,Vector3.ZERO)
+        anim.track_insert_key(track,0.5,Vector3(amplitude,0,0))
+        anim.track_insert_key(track,1.0,Vector3(0,0,PI/2) if clip == "death" else Vector3.ZERO)
+        var weapon := body.get_node_or_null("Weapon") as Node3D
+        if weapon != null and clip == "attack":
+            var wt := anim.add_track(Animation.TYPE_VALUE)
+            anim.track_set_path(wt,NodePath("Body/Weapon:rotation"))
+            anim.track_insert_key(wt,0.0,Vector3.ZERO)
+            anim.track_insert_key(wt,0.3,Vector3(-1.1,0,0))
+            anim.track_insert_key(wt,0.65,Vector3(1.0,0,0))
+            anim.track_insert_key(wt,1.0,Vector3.ZERO)
+        library.add_animation(clip,anim)
+    player.add_animation_library("",library)
+    for socket_name in ["HeadSocket","LeftHandSocket","RightHandSocket","BackSocket"]:
+        var socket := Marker3D.new()
+        socket.name = socket_name
+        body.add_child(socket)
+        match socket_name:
+            "HeadSocket": socket.position = Vector3(0,2.1,0)
+            "LeftHandSocket": socket.position = Vector3(-0.52,0.94,0)
+            "RightHandSocket": socket.position = Vector3(0.52,0.94,0)
+            "BackSocket": socket.position = Vector3(0,1.4,0.35)
     return root
