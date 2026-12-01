@@ -2,6 +2,7 @@ extends Control
 signal finished
 const Factory = preload("res://scripts/character_factory.gd")
 const Audio = preload("res://scripts/audio_factory.gd")
+const Objects = preload("res://scripts/world_objects.gd")
 const FX = preload("res://scripts/cinematic_fx.gd")
 var closed := false
 func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
@@ -45,22 +46,7 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     fill.omni_range = 15
     fill.light_energy = 2
     var terrain: String = str(a.get("terrain","rownina"))
-    var ground := Color("#655d4d")
-    match terrain:
-        "las": ground = Color("#354c30")
-        "lodowiec": ground = Color("#b4dce8")
-        "rzeka": ground = Color("#456e86")
-        "wzgorza": ground = Color("#82745a")
-        "most": ground = Color("#987248")
-    Factory.box(world, Vector3(0,-0.2,0), Vector3(18,0.4,14), ground)
-    for i in range(12):
-        var x := -7.0 + float(i%6)*2.8
-        var z := -4.0 if i<6 else 4.0
-        if terrain == "las":
-            Factory.box(world,Vector3(x,1.5,z),Vector3(0.35,3,0.35),Color("#49382a"))
-            Factory.box(world,Vector3(x,3,z),Vector3(1.7,2,1.7),Color("#28452e"))
-        elif terrain in ["lodowiec","wzgorza"]:
-            Factory.box(world,Vector3(x,0.35,z),Vector3(1.5,0.7,1.5),ground.lightened(0.15))
+    Objects.terrain(world,terrain)
     if terrain == "lodowiec":
         FX.atmosphere(world,"snow")
     var left: Node3D = Factory.make_character(str(a.label), int(a.team))
@@ -85,20 +71,10 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     add_child(skip)
     skip.pressed.connect(_finish)
     var t := create_tween()
-    var die := Node3D.new()
+    var die := Objects.die()
     world.add_child(die)
     die.position = Vector3(0,2,0)
-    Factory.box(die,Vector3.ZERO,Vector3(0.65,0.65,0.65),Color("#e4d7b6"))
-    var faces := [Vector3.UP,Vector3.RIGHT,Vector3.FORWARD,Vector3.BACK,Vector3.LEFT,Vector3.DOWN]
-    for face in range(6):
-        var label := Label3D.new()
-        die.add_child(label)
-        label.text = str(face+1)
-        label.font_size = 100
-        label.pixel_size = 0.004
-        label.position = faces[face]*0.335
-        var up := Vector3.FORWARD if absf(faces[face].y)>0.9 else Vector3.UP
-        label.look_at_from_position(label.global_position,label.global_position+faces[face],up,true)
+    var faces = Objects.FACES
     var roll := int(a.get("roll",1))
     var result_label := Label.new()
     result_label.position = Vector2(35,75)
