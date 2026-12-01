@@ -1,0 +1,8 @@
+{
+  "battle_view": "fpp",
+  "graphics": "ultra",
+  "physics": true,
+  "camera_shake": true,
+  "particles": true,
+  "ragdoll": true
+}
