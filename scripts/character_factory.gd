@@ -71,6 +71,14 @@ static func make_character(label: String, team: int) -> Node3D:
             var a := float(i) * TAU / 7.0
             sphere(root, Vector3(cos(a)*0.55, 2.1 + 0.2*sin(a*3), sin(a)*0.55), Vector3(0.95, 1.1, 0.95), Color("#47723c"))
         return root
+    if label.to_lower() in ["jormangandr","jormungandr"]:
+        for i in range(24):
+            var angle := float(i)*0.32
+            sphere(root,Vector3(cos(angle)*0.85,0.3+float(i)*0.035,sin(angle)*0.85),Vector3(0.55,0.48,0.55),Color("#354c36"))
+        var head := sphere(root,Vector3(0.4,1.45,0.75),Vector3(0.65,0.5,0.8),Color("#536846"))
+        for x in [-0.18,0.18]:
+            sphere(head,Vector3(x,0.15,-0.35),Vector3(0.12,0.12,0.12),Color("#e9ad32"))
+        return root
     var body := Node3D.new()
     body.name = "Body"
     root.add_child(body)
@@ -94,10 +102,36 @@ static func make_character(label: String, team: int) -> Node3D:
     cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
     if label == "Thor":
         box(weapon, Vector3(0, 1.03, 0), Vector3(0.55, 0.32, 0.35), steel, 0.8)
+        for x in [-0.28,0.28]:
+            box(weapon,Vector3(x,1.03,0),Vector3(0.06,0.34,0.37),Color("#b99553"),0.8)
+    elif label in ["Odin","Heimdall"]:
+        cylinder(weapon,Vector3(0,0.75,0),0.035,1.9,leather)
+        var tip := CylinderMesh.new()
+        tip.top_radius = 0.0
+        tip.bottom_radius = 0.11
+        tip.height = 0.4
+        part(weapon,tip,Vector3(0,1.85,0),steel,0.8)
+    elif label == "Surtur":
+        var blade := box(weapon,Vector3(0,1.2,0),Vector3(0.22,1.25,0.1),Color("#ff7422"),0.4)
+        blade.material_override.emission_enabled = true
+        blade.material_override.emission = Color("#ff4510")
     else:
         box(weapon, Vector3(0, 1.02, 0), Vector3(0.13, 0.8, 0.055), steel, 0.8)
     var shield := cylinder(body, Vector3(-0.53, 1.1, -0.26), 0.37, 0.09, faction)
     shield.rotation.x = PI / 2.0
+    for x in [-0.21,0.21]:
+        for i in range(4):
+            box(body,Vector3(x,0.38+float(i)*0.12,-0.135),Vector3(0.24,0.075,0.045),steel,0.65)
+    for i in range(5):
+        for j in range(4):
+            box(body,Vector3(-0.25+float(j)*0.16,1.08+float(i)*0.09,-0.25),Vector3(0.13,0.075,0.045),steel,0.7)
+    if label in ["Odin","Loki","Hela","Heimdall"]:
+        var cape := box(body,Vector3(0,1.13,0.31),Vector3(0.78,1.15,0.08),Color("#26232f") if label in ["Loki","Hela"] else faction)
+        cape.rotation.x = -0.12
+    if label == "Odin":
+        box(body,Vector3(-0.10,2.01,-0.225),Vector3(0.16,0.075,0.035),Color("#17171a"))
+    if label in ["Surtur","Thrym","Thyrm","Ymir"]:
+        body.scale = Vector3(1.45,1.65,1.45)
     if label.contains("gigant"):
         body.scale = Vector3(1.35, 1.45, 1.35)
     if label == "Dwalin":
