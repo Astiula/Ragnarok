@@ -24,6 +24,10 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     cam.position = Vector3(0,4.4,8)
     cam.look_at(Vector3(0,1.3,0))
     cam.current = true
+    var settings: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://settings/defaults.json"))
+    if settings.get("battle_view", "fpp") == "fpp":
+        cam.position = Vector3(-2.0, 1.8, 0.0)
+        cam.look_at(Vector3(2.0, 1.4, 0.0))
     var light := DirectionalLight3D.new()
     world.add_child(light)
     light.rotation_degrees = Vector3(-45,-35,0)
@@ -58,6 +62,11 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     t.tween_property(left,"position:x",-0.65,0.65)
     t.tween_property(left,"rotation:z",-0.22,0.18)
     t.tween_property(left,"rotation:z",0.0,0.22)
+    if settings.get("camera_shake", true) and str(a.label) == "Thor":
+        var original := cam.position
+        for i in range(8):
+            t.tween_property(cam, "position", original + Vector3(0, 0.08 * (-1 if i % 2 == 0 else 1), 0.04), 0.035)
+        t.tween_property(cam, "position", original, 0.06)
     if victory:
         t.tween_property(right,"rotation:z",-1.35,0.65)
     else:
