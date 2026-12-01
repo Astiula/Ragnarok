@@ -80,16 +80,48 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     add_child(skip)
     skip.pressed.connect(_finish)
     var t := create_tween()
+    var die := Node3D.new()
+    world.add_child(die)
+    die.position = Vector3(0,2,0)
+    Factory.box(die,Vector3.ZERO,Vector3(0.65,0.65,0.65),Color("#e4d7b6"))
+    var faces := [Vector3.UP,Vector3.RIGHT,Vector3.FORWARD,Vector3.BACK,Vector3.LEFT,Vector3.DOWN]
+    for face in range(6):
+        var label := Label3D.new()
+        die.add_child(label)
+        label.text = str(face+1)
+        label.font_size = 100
+        label.pixel_size = 0.004
+        label.position = faces[face]*0.335
+        var up := Vector3.FORWARD if absf(faces[face].y)>0.9 else Vector3.UP
+        label.look_at_from_position(label.global_position,label.global_position+faces[face],up,true)
+    var roll := int(a.get("roll",1))
+    var result_label := Label.new()
+    result_label.position = Vector2(35,75)
+    result_label.text = "K6: " + str(roll) + " | " + str(a.get("result",""))
+    result_label.hide()
+    add_child(result_label)
+    var dice_cam := cam.transform
+    cam.position = Vector3(0,3.8,4)
+    cam.look_at(Vector3(0,0.5,0))
+    t.tween_property(die,"rotation",Vector3(TAU*2.2,TAU*1.7,TAU),0.7)
+    t.parallel().tween_property(die,"position:y",0.5,0.7)
+    t.tween_callback(func(): Audio.spatial(world,"dice",die.position))
+    t.tween_property(die,"position:y",0.85,0.14)
+    t.tween_property(die,"position:y",0.33,0.2)
+    var face_basis := Basis(Quaternion(faces[clampi(roll,1,6)-1],Vector3.UP))
+    t.parallel().tween_property(die,"basis",face_basis,0.2)
+    t.tween_callback(result_label.show)
+    t.tween_interval(0.8)
+    t.tween_callback(func(): die.hide(); cam.transform = dice_cam)
     if settings.get("battle_view","fpp") == "fpp":
         left.position.x = -4.0
         left.visible = false
-        cam.position = Vector3(-4,1.8,0)
-        cam.look_at(Vector3(2,1.4,0))
+        t.tween_callback(func(): cam.position = Vector3(-4,1.8,0); cam.look_at(Vector3(2,1.4,0)))
         for i in range(4):
             t.tween_callback(func(): Audio.spatial(world,"step",cam.position-Vector3(0,1.5,0)))
             t.tween_property(cam,"position",Vector3(-4.0+float(i+1)*0.5,1.8+0.04*(-1 if i%2==0 else 1),0),0.32)
         t.tween_callback(func(): left.position.x = -2; left.visible = true)
-        var target := Transform3D(Basis.IDENTITY,Vector3(-5,5,6)).looking_at(Vector3(0,1.1,0))
+        var target := Transform3D(Basis.IDENTITY,Vector3(-6,6,6)).looking_at(Vector3(0,1.1,0))
         t.tween_property(cam,"transform",target,1.2).set_trans(Tween.TRANS_SINE)
     t.tween_property(left,"position:x",-0.65,0.65)
     t.tween_callback(func(): Audio.spatial(world,"impact",Vector3(0,1,0)))
@@ -100,8 +132,15 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
         for i in range(8):
             t.tween_property(cam, "position", original + Vector3(0, 0.08 * (-1 if i % 2 == 0 else 1), 0.04), 0.035)
         t.tween_property(cam, "position", original, 0.06)
-    if victory:
+    var outcome := str(a.get("result","BP" if victory else "DRAW"))
+    if outcome == "BP":
         t.tween_property(right,"rotation:z",-1.35,0.65)
+    elif outcome == "AP":
+        t.tween_property(left,"rotation:z",1.35,0.65)
+    elif outcome == "AU":
+        t.tween_property(left,"position:x",-4.0,0.7)
+    elif outcome == "BU":
+        t.tween_property(right,"position:x",4.0,0.7)
     else:
         t.tween_property(right,"position:x",2.5,0.35)
         t.tween_property(left,"position:x",-2.0,0.45)
