@@ -10,7 +10,14 @@ const BLUE := Color("#6ab9e8")
 const GOLD := Color("#f0be59")
 const DARK := Color("#07121e")
 var pieces: Array[Dictionary] = []
-var current_side := 0
+var current_side := 1
+var solo := true
+var attack_phase := false
+var advanced := true
+var ai_busy := false
+const Rules = preload("res://scripts/encore_rules.gd")
+var mode_picker: OptionButton
+var rule_picker: OptionButton
 var chosen := -1
 var turn_number := 1
 var game_over := false
@@ -50,7 +57,15 @@ func _setup_controls() -> void:
     status_label.custom_minimum_size.y = 95
     status_label.add_theme_font_size_override("font_size", 18)
     stack.add_child(status_label)
-    button_end = _new_button(stack, "Koniec tury")
+    mode_picker = OptionButton.new()
+    mode_picker.add_item("1 gracz — Asgard kontra komputer")
+    mode_picker.add_item("2 graczy — lokalnie")
+    stack.add_child(mode_picker)
+    rule_picker = OptionButton.new()
+    rule_picker.add_item("Encore rozszerzone")
+    rule_picker.add_item("Encore podstawowe")
+    stack.add_child(rule_picker)
+    button_end = _new_button(stack, "Koniec fazy")
     button_end.pressed.connect(end_turn)
     button_new = _new_button(stack, "Nowa gra")
     button_new.pressed.connect(new_game)
@@ -59,11 +74,11 @@ func _setup_controls() -> void:
     button_load = _new_button(stack, "Wczytaj gre")
     button_load.pressed.connect(load_game)
     var combat_help := _new_button(stack, "Tabela walki")
-    combat_help.tooltip_text = "Tabela prototypu (nie TSR)\nK6 + sila ataku - sila obrony >= 5: obronca pokonany.\nPonizej 5: atak odparty."
+    combat_help.tooltip_text = "Encore: K6 i roznica sil. BP/AP: pokonany, BU/AU: ucieczka, DRAW: remis."
     var terrain_help := _new_button(stack, "Legenda")
     terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: most\nNiebieskie zetony: Odin\nZlote zetony: Loki"
     var note := Label.new()
-    note.text = "KLIKNIJ ZETON, POTEM HEKS.\nZielony = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nWalka i teren: PROWIZORYCZNE.\nBez AI i bez pelnych zasad TSR."
+    note.text = "KLIKNIJ ZETON, POTEM HEKS.\nZielony = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nEncore: czesciowa implementacja."
     note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(note)
 
@@ -76,7 +91,10 @@ func _new_button(parent: Node, title: String) -> Button:
 
 func new_game() -> void:
     pieces.clear()
-    current_side = 0
+    solo = mode_picker.selected == 0
+    advanced = rule_picker.selected == 0
+    current_side = 1
+    attack_phase = false
     turn_number = 1
     chosen = -1
     game_over = false
@@ -94,7 +112,7 @@ func new_game() -> void:
     _add_piece("Plomienny gigant", 1, 2, Vector2i(14, 6))
     _add_piece("Plomienny gigant", 1, 2, Vector2i(13, 9))
     _add_piece("Hela", 2, 0, Vector2i(8, 5))
-    log_lines = ["Nowa gra. Ruch Odina.", "Rozstawienie jest pogladowe."]
+    log_lines = ["Nowa gra. Ruch Chaosu.", "Rozstawienie jest pogladowe."]
     _refresh()
 
 func _add_piece(label: String, team: int, strength: int, pos: Vector2i) -> void:
@@ -152,9 +170,11 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
     if piece_index < 0 or piece_index >= pieces.size():
         return result
     var p := pieces[piece_index]
-    if p.acted or int(p.team) != current_side or p.label == "Yggdrasill":
+    if attack_phase or p.acted or int(p.team) != current_side or p.label == "Yggdrasill":
         return result
     var start := Vector2i(int(p.q), int(p.r))
+    if _enemy_near(start, current_side):
+        return result
     var frontier: Array[Vector2i] = [start]
     var costs := {start: 0}
     while not frontier.is_empty():
@@ -169,7 +189,8 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
                     continue
                 costs[nxt] = cost
                 result.append(nxt)
-                frontier.append(nxt)
+                if not _enemy_near(nxt,current_side) and not Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) and not (_terrain(nxt) == "rzeka" and Rules.river_limits(str(p.label),advanced)):
+                    frontier.append(nxt)
     return result
 
 const LORE = {"Odin":"Bóg mądrości, poezji i czarów, znawca run. Oddał oko za łyk z krynicy Mimira. Włada oszczepem Gungnir.","Thor":"Syn Odyna, bóg piorunów. Włada Mjolnirem i nieustannie walczy z gigantami.","Tyr":"Bóg wojny. Stracił dłoń podczas pętania Fenrisa.","Heimdall":"Strażnik Tęczowego Mostu. Jego niezwykły słuch pozwala wykryć nawet najcichsze zagrożenie.","Loki":"Bóg psot i figli. Wygnany z Asgardu i przykuty do skały. Ojciec Heli, Fenrisa i Jormungandra.","Hela":"Bogini umarłych, potomkini Lokiego.","Fenris":"Potężny wilk, potomstwo Lokiego. Podczas pętania odgryzł dłoń Tyra.","Jormangandr":"Wąż, potomstwo Lokiego, uczestnik Ragnaröku.","Surtur":"Przywódca płomiennych gigantów podczas Ragnaröku.","Thrym":"Przywódca lodowych gigantów podczas Ragnaröku.","Yggdrasill":"Drzewo Życia. Jego korzenie sięgają pod całym światem, a konary rozciągają się nad nim.","Dwalin":"Krasnolud, twórca oszczepu Gungnir.","Wojownicy":"Poległych wielkich wojowników Walkirie i Odyn zabierają do Asgardu, gdzie przygotowują się do dalszej walki.","Plomienny gigant":"Giganci z południa, prowadzeni przez Surtura podczas Ragnaröku.","Lodowy gigant":"Giganci z północy, prowadzeni przez Thryma podczas Ragnaröku.","Walkirie":"Wybierają poległych wojowników i zabierają ich do Asgardu."}
@@ -186,7 +207,7 @@ func _show_lore(index: int) -> void:
     lore_popup.popup_centered(Vector2i(580,240))
 
 func _input(event: InputEvent) -> void:
-    if battle_active:
+    if battle_active or (solo and current_side == 1):
         return
     if is_instance_valid(lore_popup) and lore_popup.visible:
         return
@@ -220,53 +241,124 @@ func _click_board(cell: Vector2i) -> void:
             _add_log("%s: ruch na (%d, %d)" % [selected.label, cell.x, cell.y])
             chosen = -1
     elif int(pieces[occupant].team) != current_side and int(pieces[occupant].team) != 2:
-        if _distance(Vector2i(int(selected.q), int(selected.r)), cell) == 1 and not selected.acted:
+        if attack_phase and _distance(Vector2i(int(selected.q), int(selected.r)), cell) <= Rules.attack_range(str(selected.label),advanced) and not selected.acted and selected.label != "Yggdrasill":
             _combat(chosen, occupant)
             chosen = -1
     _refresh()
 
+func _pos(p: Dictionary) -> Vector2i:
+    return Vector2i(int(p.q),int(p.r))
+
+func _enemy_near(cell: Vector2i, side: int) -> bool:
+    for p in pieces:
+        if int(p.team) == 1-side and _distance(cell,_pos(p)) == 1:
+            return true
+    return false
+
+func _remove_piece(p: Dictionary) -> void:
+    pieces.erase(p)
+    if p.label == "Loki":
+        _win(0)
+    elif p.label == "Yggdrasill":
+        _win(1)
+
+func _retreat(p: Dictionary) -> void:
+    var options: Array[Vector2i] = []
+    var safe: Array[Vector2i] = []
+    for y in range(ROWS):
+        for x in range(COLS):
+            var cell := Vector2i(x,y)
+            if _distance(cell,_pos(p)) != 1 or _occupied(cell) >= 0:
+                continue
+            options.append(cell)
+            if not _enemy_near(cell,int(p.team)):
+                safe.append(cell)
+    if not safe.is_empty():
+        options = safe
+    if options.is_empty():
+        _remove_piece(p)
+    else:
+        p.q = options[0].x
+        p.r = options[0].y
+
 func _combat(attacker: int, defender: int) -> void:
     var a: Dictionary = pieces[attacker]
     var d: Dictionary = pieces[defender]
-    var roll := randi_range(1, 6)
-    var score := int(a.power) - int(d.power) + roll
-    battle_active = true
-    var battle := BattleView.new()
-    add_child(battle)
-    battle.finished.connect(func(): battle_active = false)
-    battle.play(a, d, score >= 5)
-    # TYMCZASOWA tabela: NIE jest to wynik z TSR.
-    if score >= 5:
-        _add_log("%s pokonuje %s (k%d, suma %d)" % [a.label, d.label, roll, score])
-        var defeated := str(d.label)
-        pieces.remove_at(defender)
-        if defender < attacker:
-            attacker -= 1
-        pieces[attacker].acted = true
-        if defeated == "Loki":
-            _win(0)
-        elif defeated == "Yggdrasill":
-            _win(1)
-    else:
-        _add_log("%s odpiera atak %s (k%d, suma %d)" % [d.label, a.label, roll, score])
-        pieces[attacker].acted = true
+    var roll := randi_range(1,6)
+    var support: Array[String] = []
+    for p in pieces:
+        if p != a and p.team == a.team and _distance(_pos(p),_pos(a)) == 1:
+            support.append(str(p.label))
+    var score: int = Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_terrain(_pos(d)) == "rzeka",advanced,support)-int(d.power)
+    var result: String = Rules.outcome(score,roll,str(d.label),advanced)
+    a.acted = true
+    _add_log("%s / %s: K6=%d, %s" % [a.label,d.label,roll,result])
+    if not ai_busy:
+        battle_active = true
+        var battle := BattleView.new()
+        add_child(battle)
+        battle.finished.connect(func(): battle_active = false)
+        battle.play(a,d,result == "BP")
+    match result:
+        "BP": _remove_piece(d)
+        "AP": _remove_piece(a)
+        "BU": _retreat(d)
+        "AU": _retreat(a)
 
 func _win(team: int) -> void:
     game_over = true
     _add_log("KONIEC GRY: wygrywa %s" % ("Odin" if team == 0 else "Loki"))
 
 func end_turn() -> void:
-    if game_over:
+    if game_over or battle_active:
         return
-    current_side = 1 - current_side
-    if current_side == 0:
-        turn_number += 1
-    for i in range(pieces.size()):
-        if int(pieces[i].team) == current_side:
-            pieces[i].acted = false
+    if not attack_phase:
+        attack_phase = true
+    else:
+        attack_phase = false
+        current_side = 1-current_side
+        if current_side == 1:
+            turn_number += 1
+    for p in pieces:
+        if int(p.team) == current_side:
+            p.acted = false
     chosen = -1
-    _add_log("Tura %d: %s" % [turn_number, "Odin" if current_side == 0 else "Loki"])
     _refresh()
+
+func _process(_delta: float) -> void:
+    if not solo or current_side != 1 or game_over or battle_active or ai_busy:
+        return
+    ai_busy = true
+    await get_tree().create_timer(0.35).timeout
+    if not solo or current_side != 1 or game_over:
+        ai_busy = false
+        return
+    var snapshot := pieces.duplicate()
+    for p in snapshot:
+        if game_over:
+            break
+        if not pieces.has(p) or int(p.team) != 1 or p.acted:
+            continue
+        var idx := pieces.find(p)
+        if attack_phase:
+            for d in pieces.duplicate():
+                if int(d.team) == 0 and _distance(_pos(p),_pos(d)) <= Rules.attack_range(str(p.label),advanced):
+                    _combat(idx,pieces.find(d))
+                    break
+        else:
+            var goal := Vector2i(2,9)
+            for d in pieces:
+                if d.label == "Yggdrasill":
+                    goal = _pos(d)
+            var best := _pos(p)
+            for cell in _movement_cells(idx):
+                if _distance(cell,goal) < _distance(best,goal):
+                    best = cell
+            p.q = best.x
+            p.r = best.y
+            p.acted = true
+    ai_busy = false
+    end_turn()
 
 func _add_log(line: String) -> void:
     log_lines.push_front(line)
@@ -275,17 +367,17 @@ func _add_log(line: String) -> void:
 
 func _refresh() -> void:
     var side := "ODIN" if current_side == 0 else "LOKI"
-    var info := "Kolejka: %s\nTura: %d" % [side, turn_number]
+    var info := "%s — %s\nRunda: %d" % [side, "atak" if attack_phase else "ruch", turn_number]
     if chosen >= 0 and chosen < pieces.size():
         info += "\nWybrano: %s (sila %d)" % [pieces[chosen].label, pieces[chosen].power]
     if game_over:
         info += "\nKONIEC ROZGRYWKI"
     status_label.text = info
-    button_end.disabled = game_over
+    button_end.disabled = game_over or (solo and current_side == 1)
     queue_redraw()
 
 func save_game() -> void:
-    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over}
+    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "advanced": advanced, "attack_phase": attack_phase}
     var file := FileAccess.open("user://viking_save.json", FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
@@ -316,6 +408,11 @@ func load_game() -> void:
     current_side = int(parsed.get("side", 0))
     turn_number = int(parsed.get("turn", 1))
     game_over = bool(parsed.get("over", false))
+    solo = bool(parsed.get("solo",true))
+    advanced = bool(parsed.get("advanced",true))
+    attack_phase = bool(parsed.get("attack_phase",false))
+    mode_picker.select(0 if solo else 1)
+    rule_picker.select(0 if advanced else 1)
     chosen = -1
     _add_log("Wczytano gre.")
     _refresh()
@@ -323,7 +420,7 @@ func load_game() -> void:
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
     draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
-    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "Prototyp gry dla dwoch osob — zasady w trakcie rekonstrukcji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
+    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — zasady Encore w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
         for col in range(COLS):
             var cell := Vector2i(col, row)
