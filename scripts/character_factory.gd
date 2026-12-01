@@ -1,10 +1,35 @@
 extends Node3D
 ## Procedural low-poly character prototypes; no external assets.
+static var surface_cache: Dictionary = {}
 static func material(color: Color, metal: float = 0.0) -> StandardMaterial3D:
+    var key := color.to_html() + str(metal)
+    if surface_cache.has(key):
+        return surface_cache[key]
     var m := StandardMaterial3D.new()
     m.albedo_color = color
     m.metallic = metal
-    m.roughness = 0.65
+    m.roughness = 0.34 if metal > 0.5 else 0.82
+    var noise := FastNoiseLite.new()
+    noise.seed = 73
+    noise.frequency = 0.12 if metal > 0.5 else 0.065
+    var detail := NoiseTexture2D.new()
+    detail.width = 512
+    detail.height = 512
+    detail.noise = noise
+    detail.seamless = true
+    detail.as_normal_map = true
+    detail.bump_strength = 0.8 if metal > 0.5 else 2.0
+    m.normal_enabled = true
+    m.normal_texture = detail
+    m.normal_scale = 0.35 if metal > 0.5 else 0.6
+    var rough := NoiseTexture2D.new()
+    rough.width = 256
+    rough.height = 256
+    rough.noise = noise
+    rough.seamless = true
+    m.roughness_texture = rough
+    m.uv1_scale = Vector3(3,3,3)
+    surface_cache[key] = m
     return m
 
 static func part(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, metal: float = 0.0) -> MeshInstance3D:
@@ -17,6 +42,8 @@ static func part(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, metal: 
 
 static func sphere(parent: Node3D, pos: Vector3, scale_value: Vector3, color: Color) -> MeshInstance3D:
     var mesh := SphereMesh.new()
+    mesh.radial_segments = 48
+    mesh.rings = 24
     var n := part(parent, mesh, pos, color)
     n.scale = scale_value
     return n
@@ -28,6 +55,7 @@ static func box(parent: Node3D, pos: Vector3, dimensions: Vector3, color: Color,
 
 static func cylinder(parent: Node3D, pos: Vector3, radius: float, height: float, color: Color) -> MeshInstance3D:
     var mesh := CylinderMesh.new()
+    mesh.radial_segments = 48
     mesh.top_radius = radius
     mesh.bottom_radius = radius
     mesh.height = height
