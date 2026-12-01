@@ -3,6 +3,7 @@ const PAGES = ["W zaczątkach świata za czasów Ymira\nNi piasku, ni morza, ni 
 const HEADINGS = ["GINNUNGAGAP","NARODZINY YMIRA","STWORZENIE ŚWIATA","ASGARD","LOKI","RAGNARÖK"]
 const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
 const Factory = preload("res://scripts/character_factory.gd")
+const FX = preload("res://scripts/cinematic_fx.gd")
 var narration: AudioStreamPlayer
 var page := 0
 var elapsed := 0.0
@@ -62,6 +63,7 @@ func _actor(label: String, team: int, pos: Vector3, factor: float = 1.0) -> void
     model.position = pos
     model.scale = Vector3.ONE*factor
     actors.append(model)
+    FX.animate(model,["walk","Walk","idle","Idle"])
 func _scene() -> void:
     for child in stage.get_children():
         stage.remove_child(child)
@@ -92,6 +94,12 @@ func _scene() -> void:
     env.environment.ambient_light_color = Color("#8794bd")
     env.environment.ambient_light_energy = 0.6
     stage.add_child(env)
+    env.environment.fog_enabled = true
+    env.environment.fog_light_color = Color("#8794bd")
+    env.environment.fog_density = 0.025
+    if page <= 1 or page == 5:
+        FX.atmosphere(stage,"snow")
+        FX.atmosphere(stage,"embers")
     if page <= 1:
         for i in range(24):
             var x := -7.0 if i<12 else 7.0
