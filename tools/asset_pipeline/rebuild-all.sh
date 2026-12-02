@@ -22,9 +22,9 @@ if [[ ! -x "$PY" ]]; then
   python3 -m venv "$BASE/texture-venv"
 fi
 "$PY" -c 'import numpy, PIL' || "$PY" -m pip install numpy pillow
-if [[ ! -f "$VIKING_WORK/textures.ready" ]]; then
-  "$PY" "$P/generate-textures.py" "$VIKING_WORK/textures" --size "${TEXTURE_SIZE:-2048}"
-  touch "$VIKING_WORK/textures.ready"
+if [[ ! -f "$VIKING_WORK/textures.ready" ]] || [[ "$(cat "$VIKING_WORK/textures.ready")" != "1024" ]]; then
+  "$PY" "$P/generate-textures.py" "$VIKING_WORK/textures" --size "1024"
+  printf "%s\n" 1024 > "$VIKING_WORK/textures.ready"
 fi
 echo "Checking existing Procedura run; no active run will be discarded automatically."
 (cd "$PROCEDURA_HOME" && python3 mcp/workflow.py doctor && python3 mcp/workflow.py status)
