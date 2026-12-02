@@ -36,7 +36,7 @@ def main():
 Repository {R}; workspace {W}; Procedura {P}. Inspect active workflow first. Resume only if it belongs to this job; otherwise stop and report. For new geometry use explicit text-only mode unless a reference PNG already exists. Use existing PNG textures in {W/'textures'}. Do not bypass hooks or approvals. Validate outputs, integrate in actual game code, test Godot when available, commit only job files and push. If any required step fails stop without receipt. After successful push write JSON receipt {receipt} with keys job, commit (full SHA), files (nonempty repository-relative list of actual deliverables, not README), validation, godot_test. Do not write receipt for unfinished work. Stop after this job."""
         log=W/"logs"/(job.replace("/","__")+".log")
         with log.open("a") as out:
-            proc=subprocess.Popen(["codex","exec",prompt],cwd=P,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+            proc=subprocess.Popen(["codex","exec","--add-dir",str(R),"--add-dir",str(W),prompt],cwd=P,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
             for line in proc.stdout:
                 print(line,end="",flush=True);out.write(line);out.flush()
             code=proc.wait()
