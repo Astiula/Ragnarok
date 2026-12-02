@@ -17,6 +17,7 @@ def run(args,cwd=R,**kw):
     return subprocess.run(args,cwd=cwd,check=True,**kw)
 def record(job,status,**extra):
     d=json.loads(state.read_text()) if state.exists() else {}
+    print(f"{job}: {status}",flush=True)
     d[job]={"status":status,"time":time.time(),**extra}
     tmp=state.with_suffix(".tmp");tmp.write_text(json.dumps(d,indent=2));tmp.replace(state)
 def git(*args):
@@ -28,7 +29,7 @@ def save_json(path,data):
     tmp.write_text(json.dumps(data,indent=2))
     tmp.replace(path)
 def main():
-    for job in (T/"jobs.txt").read_text().splitlines():
+    for job in (Path(os.environ.get("VIKING_JOBS",T/"jobs.txt"))).read_text().splitlines():
         if not job.strip(): continue
         key=job.replace("/","__")
         receipt=W/"completed"/(key+".json")
@@ -52,7 +53,7 @@ def main():
                     record(job,"dirty_workspace",files=sorted(changed()));return 1
                 before=git("rev-parse","HEAD")
                 record(job,"running")
-                prompt=f"""Execute ONLY job {job} using {T/'PRODUCTION.md'} and {T/'quality-budget.json'}.
+                prompt=f"""Execute ONLY job {job}. In rebuild mode regenerate the asset even if an older runtime model exists; preserve the old version until the replacement passes validation. Mjolnir is explicitly included in rebuild mode, overriding the instruction to preserve it unchanged. Using {T/'PRODUCTION.md'} and {T/'quality-budget.json'}.
 Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume only this job; an aborted run requires a fresh unique run name. Use explicit text-only mode unless a reference PNG exists. Use existing textures. Follow all hooks and approvals. Generate, validate and integrate actual assets. Test Godot if available, otherwise report pending. Do not stage, commit, push or modify .git; the outer supervisor handles publication. Do not modify the production manager or unrelated files. After successful preparation write a handoff manifest {manifest} with keys job, base_commit (must equal {before}), files (all changed repository-relative deliverables), validation, godot_test. This is not a Procedura receipt or a completion receipt. Do not write it for unfinished work. Stop after this job."""
                 log=W/"logs"/(key+".log")
                 with log.open("a") as out:
