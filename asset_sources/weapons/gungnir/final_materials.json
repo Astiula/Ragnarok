@@ -1,0 +1,188 @@
+{
+  "stem": "final",
+  "palette": [
+    {
+      "id": "m1",
+      "name": "warm oiled ash",
+      "color": [
+        0.6039215686274509,
+        0.4392156862745098,
+        0.27450980392156865
+      ],
+      "hex": "#9a7046",
+      "material": "wood",
+      "roughness": 0.59,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "where": "shaft"
+    },
+    {
+      "id": "m2",
+      "name": "satin aged steel",
+      "color": [
+        0.5215686274509804,
+        0.5490196078431373,
+        0.5803921568627451
+      ],
+      "hex": "#858c94",
+      "material": "metal",
+      "roughness": 0.36,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "where": "leaf ornament"
+    },
+    {
+      "id": "m3",
+      "name": "antique bronze",
+      "color": [
+        0.5607843137254902,
+        0.3764705882352941,
+        0.20784313725490197
+      ],
+      "hex": "#8f6035",
+      "material": "metal",
+      "roughness": 0.43,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "where": "socket, binding, butt cap"
+    },
+    {
+      "id": "m4",
+      "name": "dark brown leather",
+      "color": [
+        0.21176470588235294,
+        0.1450980392156863,
+        0.11764705882352941
+      ],
+      "hex": "#36251e",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "where": "wrap"
+    }
+  ],
+  "parts": [
+    {
+      "name": "ash_shaft",
+      "color": [
+        0.6039215686274509,
+        0.4392156862745098,
+        0.27450980392156865
+      ],
+      "hex": "#9a7046",
+      "material": "wood",
+      "roughness": 0.59,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "warm oiled ash"
+    },
+    {
+      "name": "steel_leaf",
+      "color": [
+        0.5215686274509804,
+        0.5490196078431373,
+        0.5803921568627451
+      ],
+      "hex": "#858c94",
+      "material": "metal",
+      "roughness": 0.36,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "materialId": "m2",
+      "materialName": "satin aged steel"
+    },
+    {
+      "name": "crown_socket",
+      "color": [
+        0.5607843137254902,
+        0.3764705882352941,
+        0.20784313725490197
+      ],
+      "hex": "#8f6035",
+      "material": "metal",
+      "roughness": 0.43,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "materialId": "m3",
+      "materialName": "antique bronze"
+    },
+    {
+      "name": "leather_grip",
+      "color": [
+        0.21176470588235294,
+        0.1450980392156863,
+        0.11764705882352941
+      ],
+      "hex": "#36251e",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "dark brown leather"
+    },
+    {
+      "name": "grip_binding",
+      "color": [
+        0.5607843137254902,
+        0.3764705882352941,
+        0.20784313725490197
+      ],
+      "hex": "#8f6035",
+      "material": "metal",
+      "roughness": 0.43,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "materialId": "m3",
+      "materialName": "antique bronze"
+    },
+    {
+      "name": "butt_cap",
+      "color": [
+        0.5607843137254902,
+        0.3764705882352941,
+        0.20784313725490197
+      ],
+      "hex": "#8f6035",
+      "material": "metal",
+      "roughness": 0.43,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.07,
+      "emission": 0,
+      "materialId": "m3",
+      "materialName": "antique bronze"
+    }
+  ],
+  "subpartModules": 0
+}

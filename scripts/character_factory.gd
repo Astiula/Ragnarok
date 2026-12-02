@@ -156,13 +156,28 @@ static func make_character(label: String, team: int) -> Node3D:
                 fallback_hammer(weapon, leather, steel)
         else:
             fallback_hammer(weapon, leather, steel)
-    elif label in ["Odin","Heimdall"]:
-        cylinder(weapon,Vector3(0,0.75,0),0.035,1.9,leather)
-        var tip := CylinderMesh.new()
-        tip.top_radius = 0.0
-        tip.bottom_radius = 0.11
-        tip.height = 0.4
-        part(weapon,tip,Vector3(0,1.85,0),steel,0.8)
+    elif label == "Odin":
+        const GUNGNIR_PATH := "res://assets/packs/default/weapons/gungnir/gungnir.glb"
+        var gungnir: PackedScene
+        if ResourceLoader.exists(GUNGNIR_PATH, "PackedScene"):
+            gungnir = ResourceLoader.load(GUNGNIR_PATH, "PackedScene") as PackedScene
+        var model: Node
+        if gungnir != null:
+            model = gungnir.instantiate()
+        if model is Node3D:
+            weapon.add_child(model)
+            # Angle the haft so its butt clears the ground while the grip stays in hand.
+            weapon.rotation.x = deg_to_rad(-30.0)
+            for collider in model.find_children("*", "StaticBody3D", true, false):
+                # Held weapons use the character's existing selection and combat logic.
+                collider.collision_layer = 0
+                collider.collision_mask = 0
+        else:
+            if model != null:
+                model.free()
+            fallback_spear(weapon, leather, steel)
+    elif label == "Heimdall":
+        fallback_spear(weapon, leather, steel)
     elif label == "Surtur":
         cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
         var blade := box(weapon,Vector3(0,1.2,0),Vector3(0.22,1.25,0.1),Color("#ff7422"),0.4)
@@ -213,6 +228,14 @@ static func make_character(label: String, team: int) -> Node3D:
     if label == "Dwalin":
         body.scale = Vector3(1.1, 0.75, 1.1)
     return finish_model(root)
+
+static func fallback_spear(weapon: Node3D, leather: Color, steel: Color) -> void:
+    cylinder(weapon, Vector3(0, 0.75, 0), 0.035, 1.9, leather)
+    var tip := CylinderMesh.new()
+    tip.top_radius = 0.0
+    tip.bottom_radius = 0.11
+    tip.height = 0.4
+    part(weapon, tip, Vector3(0, 1.85, 0), steel, 0.8)
 
 static func finish_model(root: Node3D) -> Node3D:
     var collision := Area3D.new()
