@@ -15,10 +15,10 @@
     "reserve": 250
   },
   "mesh_triangle_targets": {
-    "hero_lod0": 60000,
-    "hero_lod1": 25000,
-    "hero_lod2": 8000,
-    "hero_lod3": 2000,
+    "hero_lod0": 40000,
+    "hero_lod1": 20000,
+    "hero_lod2": 6000,
+    "hero_lod3": 1500,
     "creature_lod0": 70000,
     "creature_lod1": 30000,
     "creature_lod2": 10000,
@@ -28,7 +28,8 @@
     "counter": 500,
     "tree_lod0": 8000,
     "tree_lod1": 2000,
-    "tree_lod2": 300
+    "tree_lod2": 300,
+    "hero_lod4": 500
   },
   "texture_limits": {
     "hero_face": 4096,
