@@ -1,0 +1,332 @@
+{
+  "stem": "final",
+  "palette": [
+    {
+      "id": "m1",
+      "name": "forged charcoal steel",
+      "color": [
+        0.3176470588235294,
+        0.34901960784313724,
+        0.3764705882352941
+      ],
+      "hex": "#515960",
+      "material": "metal",
+      "roughness": 0.44,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.27,
+      "dirt": 0.09,
+      "emission": 0,
+      "where": "head broad planes"
+    },
+    {
+      "id": "m2",
+      "name": "burnished steel",
+      "color": [
+        0.5882352941176471,
+        0.6235294117647059,
+        0.6509803921568628
+      ],
+      "hex": "#969fa6",
+      "material": "metal",
+      "roughness": 0.29,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.17,
+      "dirt": 0.035,
+      "emission": 0,
+      "where": "head bevels and recessed striking centers"
+    },
+    {
+      "id": "m3",
+      "name": "dark steel in engraved channels",
+      "color": [
+        0.18823529411764706,
+        0.20784313725490197,
+        0.22745098039215686
+      ],
+      "hex": "#30353a",
+      "material": "metal",
+      "roughness": 0.61,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.14,
+      "emission": 0,
+      "where": "runes and recessed linework"
+    },
+    {
+      "id": "m4",
+      "name": "antique bronze",
+      "color": [
+        0.5529411764705883,
+        0.36470588235294116,
+        0.20784313725490197
+      ],
+      "hex": "#8d5d35",
+      "material": "metal",
+      "roughness": 0.43,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.23,
+      "dirt": 0.09,
+      "emission": 0,
+      "where": "end cap frames, collar and pommel"
+    },
+    {
+      "id": "m5",
+      "name": "warm gold inlay",
+      "color": [
+        0.8274509803921568,
+        0.6431372549019608,
+        0.2980392156862745
+      ],
+      "hex": "#d3a44c",
+      "material": "metal",
+      "roughness": 0.31,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.16,
+      "dirt": 0.045,
+      "emission": 0,
+      "where": "raised interlace and trim on bronze fittings"
+    },
+    {
+      "id": "m6",
+      "name": "bronze patina",
+      "color": [
+        0.3215686274509804,
+        0.2627450980392157,
+        0.2
+      ],
+      "hex": "#524333",
+      "material": "metal",
+      "roughness": 0.66,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.08,
+      "dirt": 0.14,
+      "emission": 0,
+      "where": "small worn recesses of bronze fittings"
+    },
+    {
+      "id": "m7",
+      "name": "oiled ash heartwood",
+      "color": [
+        0.5176470588235295,
+        0.3411764705882353,
+        0.2235294117647059
+      ],
+      "hex": "#845739",
+      "material": "wood",
+      "roughness": 0.48,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.08,
+      "dirt": 0.055,
+      "emission": 0,
+      "where": "exposed shoulder of the wooden handle"
+    },
+    {
+      "id": "m8",
+      "name": "dark tanned grip leather",
+      "color": [
+        0.2,
+        0.1450980392156863,
+        0.11764705882352941
+      ],
+      "hex": "#33251e",
+      "material": "leather",
+      "roughness": 0.66,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.2,
+      "dirt": 0.08,
+      "emission": 0,
+      "where": "leather grip"
+    },
+    {
+      "id": "m9",
+      "name": "worn leather edges",
+      "color": [
+        0.396078431372549,
+        0.27450980392156865,
+        0.2
+      ],
+      "hex": "#654633",
+      "material": "leather",
+      "roughness": 0.55,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.26,
+      "dirt": 0.06,
+      "emission": 0,
+      "where": "shoulders of the leather wrap and edge of wrist loop"
+    },
+    {
+      "id": "m10",
+      "name": "brown strap leather",
+      "color": [
+        0.2980392156862745,
+        0.20392156862745098,
+        0.15294117647058825
+      ],
+      "hex": "#4c3427",
+      "material": "leather",
+      "roughness": 0.71,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0.07,
+      "emission": 0,
+      "where": "wrist loop"
+    }
+  ],
+  "parts": [
+    {
+      "name": "forged_steel_head",
+      "color": [
+        0.4117647058823529,
+        0.44313725490196076,
+        0.47058823529411764
+      ],
+      "hex": "#697178",
+      "material": "metal",
+      "roughness": 0.41,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.29,
+      "dirt": 0.08,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "forged charcoal steel"
+    },
+    {
+      "name": "wooden_handle",
+      "color": [
+        0.5176470588235295,
+        0.3411764705882353,
+        0.2235294117647059
+      ],
+      "hex": "#845739",
+      "material": "wood",
+      "roughness": 0.48,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.08,
+      "dirt": 0.055,
+      "emission": 0,
+      "materialId": "m7",
+      "materialName": "oiled ash heartwood"
+    },
+    {
+      "name": "left_end_cap",
+      "color": [
+        0.8274509803921568,
+        0.6431372549019608,
+        0.2980392156862745
+      ],
+      "hex": "#d3a44c",
+      "material": "metal",
+      "roughness": 0.31,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.16,
+      "dirt": 0.045,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "warm gold inlay"
+    },
+    {
+      "name": "right_end_cap",
+      "color": [
+        0.8274509803921568,
+        0.6431372549019608,
+        0.2980392156862745
+      ],
+      "hex": "#d3a44c",
+      "material": "metal",
+      "roughness": 0.31,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.16,
+      "dirt": 0.045,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "warm gold inlay"
+    },
+    {
+      "name": "bronze_neck_collar",
+      "color": [
+        0.5529411764705883,
+        0.36470588235294116,
+        0.20784313725490197
+      ],
+      "hex": "#8d5d35",
+      "material": "metal",
+      "roughness": 0.43,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.23,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "antique bronze"
+    },
+    {
+      "name": "leather_grip",
+      "color": [
+        0.23137254901960785,
+        0.16862745098039217,
+        0.13725490196078433
+      ],
+      "hex": "#3b2b23",
+      "material": "leather",
+      "roughness": 0.66,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.22,
+      "dirt": 0.08,
+      "emission": 0,
+      "materialId": "m8",
+      "materialName": "dark tanned grip leather"
+    },
+    {
+      "name": "bronze_pommel",
+      "color": [
+        0.5529411764705883,
+        0.36470588235294116,
+        0.20784313725490197
+      ],
+      "hex": "#8d5d35",
+      "material": "metal",
+      "roughness": 0.43,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.23,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "antique bronze"
+    },
+    {
+      "name": "leather_wrist_loop",
+      "color": [
+        0.2980392156862745,
+        0.20392156862745098,
+        0.15294117647058825
+      ],
+      "hex": "#4c3427",
+      "material": "leather",
+      "roughness": 0.71,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0.07,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "brown strap leather"
+    }
+  ],
+  "subpartModules": 1
+}
