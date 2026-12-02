@@ -32,10 +32,10 @@
     "hero_lod4": 500
   },
   "texture_limits": {
-    "hero_face": 4096,
-    "hero_body": 2048,
-    "weapon": 2048,
-    "shared_terrain": 2048,
+    "hero_face": 1024,
+    "hero_body": 1024,
+    "weapon": 1024,
+    "shared_terrain": 1024,
     "small_props": 1024,
     "counters": 512
   },
