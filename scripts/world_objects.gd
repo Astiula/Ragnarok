@@ -1,32 +1,5 @@
 extends RefCounted
 const F = preload("res://scripts/character_factory.gd")
-const FACES = [Vector3.UP,Vector3.RIGHT,Vector3.FORWARD,Vector3.BACK,Vector3.LEFT,Vector3.DOWN]
-
-static func die() -> Node3D:
-    var root := Node3D.new()
-    F.box(root,Vector3.ZERO,Vector3.ONE*0.65,Color("#e4d7b6"))
-    for i in range(6):
-        var normal: Vector3 = FACES[i]
-        var face := Node3D.new()
-        root.add_child(face)
-        face.position = normal*0.326
-        face.basis = Basis.looking_at(normal,Vector3.FORWARD if absf(normal.y)>0.9 else Vector3.UP)
-        var dots: Array[Vector2] = []
-        if (i+1)%2 == 1:
-            dots.append(Vector2.ZERO)
-        if i>=1:
-            dots.append(Vector2(-1,-1))
-            dots.append(Vector2(1,1))
-        if i>=3:
-            dots.append(Vector2(-1,1))
-            dots.append(Vector2(1,-1))
-        if i==5:
-            dots.append(Vector2(-1,0))
-            dots.append(Vector2(1,0))
-        for dot in dots:
-            F.sphere(face,Vector3(dot.x*0.16,dot.y*0.16,-0.005),Vector3(0.085,0.085,0.018),Color("#30271e"))
-    return root
-
 static func counter(label: String, strength: int, team: int) -> Node3D:
     var root := Node3D.new()
     var color := Color("#315e89") if team==0 else Color("#a97a32")

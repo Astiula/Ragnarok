@@ -2,6 +2,7 @@ extends Control
 signal finished
 const Factory = preload("res://scripts/character_factory.gd")
 const Audio = preload("res://scripts/audio_factory.gd")
+const Die = preload("res://scripts/battle_die.gd")
 const Objects = preload("res://scripts/world_objects.gd")
 const FX = preload("res://scripts/cinematic_fx.gd")
 var closed := false
@@ -71,10 +72,10 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     add_child(skip)
     skip.pressed.connect(_finish)
     var t := create_tween()
-    var die := Objects.die()
+    var die := Die.new()
     world.add_child(die)
-    die.position = Vector3(0,2,0)
-    var faces = Objects.FACES
+    die.launch()
+    die.body_entered.connect(func(_body: Node): Audio.spatial(world, "dice", die.position), CONNECT_ONE_SHOT)
     var roll := int(a.get("roll",1))
     var result_label := Label.new()
     result_label.position = Vector2(35,75)
@@ -84,13 +85,8 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     var dice_cam := cam.transform
     cam.position = Vector3(0,3.8,4)
     cam.look_at(Vector3(0,0.5,0))
-    t.tween_property(die,"rotation",Vector3(TAU*2.2,TAU*1.7,TAU),0.7)
-    t.parallel().tween_property(die,"position:y",0.5,0.7)
-    t.tween_callback(func(): Audio.spatial(world,"dice",die.position))
-    t.tween_property(die,"position:y",0.85,0.14)
-    t.tween_property(die,"position:y",0.33,0.2)
-    var face_basis := Basis(Quaternion(faces[clampi(roll,1,6)-1],Vector3.UP))
-    t.parallel().tween_property(die,"basis",face_basis,0.2)
+    t.tween_interval(0.95)
+    die.present_result(t, roll)
     t.tween_callback(result_label.show)
     t.tween_interval(0.8)
     t.tween_callback(func(): die.hide(); cam.transform = dice_cam)
