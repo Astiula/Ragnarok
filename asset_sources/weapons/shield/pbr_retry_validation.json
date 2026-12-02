@@ -1,0 +1,42 @@
+{
+  "source_run": "shield_rebuild_20261202_175255",
+  "status": "passed",
+  "started_utc": "20261202T174540Z",
+  "timeout_ms": 3600000,
+  "preview_size": 1024,
+  "samples": 350,
+  "source_receipt_sha256": "fff36f2da83d0904ed672c44d6e8effe03e9d3ed41cc73978fd742cedebe2a22",
+  "retry_pack_sha256": "3f3a4277961bf605a96ddd76512bfaef6a09502ea09dc28ee56ef154a3958873",
+  "process_returncode": 0,
+  "render_seconds": 883.57,
+  "views": {
+    "isometric": {
+      "sha256": "882f9840105ea49cf128781f45abb45a7cb721d3026b24350afc9cd30b71d614",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "front": {
+      "sha256": "bf925b12a61e9472426a0bb1f709bd552331bf6436bef8696bcc7f3db15b4f0a",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "right": {
+      "sha256": "52ce3bf4fb9226dcd0e3906b1a482144593c56391ca302d695ec09db8572cf12",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    "top": {
+      "sha256": "e29a4efb2b69470fa417b52509d21bb25f15f267b601dd9c53e1c0f0b664f9fb",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  }
+}

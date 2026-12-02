@@ -1,0 +1,206 @@
+{
+  "stem": "final",
+  "palette": [
+    {
+      "id": "m1",
+      "name": "weathered dark ash",
+      "color": [
+        0.38823529411764707,
+        0.28627450980392155,
+        0.20392156862745098
+      ],
+      "hex": "#634934",
+      "material": "wood",
+      "roughness": 0.82,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.24,
+      "dirt": 0.14,
+      "emission": 0,
+      "where": "plank face and back"
+    },
+    {
+      "id": "m2",
+      "name": "dark forged iron",
+      "color": [
+        0.2627450980392157,
+        0.2784313725490196,
+        0.2980392156862745
+      ],
+      "hex": "#43474c",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.21,
+      "dirt": 0.08,
+      "emission": 0,
+      "where": "boss and rim"
+    },
+    {
+      "id": "m3",
+      "name": "rubbed iron rivet relief",
+      "color": [
+        0.4470588235294118,
+        0.4549019607843137,
+        0.4627450980392157
+      ],
+      "hex": "#727476",
+      "material": "metal",
+      "roughness": 0.35,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0.06,
+      "emission": 0,
+      "where": "rim rivet crowns"
+    },
+    {
+      "id": "m4",
+      "name": "muted oxide red pigment",
+      "color": [
+        0.5333333333333333,
+        0.3058823529411765,
+        0.2784313725490196
+      ],
+      "hex": "#884e47",
+      "material": "painted",
+      "roughness": 0.79,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.23,
+      "dirt": 0.09,
+      "emission": 0,
+      "where": "radial face motif"
+    },
+    {
+      "id": "m5",
+      "name": "worn brown leather",
+      "color": [
+        0.23137254901960785,
+        0.1607843137254902,
+        0.12156862745098039
+      ],
+      "hex": "#3b291f",
+      "material": "leather",
+      "roughness": 0.76,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.18,
+      "dirt": 0.12,
+      "emission": 0,
+      "where": "rear grip"
+    },
+    {
+      "id": "m6",
+      "name": "rubbed leather bands",
+      "color": [
+        0.38823529411764707,
+        0.25882352941176473,
+        0.21176470588235294
+      ],
+      "hex": "#634236",
+      "material": "leather",
+      "roughness": 0.59,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.18,
+      "dirt": 0.07,
+      "emission": 0,
+      "where": "raised ridges on grip"
+    }
+  ],
+  "parts": [
+    {
+      "name": "ash_face",
+      "color": [
+        0.4196078431372549,
+        0.3137254901960784,
+        0.22745098039215686
+      ],
+      "hex": "#6b503a",
+      "material": "wood",
+      "roughness": 0.82,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.24,
+      "dirt": 0.14,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "weathered dark ash"
+    },
+    {
+      "name": "iron_rim",
+      "color": [
+        0.3254901960784314,
+        0.3411764705882353,
+        0.3607843137254902
+      ],
+      "hex": "#53575c",
+      "material": "metal",
+      "roughness": 0.46,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.21,
+      "dirt": 0.08,
+      "emission": 0,
+      "materialId": "m2",
+      "materialName": "dark forged iron"
+    },
+    {
+      "name": "iron_boss",
+      "color": [
+        0.3254901960784314,
+        0.3411764705882353,
+        0.3607843137254902
+      ],
+      "hex": "#53575c",
+      "material": "metal",
+      "roughness": 0.46,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.21,
+      "dirt": 0.08,
+      "emission": 0,
+      "materialId": "m2",
+      "materialName": "dark forged iron"
+    },
+    {
+      "name": "red_pigment",
+      "color": [
+        0.5647058823529412,
+        0.3254901960784314,
+        0.2980392156862745
+      ],
+      "hex": "#90534c",
+      "material": "painted",
+      "roughness": 0.79,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.23,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "muted oxide red pigment"
+    },
+    {
+      "name": "leather_grip",
+      "color": [
+        0.28627450980392155,
+        0.20784313725490197,
+        0.1568627450980392
+      ],
+      "hex": "#493528",
+      "material": "leather",
+      "roughness": 0.76,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.18,
+      "dirt": 0.12,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "worn brown leather"
+    }
+  ],
+  "subpartModules": 2
+}

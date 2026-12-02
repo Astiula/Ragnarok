@@ -186,12 +186,7 @@ static func make_character(label: String, team: int) -> Node3D:
     else:
         cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
         box(weapon, Vector3(0, 1.02, 0), Vector3(0.13, 0.8, 0.055), steel, 0.8)
-    var shield := cylinder(body, Vector3(-0.53, 1.1, -0.26), 0.37, 0.09, faction)
-    shield.rotation.x = PI / 2.0
-    sphere(body,Vector3(-0.53,1.1,-0.34),Vector3(0.23,0.23,0.14),steel)
-    for i in range(16):
-        var a := float(i)*TAU/16.0
-        sphere(body,Vector3(-0.53+cos(a)*0.33,1.1+sin(a)*0.33,-0.32),Vector3(0.055,0.055,0.055),gold)
+    attach_shield(body, faction, steel, gold)
     for x in [-0.21,0.21]:
         for i in range(4):
             box(body,Vector3(x,0.38+float(i)*0.12,-0.135),Vector3(0.24,0.075,0.045),steel,0.65)
@@ -228,6 +223,31 @@ static func make_character(label: String, team: int) -> Node3D:
     if label == "Dwalin":
         body.scale = Vector3(1.1, 0.75, 1.1)
     return finish_model(root)
+
+static func attach_shield(body: Node3D, faction: Color, steel: Color, gold: Color) -> void:
+    const SHIELD_PATH := "res://assets/packs/default/weapons/shield/shield.glb"
+    const SHIELD_POSITION := Vector3(-0.53, 1.1, -0.26)
+    if ResourceLoader.exists(SHIELD_PATH, "PackedScene"):
+        var scene := ResourceLoader.load(SHIELD_PATH, "PackedScene") as PackedScene
+        if scene != null:
+            var model := scene.instantiate()
+            if model is Node3D:
+                model.name = "RoundShield"
+                body.add_child(model)
+                model.position = SHIELD_POSITION
+                for collider in model.find_children("*", "StaticBody3D", true, false):
+                    # Combat and selection already use the character's own collision.
+                    collider.collision_layer = 0
+                    collider.collision_mask = 0
+                return
+            model.free()
+    var shield := cylinder(body, SHIELD_POSITION, 0.37, 0.09, faction)
+    shield.name = "FallbackShield"
+    shield.rotation.x = PI / 2.0
+    sphere(body,Vector3(-0.53,1.1,-0.34),Vector3(0.23,0.23,0.14),steel)
+    for i in range(16):
+        var a := float(i)*TAU/16.0
+        sphere(body,Vector3(-0.53+cos(a)*0.33,1.1+sin(a)*0.33,-0.32),Vector3(0.055,0.055,0.055),gold)
 
 static func fallback_spear(weapon: Node3D, leather: Color, steel: Color) -> void:
     cylinder(weapon, Vector3(0, 0.75, 0), 0.035, 1.9, leather)

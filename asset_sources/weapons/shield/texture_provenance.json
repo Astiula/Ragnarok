@@ -1,0 +1,41 @@
+{
+  "ash_wood": {
+    "generator": "Viking Gods procedural textures",
+    "seed": 1986,
+    "resolution": 1024,
+    "source": "original synthetic noise; not scanned material",
+    "usage": "Viking Gods project-generated texture set; provenance records no separate license grant.",
+    "channels": {
+      "basecolor": "d324bf0ad311fb4aaa1c62140be449042a04c5abd035c9e67611811a1d89f0c4",
+      "metallic": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+      "roughness": "c76611cef4947f1129dd241b542bb585f3d20ae09990d91cd10a04a9ef7f8fc2",
+      "normal": "3f06159c6c92dc8450af2467f6c51564d459abd4580a8dae1a64d3a9a83815b9"
+    }
+  },
+  "iron": {
+    "generator": "Viking Gods procedural textures",
+    "seed": 1985,
+    "resolution": 1024,
+    "source": "original synthetic noise; not scanned material",
+    "usage": "Viking Gods project-generated texture set; provenance records no separate license grant.",
+    "channels": {
+      "basecolor": "9c2f69e75d28707b4d6b632095ebb9d16433e052fc81e7830a50f8035134e6c8",
+      "metallic": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3",
+      "roughness": "ab8328777bda4fa11bba7a33a2d5fac3b7a2ceb7fadc98cc0e2b6c752452bcc3",
+      "normal": "8a90160d499dba1c022f9e338e5cbe00528742fd972093f02335259737879c61"
+    }
+  },
+  "leather": {
+    "generator": "Viking Gods procedural textures",
+    "seed": 1987,
+    "resolution": 1024,
+    "source": "original synthetic noise; not scanned material",
+    "usage": "Viking Gods project-generated texture set; provenance records no separate license grant.",
+    "channels": {
+      "basecolor": "58be422804ac1454caedc8da78744fb889d3a881180745a15389794f2fb7d140",
+      "metallic": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+      "roughness": "bbd8e421ff59a01c3aa98c90b98f7b0e06f28f716943d864f3d87ef4de25e9ff",
+      "normal": "603d0dcec54dca4b4a5fdcb8519ffbae46124b08b4cb11836892e928f82f7482"
+    }
+  }
+}
