@@ -146,11 +146,16 @@ static func make_character(label: String, team: int) -> Node3D:
     weapon.name = "Weapon"
     body.add_child(weapon)
     weapon.position = Vector3(0.52, 0.95, 0)
-    cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
     if label == "Thor":
-        box(weapon, Vector3(0, 1.03, 0), Vector3(0.55, 0.32, 0.35), steel, 0.8)
-        for x in [-0.28,0.28]:
-            box(weapon,Vector3(x,1.03,0),Vector3(0.06,0.34,0.37),Color("#b99553"),0.8)
+        var hammer := load("res://assets/packs/default/weapons/mjolnir/mjolnir_v5.glb") as PackedScene
+        if hammer != null:
+            var model := hammer.instantiate() as Node3D
+            if model != null:
+                weapon.add_child(model)
+            else:
+                fallback_hammer(weapon, leather, steel)
+        else:
+            fallback_hammer(weapon, leather, steel)
     elif label in ["Odin","Heimdall"]:
         cylinder(weapon,Vector3(0,0.75,0),0.035,1.9,leather)
         var tip := CylinderMesh.new()
@@ -159,10 +164,12 @@ static func make_character(label: String, team: int) -> Node3D:
         tip.height = 0.4
         part(weapon,tip,Vector3(0,1.85,0),steel,0.8)
     elif label == "Surtur":
+        cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
         var blade := box(weapon,Vector3(0,1.2,0),Vector3(0.22,1.25,0.1),Color("#ff7422"),0.4)
         blade.material_override.emission_enabled = true
         blade.material_override.emission = Color("#ff4510")
     else:
+        cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
         box(weapon, Vector3(0, 1.02, 0), Vector3(0.13, 0.8, 0.055), steel, 0.8)
     var shield := cylinder(body, Vector3(-0.53, 1.1, -0.26), 0.37, 0.09, faction)
     shield.rotation.x = PI / 2.0
@@ -259,3 +266,7 @@ static func finish_model(root: Node3D) -> Node3D:
             "RightHandSocket": socket.position = Vector3(0.52,0.94,0)
             "BackSocket": socket.position = Vector3(0,1.4,0.35)
     return root
+
+static func fallback_hammer(weapon: Node3D, leather: Color, steel: Color) -> void:
+    cylinder(weapon, Vector3(0, 0.45, 0), 0.045, 1.15, leather)
+    box(weapon, Vector3(0, 1.03, 0), Vector3(0.55, 0.32, 0.35), steel, 0.8)
