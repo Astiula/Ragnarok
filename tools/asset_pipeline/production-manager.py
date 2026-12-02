@@ -21,38 +21,71 @@ def record(job,status,**extra):
     tmp=state.with_suffix(".tmp");tmp.write_text(json.dumps(d,indent=2));tmp.replace(state)
 def git(*args):
     return subprocess.check_output(["git",*args],cwd=R,text=True).strip()
+def changed():
+    return set(git("diff","--name-only","HEAD").splitlines()) | set(git("ls-files","--others","--exclude-standard").splitlines())
+def save_json(path,data):
+    tmp=path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data,indent=2))
+    tmp.replace(path)
 def main():
     for job in (T/"jobs.txt").read_text().splitlines():
         if not job.strip(): continue
-        receipt=W/"completed"/(job.replace("/","__")+".json")
+        key=job.replace("/","__")
+        receipt=W/"completed"/(key+".json")
+        manifest=W/"staging"/(key+".json")
+        pending=W/"staging"/(key+".pending.json")
+        manifest.parent.mkdir(exist_ok=True)
         if receipt.exists():
             d=json.loads(receipt.read_text())
-            if d.get("job")==job and d.get("commit") and all((R/f).is_file() for f in d.get("files",[])) and d.get("files"):
-                if subprocess.run(["git","merge-base","--is-ancestor",d["commit"],"HEAD"],cwd=R).returncode==0:
-                    record(job,"completed",commit=d["commit"]);continue
-        before=git("rev-parse","HEAD")
-        record(job,"running")
-        prompt=f"""Execute ONLY job {job} from {T/'jobs.txt'} using {T/'PRODUCTION.md'}.
-Repository {R}; workspace {W}; Procedura {P}. Inspect active workflow first. Resume only if it belongs to this job; otherwise stop and report. For new geometry use explicit text-only mode unless a reference PNG already exists. Use existing PNG textures in {W/'textures'}. Do not bypass hooks or approvals. Validate outputs, integrate in actual game code, test Godot when available, commit only job files and push. If any required step fails stop without receipt. After successful push write JSON receipt {receipt} with keys job, commit (full SHA), files (nonempty repository-relative list of actual deliverables, not README), validation, godot_test. Do not write receipt for unfinished work. Stop after this job."""
-        log=W/"logs"/(job.replace("/","__")+".log")
-        with log.open("a") as out:
-            proc=subprocess.Popen(["codex","exec","--add-dir",str(R),"--add-dir",str(W),prompt],cwd=P,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
-            for line in proc.stdout:
-                print(line,end="",flush=True);out.write(line);out.flush()
-            code=proc.wait()
-        if code or not receipt.exists():
-            record(job,"blocked",exit_code=code,log=str(log));return 1
-        d=json.loads(receipt.read_text())
-        after=git("rev-parse","HEAD")
-        if d.get("job")!=job or d.get("commit")!=after or before==after or not d.get("files"):
+            if d.get("job")==job and d.get("commit") and d.get("files") and all((R/f).is_file() for f in d["files"]) and subprocess.run(["git","merge-base","--is-ancestor",d["commit"],"HEAD"],cwd=R).returncode==0:
+                record(job,"completed",commit=d["commit"]);continue
             record(job,"invalid_receipt");return 1
-        for f in d["files"]:
-            path=(R/f).resolve()
-            if not path.is_relative_to(R.resolve()) or not path.is_file():
-                record(job,"missing_file",file=f);return 1
-            if path.suffix.lower()==".glb":run([sys.executable,str(T/"validate-assets.py"),str(path)])
-            run(["git","ls-files","--error-unmatch",f],stdout=subprocess.DEVNULL)
-        run(["git","push","origin","HEAD"])
-        record(job,"completed",commit=after)
+        if pending.exists():
+            d=json.loads(pending.read_text())
+            if d.get("job")!=job or git("rev-parse","HEAD")!=d.get("commit") or changed():
+                record(job,"pending_conflict");return 1
+        else:
+            if git("diff","--cached","--name-only"):
+                record(job,"staged_changes");return 1
+            if not manifest.exists():
+                if changed():
+                    record(job,"dirty_workspace",files=sorted(changed()));return 1
+                before=git("rev-parse","HEAD")
+                record(job,"running")
+                prompt=f"""Execute ONLY job {job} using {T/'PRODUCTION.md'} and {T/'quality-budget.json'}.
+Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume only this job; an aborted run requires a fresh unique run name. Use explicit text-only mode unless a reference PNG exists. Use existing textures. Follow all hooks and approvals. Generate, validate and integrate actual assets. Test Godot if available, otherwise report pending. Do not stage, commit, push or modify .git; the outer supervisor handles publication. Do not modify the production manager or unrelated files. After successful preparation write a handoff manifest {manifest} with keys job, base_commit (must equal {before}), files (all changed repository-relative deliverables), validation, godot_test. This is not a Procedura receipt or a completion receipt. Do not write it for unfinished work. Stop after this job."""
+                log=W/"logs"/(key+".log")
+                with log.open("a") as out:
+                    proc=subprocess.Popen(["codex","exec","--add-dir",str(R),"--add-dir",str(W),prompt],cwd=P,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
+                    for line in proc.stdout:
+                        print(line,end="",flush=True);out.write(line);out.flush()
+                    code=proc.wait()
+                if code or not manifest.exists():
+                    record(job,"blocked",exit_code=code,log=str(log));return 1
+            d=json.loads(manifest.read_text())
+            files=d.get("files")
+            if d.get("job")!=job or d.get("base_commit")!=git("rev-parse","HEAD") or not isinstance(files,list) or not files or not all(isinstance(f,str) for f in files) or not d.get("validation") or not d.get("godot_test") or set(files)!=changed() or git("diff","--cached","--name-only"):
+                record(job,"invalid_manifest");return 1
+            for f in files:
+                rel=Path(f)
+                path=R/rel
+                allowed=f.startswith("assets/packs/default/"+job+"/") or f.startswith("asset_sources/"+job+"/") or f.startswith("scripts/") or f.startswith("tests/") or (job.startswith(("characters/","creatures/")) and f.startswith("assets/packs/default/characters/") and f.endswith(".tscn"))
+                if not allowed or rel.is_absolute() or ".." in rel.parts or not path.resolve().is_relative_to(R.resolve()) or path.is_symlink() or not path.is_file() or path.stat().st_size>=100_000_000:
+                    record(job,"unsafe_or_large_file",file=f);return 1
+                if path.suffix.lower()==".glb":run([sys.executable,str(T/"validate-assets.py"),str(path)])
+            if not any(not f.endswith(("README.md",".gitkeep")) for f in files):
+                record(job,"no_deliverables");return 1
+            run(["git","--literal-pathspecs","add","--",*files])
+            run(["git","commit","-m","Produce "+job])
+            d["commit"]=git("rev-parse","HEAD")
+            save_json(pending,d)
+        try:
+            run(["git","push","origin","HEAD"])
+        except subprocess.CalledProcessError:
+            record(job,"push_pending",commit=d["commit"]);return 1
+        save_json(receipt,d)
+        pending.unlink()
+        manifest.unlink(missing_ok=True)
+        record(job,"completed",commit=d["commit"])
     return 0
 if __name__=="__main__":sys.exit(main())
