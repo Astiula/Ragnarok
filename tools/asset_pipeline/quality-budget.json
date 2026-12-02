@@ -1,0 +1,46 @@
+{
+  "target_bytes": 5500000000,
+  "max_bytes": 6000000000,
+  "unit": "decimal bytes",
+  "budgets_mb": {
+    "engine_code": 150,
+    "characters": 850,
+    "creatures": 450,
+    "equipment": 250,
+    "shared_textures": 1700,
+    "terrain_landmarks": 850,
+    "animations": 400,
+    "audio": 450,
+    "effects_ui": 150,
+    "reserve": 250
+  },
+  "mesh_triangle_targets": {
+    "hero_lod0": 60000,
+    "hero_lod1": 25000,
+    "hero_lod2": 8000,
+    "hero_lod3": 2000,
+    "creature_lod0": 70000,
+    "creature_lod1": 30000,
+    "creature_lod2": 10000,
+    "weapon_lod0": 18000,
+    "weapon_lod1": 6000,
+    "weapon_lod2": 1500,
+    "counter": 500,
+    "tree_lod0": 8000,
+    "tree_lod1": 2000,
+    "tree_lod2": 300
+  },
+  "texture_limits": {
+    "hero_face": 4096,
+    "hero_body": 2048,
+    "weapon": 2048,
+    "shared_terrain": 2048,
+    "small_props": 1024,
+    "counters": 512
+  },
+  "audio": {
+    "music": "OGG stereo 128-160 kbps",
+    "voice": "OGG mono 64-96 kbps",
+    "effects": "OGG mono where appropriate"
+  }
+}
