@@ -29,6 +29,8 @@ def save_json(path,data):
     tmp.write_text(json.dumps(data,indent=2))
     tmp.replace(path)
 def main():
+    deferred=[]
+    external_art_jobs={"weapons/sword","weapons/axe","weapons/bow","weapons/arrows"}
     for job in (Path(os.environ.get("VIKING_JOBS",T/"jobs.txt"))).read_text().splitlines():
         if not job.strip(): continue
         key=job.replace("/","__")
@@ -41,6 +43,13 @@ def main():
             if d.get("job")==job and d.get("commit") and d.get("files") and all((R/f).is_file() for f in d["files"]) and subprocess.run(["git","merge-base","--is-ancestor",d["commit"],"HEAD"],cwd=R).returncode==0:
                 record(job,"completed",commit=d["commit"]);continue
             record(job,"invalid_receipt");return 1
+        if not pending.exists() and not manifest.exists() and (job in external_art_jobs or (deferred and job.startswith(("animations/","integration/")))):
+            if changed() or git("diff","--cached","--name-only"):
+                record(job,"dirty_workspace",files=sorted(changed()));return 1
+            reason="Licensed game-art asset and verified handoff required" if job in external_art_jobs else "Deferred until outstanding assets are resolved"
+            record(job,"deferred",reason=reason)
+            deferred.append(job)
+            continue
         if pending.exists():
             d=json.loads(pending.read_text())
             if d.get("job")!=job or git("rev-parse","HEAD")!=d.get("commit") or changed():
@@ -88,5 +97,8 @@ Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume onl
         pending.unlink()
         manifest.unlink(missing_ok=True)
         record(job,"completed",commit=d["commit"])
+    if deferred:
+        print("Production incomplete; deferred jobs: "+", ".join(deferred),flush=True)
+        return 2
     return 0
 if __name__=="__main__":sys.exit(main())
