@@ -13,6 +13,6 @@ mkdir -p "$VIKING_WORK"
 python3 -m venv "$VIKING_WORK/texture-venv"
 PY="$VIKING_WORK/texture-venv/bin/python"
 "$PY" -c 'import numpy,PIL' || "$PY" -m pip install numpy pillow
-"$PY" "$P/generate-textures.py" "$VIKING_WORK/textures" --size "${TEXTURE_SIZE:-2048}"
+"$PY" "$P/generate-textures.py" "$VIKING_WORK/textures" --size "1024"
 echo "Textures generated. Starting sequential production."
 "$PY" "$P/production-manager.py"
