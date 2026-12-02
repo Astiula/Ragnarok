@@ -147,14 +147,22 @@ static func make_character(label: String, team: int) -> Node3D:
     body.add_child(weapon)
     weapon.position = Vector3(0.52, 0.95, 0)
     if label == "Thor":
-        var hammer := load("res://assets/packs/default/weapons/mjolnir/mjolnir_v5.glb") as PackedScene
-        if hammer != null:
-            var model := hammer.instantiate() as Node3D
-            if model != null:
+        for path in [
+            "res://assets/packs/default/weapons/mjolnir/mjolnir.glb",
+            "res://assets/packs/default/weapons/mjolnir/mjolnir_v5.glb",
+        ]:
+            if not ResourceLoader.exists(path, "PackedScene"):
+                continue
+            var hammer := ResourceLoader.load(path, "PackedScene") as PackedScene
+            if hammer == null:
+                continue
+            var model := hammer.instantiate()
+            if model is Node3D:
                 weapon.add_child(model)
-            else:
-                fallback_hammer(weapon, leather, steel)
-        else:
+                break
+            if model != null:
+                model.free()
+        if weapon.get_child_count() == 0:
             fallback_hammer(weapon, leather, steel)
     elif label == "Odin":
         const GUNGNIR_PATH := "res://assets/packs/default/weapons/gungnir/gungnir.glb"

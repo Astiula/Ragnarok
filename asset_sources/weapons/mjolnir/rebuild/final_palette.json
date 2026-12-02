@@ -1,0 +1,148 @@
+{
+  "materials": [
+    {
+      "id": "m1",
+      "name": "forged charcoal steel",
+      "color": [
+        0.3333333333333333,
+        0.34901960784313724,
+        0.38823529411764707
+      ],
+      "hex": "#555963",
+      "material": "metal",
+      "roughness": 0.38,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.13,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "head bevels and recessed charges"
+    },
+    {
+      "id": "m2",
+      "name": "aged bronze",
+      "color": [
+        0.596078431372549,
+        0.4392156862745098,
+        0.2901960784313726
+      ],
+      "hex": "#98704a",
+      "material": "metal",
+      "roughness": 0.42,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.19,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "mirrored end frames and heel"
+    },
+    {
+      "id": "m3",
+      "name": "warm gold inlay",
+      "color": [
+        0.8431372549019608,
+        0.6745098039215687,
+        0.34509803921568627
+      ],
+      "hex": "#d7ac58",
+      "material": "metal",
+      "roughness": 0.32,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.08,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "lightning and knot relief"
+    },
+    {
+      "id": "m4",
+      "name": "oiled ash wood",
+      "color": [
+        0.596078431372549,
+        0.47843137254901963,
+        0.34901960784313724
+      ],
+      "hex": "#987a59",
+      "material": "wood",
+      "roughness": 0.56,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.07,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "exposed haft"
+    },
+    {
+      "id": "m5",
+      "name": "dark grip leather",
+      "color": [
+        0.2235294117647059,
+        0.1607843137254902,
+        0.13333333333333333
+      ],
+      "hex": "#392922",
+      "material": "leather",
+      "roughness": 0.66,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "grip and raised bands"
+    },
+    {
+      "id": "m6",
+      "name": "brown strap leather",
+      "color": [
+        0.396078431372549,
+        0.27058823529411763,
+        0.21568627450980393
+      ],
+      "hex": "#654537",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.11,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "wrist loop"
+    },
+    {
+      "id": "m7",
+      "name": "bronze rivet highlights",
+      "color": [
+        0.7098039215686275,
+        0.5490196078431373,
+        0.38823529411764707
+      ],
+      "hex": "#b58c63",
+      "material": "metal",
+      "roughness": 0.34,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.1,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "small rivets on frames"
+    },
+    {
+      "id": "m8",
+      "name": "polished edge gold",
+      "color": [
+        0.9254901960784314,
+        0.803921568627451,
+        0.5294117647058824
+      ],
+      "hex": "#eccd87",
+      "material": "metal",
+      "roughness": 0.26,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.04,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "lightning relief face"
+    }
+  ]
+}
