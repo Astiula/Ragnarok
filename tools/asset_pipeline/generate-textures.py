@@ -41,5 +41,5 @@ def generate(root,n):
         (p/"provenance.json").write_text(json.dumps({"generator":"Viking Gods procedural textures","seed":1982+idx,"resolution":n,"source":"original synthetic noise; not scanned material"},indent=2))
         print(name,flush=True)
 if __name__=="__main__":
-    p=argparse.ArgumentParser();p.add_argument("output",type=Path);p.add_argument("--size",type=int,choices=[1024,2048,4096],default=2048)
+    p=argparse.ArgumentParser();p.add_argument("output",type=Path);p.add_argument("--size",type=int,choices=[1024,2048,4096],default=1024)
     a=p.parse_args();generate(a.output,a.size)
