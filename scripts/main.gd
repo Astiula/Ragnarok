@@ -1,7 +1,7 @@
 extends Control
 ## Grywalny prototyp. Reguly walki i rozmieszczenie SA TYMCZASOWE.
-const COLS := 16
-const ROWS := 11
+const COLS := 15
+const ROWS := 10
 const RADIUS := 36.0
 const DX := 62.35
 const DY := 54.0
@@ -60,7 +60,7 @@ func _setup_controls() -> void:
     stack.add_theme_constant_override("separation", 13)
     panel.add_child(stack)
     var title := Label.new()
-    title.text = "VIKING GODS"
+    title.text = "RAGNAROK"
     title.add_theme_font_size_override("font_size", 25)
     stack.add_child(title)
     var subtitle := Label.new()
@@ -123,20 +123,21 @@ func new_game() -> void:
     turn_number = 1
     chosen = -1
     game_over = false
-    _add_piece("Odin", 0, 4, Vector2i(1, 7))
-    _add_piece("Thor", 0, 5, Vector2i(3, 8))
-    _add_piece("Dwalin", 0, 2, Vector2i(2, 6))
-    _add_piece("Freke/Gere", 0, 2, Vector2i(5, 8))
-    _add_piece("Wojownicy", 0, 1, Vector2i(4, 9))
-    _add_piece("Wojownicy", 0, 1, Vector2i(1, 9))
-    _add_piece("Yggdrasill", 0, 4, Vector2i(2, 9))
-    _add_piece("Loki", 1, 4, Vector2i(13, 7))
-    _add_piece("Fenris", 1, 4, Vector2i(12, 8))
-    _add_piece("Garm", 1, 4, Vector2i(14, 8))
-    _add_piece("Lodowy gigant", 1, 2, Vector2i(12, 1))
-    _add_piece("Plomienny gigant", 1, 2, Vector2i(14, 6))
-    _add_piece("Plomienny gigant", 1, 2, Vector2i(13, 9))
-    _add_piece("Hela", 2, 0, Vector2i(8, 5))
+    _add_piece("Odin", 0, 4, Vector2i(3, 5))
+    _add_piece("Thor", 0, 5, Vector2i(4, 5))
+    _add_piece("Dwalin", 0, 2, Vector2i(2, 5))
+    _add_piece("Freke/Gere", 0, 2, Vector2i(5, 6))
+    _add_piece("Wojownicy", 0, 1, Vector2i(4, 4))
+    _add_piece("Wojownicy", 0, 1, Vector2i(2, 6))
+    _add_piece("Heimdall", 0, 3, HEIMDALL_HOME)
+    _add_piece("Yggdrasill", 0, 4, Vector2i(2, 4))
+    _add_piece("Loki", 1, 4, Vector2i(14, 7))
+    _add_piece("Fenris", 1, 4, Vector2i(11, 5))
+    _add_piece("Garm", 1, 4, Vector2i(10, 6))
+    _add_piece("Lodowy gigant", 1, 2, Vector2i(10, 2))
+    _add_piece("Plomienny gigant", 1, 2, Vector2i(12, 4))
+    _add_piece("Plomienny gigant", 1, 2, Vector2i(12, 7))
+    _add_piece("Hela", 2, 0, HELA_HOME)
     log_lines = ["Nowa gra. Ruch Chaosu.", "Rozstawienie jest pogladowe."]
     _refresh()
 
@@ -151,6 +152,8 @@ func _hex_at(mouse: Vector2) -> Vector2i:
     var dist := 99999.0
     for r in range(ROWS):
         for q in range(COLS):
+            if not _valid_cell(Vector2i(q, r)):
+                continue
             var d := _center(Vector2i(q, r)).distance_to(mouse)
             if d < dist:
                 dist = d
@@ -175,19 +178,30 @@ func _occupied(cell: Vector2i) -> int:
             return i
     return -1
 
+const HELA_HOME := Vector2i(7, 1)
+const HEIMDALL_HOME := Vector2i(5, 5)
+const RIVER := [7, 7, 6, 6, 7, 7, 8, 8, 7, 7]
+const BRIDGE := [Vector2i(14, 2), Vector2i(13, 2), Vector2i(12, 3), Vector2i(12, 4), Vector2i(11, 4), Vector2i(11, 5), Vector2i(10, 6), Vector2i(10, 7), Vector2i(11, 7), Vector2i(12, 7), Vector2i(13, 7), Vector2i(14, 7)]
+
+func _valid_cell(cell: Vector2i) -> bool:
+    if cell.x < 0 or cell.x >= COLS or cell.y < 0 or cell.y >= ROWS:
+        return false
+    var inset := 2 if cell.y == 0 or cell.y == ROWS - 1 else (1 if cell.y == 1 or cell.y == ROWS - 2 else 0)
+    return cell.x >= inset and cell.x < COLS - inset
+
 func _terrain(cell: Vector2i) -> String:
-    if cell.y <= 2 and cell.x >= 9 and cell.x <= 12:
-        return "lodowiec"
-    if cell.x >= 12 and cell.y >= 3 and cell.y <= 6:
-        return "las"
-    if cell.x >= 3 and cell.x <= 6 and cell.y >= 5 and cell.y <= 7:
-        return "las"
-    if (cell.x >= 3 and cell.x <= 5 and cell.y <= 3) or (cell.y >= 8 and cell.x >= 6 and cell.x <= 10):
-        return "wzgorza"
-    if cell.x >= 11 and cell.y >= 9:
+    if cell in BRIDGE:
         return "most"
-    if absf(float(cell.x) - (3.3 + sin(float(cell.y) * 0.7) * 1.1)) < 0.42:
+    if cell == HELA_HOME or cell == HEIMDALL_HOME:
+        return "rownina"
+    if cell.x == RIVER[cell.y]:
         return "rzeka"
+    if cell.y <= 2 and cell.x >= 9 and cell.x <= 11:
+        return "lodowiec"
+    if (cell.x >= 2 and cell.x <= 4 and cell.y >= 2 and cell.y <= 4) or (cell.x >= 9 and cell.x <= 11 and cell.y >= 3 and cell.y <= 5):
+        return "las"
+    if (cell.x >= 4 and cell.x <= 5 and cell.y >= 6 and cell.y <= 8) or (cell.x >= 12 and cell.y >= 5 and cell.y <= 6):
+        return "wzgorza"
     return "rownina"
 
 func _movement_cells(piece_index: int) -> Array[Vector2i]:
@@ -207,7 +221,7 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
         for row in range(maxi(0, pos.y - 1), mini(ROWS, pos.y + 2)):
             for col in range(maxi(0, pos.x - 1), mini(COLS, pos.x + 2)):
                 var nxt := Vector2i(col, row)
-                if _distance(pos, nxt) != 1 or costs.has(nxt) or _occupied(nxt) >= 0:
+                if not _valid_cell(nxt) or _distance(pos, nxt) != 1 or costs.has(nxt) or _occupied(nxt) >= 0:
                     continue
                 var cost: int = int(costs[pos]) + 1
                 if cost > 2:
@@ -248,7 +262,7 @@ func _input(event: InputEvent) -> void:
         _click_board(_hex_at(event.position))
 
 func _click_board(cell: Vector2i) -> void:
-    if cell.x < 0:
+    if not _valid_cell(cell):
         return
     var occupant := _occupied(cell)
     if occupant >= 0 and int(pieces[occupant].team) == current_side and not pieces[occupant].acted:
@@ -293,7 +307,7 @@ func _retreat(p: Dictionary) -> void:
     for y in range(ROWS):
         for x in range(COLS):
             var cell := Vector2i(x,y)
-            if _distance(cell,_pos(p)) != 1 or _occupied(cell) >= 0:
+            if not _valid_cell(cell) or _distance(cell,_pos(p)) != 1 or _occupied(cell) >= 0:
                 continue
             options.append(cell)
             if not _enemy_near(cell,int(p.team)):
@@ -380,7 +394,7 @@ func _process(_delta: float) -> void:
                     _combat(idx,pieces.find(d))
                     break
         else:
-            var goal := Vector2i(2,9)
+            var goal := Vector2i(2,4)
             for d in pieces:
                 if d.label == "Yggdrasill":
                     goal = _pos(d)
@@ -430,7 +444,7 @@ func _refresh() -> void:
 
 func save_game() -> void:
     var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase}
-    var file := FileAccess.open("user://viking_save.json", FileAccess.WRITE)
+    var file := FileAccess.open("user://ragnarok_map_v1_save.json", FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
         return
@@ -440,11 +454,11 @@ func save_game() -> void:
     _refresh()
 
 func load_game() -> void:
-    if not FileAccess.file_exists("user://viking_save.json"):
+    if not FileAccess.file_exists("user://ragnarok_map_v1_save.json"):
         _add_log("Nie znaleziono zapisu.")
         _refresh()
         return
-    var file := FileAccess.open("user://viking_save.json", FileAccess.READ)
+    var file := FileAccess.open("user://ragnarok_map_v1_save.json", FileAccess.READ)
     if file == null:
         return
     var parsed: Variant = JSON.parse_string(file.get_as_text())
@@ -475,11 +489,13 @@ func load_game() -> void:
 
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
-    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
+    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
     draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — zasady Encore w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
         for col in range(COLS):
             var cell := Vector2i(col, row)
+            if not _valid_cell(cell):
+                continue
             var center := _center(cell)
             var corners := PackedVector2Array()
             for k in range(6):
@@ -496,6 +512,8 @@ func _draw() -> void:
             draw_colored_polygon(corners, base)
             for k in range(6):
                 draw_line(corners[k], corners[(k + 1) % 6], Color("#27353a"), 1.2)
+            if cell == HELA_HOME or cell == HEIMDALL_HOME:
+                draw_string(ThemeDB.fallback_font, center + Vector2(-28, -23), "HELA" if cell == HELA_HOME else "HEIMDALL", HORIZONTAL_ALIGNMENT_LEFT, -1, 11, Color.WHITE)
             if type == "las":
                 draw_circle(center + Vector2(0, -4), 12, Color("#244b38"))
                 draw_circle(center + Vector2(-7, 0), 8, Color("#2d6943"))
