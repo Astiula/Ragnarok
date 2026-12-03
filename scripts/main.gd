@@ -189,13 +189,16 @@ func _valid_cell(cell: Vector2i) -> bool:
     var inset := 2 if cell.y == 0 or cell.y == ROWS - 1 else (1 if cell.y == 1 or cell.y == ROWS - 2 else 0)
     return cell.x >= inset and cell.x < COLS - inset
 
+func _crosses_river(a: Vector2i, b: Vector2i) -> bool:
+    if not _valid_cell(a) or not _valid_cell(b) or _distance(a, b) != 1:
+        return false
+    return (a.x < RIVER[a.y]) != (b.x < RIVER[b.y])
+
 func _terrain(cell: Vector2i) -> String:
     if cell in BRIDGE:
         return "most"
     if cell == HELA_HOME or cell == HEIMDALL_HOME:
         return "rownina"
-    if cell.x == RIVER[cell.y]:
-        return "rzeka"
     if cell.y <= 2 and cell.x >= 9 and cell.x <= 11:
         return "lodowiec"
     if (cell.x >= 2 and cell.x <= 4 and cell.y >= 2 and cell.y <= 4) or (cell.x >= 9 and cell.x <= 11 and cell.y >= 3 and cell.y <= 5):
@@ -223,12 +226,15 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
                 var nxt := Vector2i(col, row)
                 if not _valid_cell(nxt) or _distance(pos, nxt) != 1 or costs.has(nxt) or _occupied(nxt) >= 0:
                     continue
-                var cost: int = int(costs[pos]) + 1
+                var crossing := _crosses_river(pos, nxt) and Rules.river_limits(str(p.label), advanced)
+                if crossing and int(costs[pos]) != 0:
+                    continue
+                var cost: int = int(costs[pos]) + (2 if crossing else 1)
                 if cost > 2:
                     continue
                 costs[nxt] = cost
                 result.append(nxt)
-                if not _enemy_near(nxt,current_side) and not Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) and not (_terrain(nxt) == "rzeka" and Rules.river_limits(str(p.label),advanced)):
+                if not _enemy_near(nxt,current_side) and not Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) and not crossing:
                     frontier.append(nxt)
     return result
 
@@ -333,7 +339,7 @@ func _combat(attacker: int, defender: int) -> void:
     for p in pieces:
         if p != a and p.team == a.team and _distance(_pos(p),_pos(a)) == 1:
             support.append(str(p.label))
-    var score: int = Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_terrain(_pos(d)) == "rzeka",advanced,support)-int(d.power)
+    var score: int = Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_crosses_river(_pos(a), _pos(d)),advanced,support)-int(d.power)
     var result: String = Rules.outcome(score,roll,str(d.label),advanced)
     a.acted = true
     _add_log("%s / %s: K6=%d, %s" % [a.label,d.label,roll,result])
@@ -523,6 +529,19 @@ func _draw() -> void:
             elif type == "wzgorza":
                 draw_line(center + Vector2(-16, 10), center + Vector2(-3, -9), Color("#dfc59c"), 3)
                 draw_line(center + Vector2(-3, -9), center + Vector2(15, 10), Color("#dfc59c"), 3)
+    for r in range(ROWS):
+        for q in range(COLS):
+            var a := Vector2i(q, r)
+            if not _valid_cell(a):
+                continue
+            for nr in range(maxi(0, r - 1), mini(ROWS, r + 2)):
+                for nq in range(maxi(0, q - 1), mini(COLS, q + 2)):
+                    var b := Vector2i(nq, nr)
+                    if not _crosses_river(a, b) or nr * COLS + nq <= r * COLS + q:
+                        continue
+                    var midpoint := (_center(a) + _center(b)) * 0.5
+                    var tangent := (_center(b) - _center(a)).normalized().orthogonal() * RADIUS * 0.5
+                    draw_line(midpoint - tangent, midpoint + tangent, Color("#367eaf"), 7.0, true)
     if chosen >= 0 and chosen < pieces.size():
         var origin := _center(Vector2i(int(pieces[chosen].q), int(pieces[chosen].r)))
         draw_arc(origin, 30, 0, TAU, 48, Color("#fff9a4"), 4)
