@@ -8,6 +8,7 @@ const DY := 54.0
 const ORIGIN := Vector2(42, 116)
 const BLUE := Color("#6ab9e8")
 const GOLD := Color("#f0be59")
+const COUNTER_TOP := "res://assets/packs/default/board/counters/counter_top.png"
 const DARK := Color("#07121e")
 var pieces: Array[Dictionary] = []
 var current_side := 1
@@ -34,9 +35,12 @@ var button_save: Button
 var button_load: Button
 var status_label: Label
 var hover_hex := Vector2i(-1, -1)
+var counter_top: Texture2D
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_PASS
+    if ResourceLoader.exists(COUNTER_TOP, "Texture2D"):
+        counter_top = load(COUNTER_TOP) as Texture2D
     _setup_controls()
     var music := AudioStreamPlayer.new()
     add_child(music)
@@ -514,10 +518,15 @@ func _draw() -> void:
         var team: int = int(p.team)
         var location := _center(Vector2i(int(p.q), int(p.r)))
         var tint := BLUE if team == 0 else (GOLD if team == 1 else Color("#bc9cc7"))
-        draw_circle(location + Vector2(3, 5), 23, Color(0, 0, 0, 0.42))
-        draw_circle(location, 23, Color("#1b2834"))
-        draw_arc(location, 23, 0, TAU, 40, tint, 4)
-        draw_circle(location, 17, tint.darkened(0.55))
+        if counter_top != null:
+            var footprint := Rect2(location - Vector2(21, 21), Vector2(42, 42))
+            draw_texture_rect(counter_top, Rect2(footprint.position + Vector2(3, 4), footprint.size), false, Color(0, 0, 0, 0.42))
+            draw_texture_rect(counter_top, footprint, false, tint.darkened(0.38))
+        else:
+            draw_circle(location + Vector2(3, 5), 23, Color(0, 0, 0, 0.42))
+            draw_circle(location, 23, Color("#1b2834"))
+            draw_arc(location, 23, 0, TAU, 40, tint, 4)
+            draw_circle(location, 17, tint.darkened(0.55))
         var letter := str(p.label).substr(0, 2).to_upper()
         draw_string(ThemeDB.fallback_font, location + Vector2(-12, 3), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
         draw_string(ThemeDB.fallback_font, location + Vector2(-4, 18), str(p.power) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff1bb"))

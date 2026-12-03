@@ -1,0 +1,340 @@
+{
+  "method": "Text-only deterministic Blender build under the simple board props provision",
+  "blender": "5.3.0",
+  "blender_reimport": "passed",
+  "closed_manifold_source": true,
+  "triangles": 92,
+  "dimensions_m": [
+    1.25,
+    1.25,
+    0.13500000536441803
+  ],
+  "origin": "Bottom centre",
+  "collision_proxy": "Centred BoxShape3D, 1.25 x 0.135 x 1.25 m",
+  "lod": "Single shared mesh below the 500-triangle counter ceiling",
+  "rig": "Static counter",
+  "pbr_source": "/home/kondar/Viking-Production/rebuild/textures/ash_wood",
+  "pbr_provenance": {
+    "generator": "Viking Gods procedural textures",
+    "seed": 1986,
+    "resolution": 1024,
+    "source": "original synthetic noise; not scanned material"
+  },
+  "pbr_maps": {
+    "basecolor": "sRGB",
+    "roughness": "linear",
+    "normal": "OpenGL +Y",
+    "metallic": 0
+  },
+  "embedded_image_sizes": [
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ],
+    [
+      512,
+      512
+    ]
+  ],
+  "top_sprite_size": [
+    256,
+    256
+  ],
+  "roster": "data/tsr_roster.json",
+  "roster_source": "User supplied photograph of TSR 1982 counter sheet",
+  "roster_scope": "Counter inventory only; setup, special abilities and Hela allegiance not established by sheet. Null strength means not printed.",
+  "inventory_count": 41,
+  "inventory": [
+    {
+      "name": "Thor",
+      "strength": 5,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Odin",
+      "strength": 4,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Heimdall",
+      "strength": 4,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Frey",
+      "strength": 3,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Magni",
+      "strength": 3,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Modi",
+      "strength": 3,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Tyr",
+      "strength": 3,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Vidar",
+      "strength": 3,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Dvalin",
+      "strength": 2,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Freke/Gere",
+      "strength": 2,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Forsetti",
+      "strength": 2,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Sif",
+      "strength": 2,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Uller",
+      "strength": 2,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Storm – Frey",
+      "strength": null,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Valkyries",
+      "strength": 1,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Einheriar",
+      "strength": 1,
+      "count": 6,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Einheriar",
+      "strength": 1,
+      "count": 6,
+      "sheet_group": "asgard",
+      "copy": 2
+    },
+    {
+      "name": "Einheriar",
+      "strength": 1,
+      "count": 6,
+      "sheet_group": "asgard",
+      "copy": 3
+    },
+    {
+      "name": "Einheriar",
+      "strength": 1,
+      "count": 6,
+      "sheet_group": "asgard",
+      "copy": 4
+    },
+    {
+      "name": "Einheriar",
+      "strength": 1,
+      "count": 6,
+      "sheet_group": "asgard",
+      "copy": 5
+    },
+    {
+      "name": "Einheriar",
+      "strength": 1,
+      "count": 6,
+      "sheet_group": "asgard",
+      "copy": 6
+    },
+    {
+      "name": "Yggdrasil",
+      "strength": 4,
+      "count": 1,
+      "sheet_group": "asgard",
+      "copy": 1
+    },
+    {
+      "name": "Jormangandr",
+      "strength": 5,
+      "count": 1,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Loki",
+      "strength": 4,
+      "count": 1,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Fenris",
+      "strength": 4,
+      "count": 1,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Garm",
+      "strength": 4,
+      "count": 1,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Hela",
+      "strength": null,
+      "count": 1,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Surtur",
+      "strength": 3,
+      "count": 1,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Fire Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Fire Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 2
+    },
+    {
+      "name": "Fire Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 3
+    },
+    {
+      "name": "Fire Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 4
+    },
+    {
+      "name": "Fire Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 5
+    },
+    {
+      "name": "Fire Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 6
+    },
+    {
+      "name": "Thrym",
+      "strength": 3,
+      "count": 1,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Frost Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 1
+    },
+    {
+      "name": "Frost Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 2
+    },
+    {
+      "name": "Frost Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 3
+    },
+    {
+      "name": "Frost Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 4
+    },
+    {
+      "name": "Frost Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 5
+    },
+    {
+      "name": "Frost Giants",
+      "strength": 2,
+      "count": 6,
+      "sheet_group": "chaos",
+      "copy": 6
+    }
+  ]
+}

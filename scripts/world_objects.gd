@@ -1,10 +1,28 @@
 extends RefCounted
 const F = preload("res://scripts/character_factory.gd")
+const COUNTER_MODEL := "res://assets/packs/default/board/counters/counter.glb"
+
 static func counter(label: String, strength: int, team: int) -> Node3D:
     var root := Node3D.new()
-    var color := Color("#315e89") if team==0 else Color("#a97a32")
-    F.box(root,Vector3(0,0.06,0),Vector3(1.25,0.12,1.25),color)
-    F.box(root,Vector3(0,0.13,0),Vector3(1.12,0.025,1.12),color.lightened(0.2))
+    var color := Color("#5488ba") if team == 0 else Color("#bc8d48")
+    if team == 2:
+        color = Color("#bc9cc7")
+    var model: PackedScene
+    if ResourceLoader.exists(COUNTER_MODEL, "PackedScene"):
+        model = load(COUNTER_MODEL) as PackedScene
+    if model != null:
+        var visual := model.instantiate()
+        root.add_child(visual)
+        for node in visual.find_children("*", "MeshInstance3D", true, false):
+            var mesh := node as MeshInstance3D
+            var wood := mesh.get_active_material(0) as BaseMaterial3D
+            if wood != null:
+                var tinted := wood.duplicate() as BaseMaterial3D
+                tinted.albedo_color = color
+                mesh.set_surface_override_material(0, tinted)
+    else:
+        F.box(root, Vector3(0, 0.06, 0), Vector3(1.25, 0.12, 1.25), color)
+        F.box(root, Vector3(0, 0.13, 0), Vector3(1.12, 0.025, 1.12), color.lightened(0.2))
     var text := Label3D.new()
     root.add_child(text)
     text.text = label+"\n"+(str(strength) if strength>=0 else "—")

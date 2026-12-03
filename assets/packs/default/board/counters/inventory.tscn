@@ -1,0 +1,665 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/packs/default/board/counters/counter.glb" id="1_counter"]
+
+[node name="CounterInventory" type="Node3D"]
+
+[node name="Asgard" type="Node3D" parent="."]
+position = Vector3(0, 0, 0.0)
+
+[node name="Counter01" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(0.0, 0, 0.0)
+metadata/roster_name = "Thor"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 5
+
+[node name="Print" type="Label3D" parent="Asgard/Counter01"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Thor\n5"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter02" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(1.4, 0, 0.0)
+metadata/roster_name = "Odin"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 4
+
+[node name="Print" type="Label3D" parent="Asgard/Counter02"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Odin\n4"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter03" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(2.8, 0, 0.0)
+metadata/roster_name = "Heimdall"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 4
+
+[node name="Print" type="Label3D" parent="Asgard/Counter03"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Heimdall\n4"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter04" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(4.2, 0, 0.0)
+metadata/roster_name = "Frey"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 3
+
+[node name="Print" type="Label3D" parent="Asgard/Counter04"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Frey\n3"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter05" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(5.6, 0, 0.0)
+metadata/roster_name = "Magni"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 3
+
+[node name="Print" type="Label3D" parent="Asgard/Counter05"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Magni\n3"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter06" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(7.0, 0, 0.0)
+metadata/roster_name = "Modi"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 3
+
+[node name="Print" type="Label3D" parent="Asgard/Counter06"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Modi\n3"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter07" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(8.4, 0, 0.0)
+metadata/roster_name = "Tyr"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 3
+
+[node name="Print" type="Label3D" parent="Asgard/Counter07"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Tyr\n3"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter08" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(9.8, 0, 0.0)
+metadata/roster_name = "Vidar"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 3
+
+[node name="Print" type="Label3D" parent="Asgard/Counter08"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Vidar\n3"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter09" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(11.2, 0, 0.0)
+metadata/roster_name = "Dvalin"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Asgard/Counter09"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Dvalin\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter10" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(12.6, 0, 0.0)
+metadata/roster_name = "Freke/Gere"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Asgard/Counter10"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Freke/Gere\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter11" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(14.0, 0, 0.0)
+metadata/roster_name = "Forsetti"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Asgard/Counter11"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Forsetti\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter12" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(0.0, 0, 1.4)
+metadata/roster_name = "Sif"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Asgard/Counter12"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Sif\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter13" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(1.4, 0, 1.4)
+metadata/roster_name = "Uller"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Asgard/Counter13"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Uller\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter14" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(2.8, 0, 1.4)
+metadata/roster_name = "Storm – Frey"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter14"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Storm – Frey"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter15" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(4.2, 0, 1.4)
+metadata/roster_name = "Valkyries"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter15"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Valkyries\n1"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter16" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(5.6, 0, 1.4)
+metadata/roster_name = "Einheriar"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter16"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Einheriar\n1"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter17" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(7.0, 0, 1.4)
+metadata/roster_name = "Einheriar"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 2
+metadata/printed_strength = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter17"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Einheriar\n1"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter18" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(8.4, 0, 1.4)
+metadata/roster_name = "Einheriar"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 3
+metadata/printed_strength = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter18"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Einheriar\n1"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter19" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(9.8, 0, 1.4)
+metadata/roster_name = "Einheriar"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 4
+metadata/printed_strength = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter19"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Einheriar\n1"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter20" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(11.2, 0, 1.4)
+metadata/roster_name = "Einheriar"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 5
+metadata/printed_strength = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter20"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Einheriar\n1"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter21" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(12.6, 0, 1.4)
+metadata/roster_name = "Einheriar"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 6
+metadata/printed_strength = 1
+
+[node name="Print" type="Label3D" parent="Asgard/Counter21"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Einheriar\n1"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter22" parent="Asgard" instance=ExtResource("1_counter")]
+position = Vector3(14.0, 0, 1.4)
+metadata/roster_name = "Yggdrasil"
+metadata/sheet_group = "asgard"
+metadata/sheet_copy = 1
+metadata/printed_strength = 4
+
+[node name="Print" type="Label3D" parent="Asgard/Counter22"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Yggdrasil\n4"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Chaos" type="Node3D" parent="."]
+position = Vector3(0, 0, 3.9)
+
+[node name="Counter01" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(0.0, 0, 0.0)
+metadata/roster_name = "Jormangandr"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 5
+
+[node name="Print" type="Label3D" parent="Chaos/Counter01"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Jormangandr\n5"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter02" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(1.4, 0, 0.0)
+metadata/roster_name = "Loki"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 4
+
+[node name="Print" type="Label3D" parent="Chaos/Counter02"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Loki\n4"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter03" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(2.8, 0, 0.0)
+metadata/roster_name = "Fenris"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 4
+
+[node name="Print" type="Label3D" parent="Chaos/Counter03"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Fenris\n4"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter04" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(4.2, 0, 0.0)
+metadata/roster_name = "Garm"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 4
+
+[node name="Print" type="Label3D" parent="Chaos/Counter04"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Garm\n4"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter05" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(5.6, 0, 0.0)
+metadata/roster_name = "Hela"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+
+[node name="Print" type="Label3D" parent="Chaos/Counter05"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Hela"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter06" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(7.0, 0, 0.0)
+metadata/roster_name = "Surtur"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 3
+
+[node name="Print" type="Label3D" parent="Chaos/Counter06"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Surtur\n3"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter07" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(8.4, 0, 0.0)
+metadata/roster_name = "Fire Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter07"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Fire Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter08" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(9.8, 0, 0.0)
+metadata/roster_name = "Fire Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 2
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter08"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Fire Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter09" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(11.2, 0, 0.0)
+metadata/roster_name = "Fire Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 3
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter09"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Fire Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter10" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(12.6, 0, 0.0)
+metadata/roster_name = "Fire Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 4
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter10"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Fire Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter11" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(14.0, 0, 0.0)
+metadata/roster_name = "Fire Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 5
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter11"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Fire Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter12" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(0.0, 0, 1.4)
+metadata/roster_name = "Fire Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 6
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter12"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Fire Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter13" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(1.4, 0, 1.4)
+metadata/roster_name = "Thrym"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 3
+
+[node name="Print" type="Label3D" parent="Chaos/Counter13"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Thrym\n3"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter14" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(2.8, 0, 1.4)
+metadata/roster_name = "Frost Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 1
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter14"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Frost Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter15" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(4.2, 0, 1.4)
+metadata/roster_name = "Frost Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 2
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter15"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Frost Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter16" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(5.6, 0, 1.4)
+metadata/roster_name = "Frost Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 3
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter16"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Frost Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter17" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(7.0, 0, 1.4)
+metadata/roster_name = "Frost Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 4
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter17"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Frost Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter18" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(8.4, 0, 1.4)
+metadata/roster_name = "Frost Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 5
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter18"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Frost Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
+
+[node name="Counter19" parent="Chaos" instance=ExtResource("1_counter")]
+position = Vector3(9.8, 0, 1.4)
+metadata/roster_name = "Frost Giants"
+metadata/sheet_group = "chaos"
+metadata/sheet_copy = 6
+metadata/printed_strength = 2
+
+[node name="Print" type="Label3D" parent="Chaos/Counter19"]
+position = Vector3(0, 0.145, 0)
+rotation = Vector3(-1.5707963, 0, 0)
+text = "Frost Giants\n2"
+font_size = 48
+pixel_size = 0.003
+outline_size = 8
+shaded = false
