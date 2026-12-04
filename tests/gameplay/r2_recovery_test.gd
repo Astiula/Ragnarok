@@ -26,6 +26,7 @@ func reset(advanced: bool) -> void:
     g.setup_active = false
     g.bridge_active = false
     g.hela_active = false
+    g.hela_home = Vector2i(8,5)
     g.command_points = [5,5]
     g.chosen = -1
     g.attackers.clear()
@@ -100,7 +101,7 @@ func _run() -> void:
         check(not g._command_heal(tree) and R2.recover(tree,10,false)==0,"Tree cannot heal")
         reset(advanced)
         thor = add("Thor",0,Vector2i(0,4),3)
-        var enemy := add("Garm",1,Vector2i(1,4),4)
+        add("Garm",1,Vector2i(1,4),4)
         g._damage(thor,3)
         check(not g.pieces.has(thor) and R2.recover(thor,2,false)==0,"Dead unit cannot recover")
         reset(advanced)
