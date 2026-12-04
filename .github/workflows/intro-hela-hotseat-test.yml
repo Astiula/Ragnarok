@@ -1,7 +1,7 @@
 name: Intro, Hela and hotseat regression
 on:
   push:
-    branches: ['fix/intro-hela-hotseat', 'fix/ragnarok-rules']
+    branches: ['fix/intro-hela-hotseat', 'fix/ragnarok-rules', 'feature/r2-recovery']
   workflow_dispatch:
 permissions:
   contents: read
@@ -31,3 +31,9 @@ jobs:
           timeout 150s Godot_v4.5.1-stable_linux.x86_64 --headless --path . --script res://tests/gameplay/ragnarok_rules_test.gd 2>&1 | tee /tmp/rules-regression.log
           grep -F 'PASS Ragnarok rules' /tmp/rules-regression.log
           ! grep -E 'SCRIPT ERROR:|Parse Error:' /tmp/rules-regression.log
+      - name: Run R2 recovery regression
+        run: |
+          set -o pipefail
+          timeout 150s Godot_v4.5.1-stable_linux.x86_64 --headless --path . --script res://tests/gameplay/r2_recovery_test.gd 2>&1 | tee /tmp/recovery-regression.log
+          grep -F 'PASS R2 recovery' /tmp/recovery-regression.log
+          ! grep -E 'SCRIPT ERROR:|Parse Error:' /tmp/recovery-regression.log
