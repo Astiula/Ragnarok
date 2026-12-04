@@ -77,6 +77,16 @@ func _run() -> void:
     check(game.hela_steps == 2 and game.hela_pending_roll == 2, "Second adjustment rejected")
     game._resolve_hela_roll(0)
     game._process(1.0)
+    # Switching from solo to hotseat before the scheduled AI phase cancels AI.
+    game.mode_picker.select(0)
+    game.mode_picker.item_selected.emit(0)
+    game.new_game()
+    game._process(0.1)
+    game.mode_picker.select(1)
+    game.mode_picker.item_selected.emit(1)
+    var pending_before := JSON.stringify(game.pieces)
+    game._process(2.0)
+    check(not game.attack_phase and pending_before == JSON.stringify(game.pieces), "Switching to hotseat cancels pending AI")
     game.mode_picker.select(0)
     game.mode_picker.item_selected.emit(0)
     game.new_game()
@@ -87,7 +97,7 @@ func _run() -> void:
     root.add_child(intro_game)
     intro_game.set_process(false)
     check(intro_game.intro_active and not intro_game.control_panel.visible, "Board controls hidden during intro")
-    var intro: Node = null
+    var intro = null
     for child in intro_game.get_children():
         if child.get_script() != null and child.get_script().resource_path == "res://scripts/intro.gd":
             intro = child
