@@ -16,6 +16,7 @@ func _run() -> void:
     game.play_intro_on_start = false
     root.add_child(game)
     game.set_process(false)
+    game.hela_manual.button_pressed = false
     check(not game.game_started, "No automatic Chaos turn before selecting a mode")
     game._process(2.0)
     check(not game.attack_phase, "AI must wait until explicit new game")
@@ -51,8 +52,15 @@ func _run() -> void:
         game._process(1.0)
         check(game.hela_steps == step + 1, "Hela automatically makes step %d" % (step+1))
     game._process(1.0)
-    check(not game.hela_active and game.current_side == 1 and not game.attack_phase and game.turn_number == 2, "Next Chaos round after three steps")
+    check(game.bridge_active and game.turn_number == 1, "Bridge after Hela")
+    for i in range(2):
+        for cell in game._bridge_cells():
+            if game._occupied(cell) < 0:
+                game._collapse_bridge(cell)
+                break
+    check(not game.hela_active and game.current_side == 1 and not game.attack_phase and game.turn_number == 2, "Next Chaos round after bridge")
     game.pieces.clear()
+    game.hela_home = Vector2i(8,5)
     game._add_piece("Hela", 2, 0, Vector2i(0,0))
     game._add_piece("Loki", 1, 4, Vector2i(1,0))
     game._add_piece("Yggdrasill", 0, 4, Vector2i(0,1))
@@ -77,6 +85,8 @@ func _run() -> void:
     check(game.hela_steps == 2 and game.hela_pending_roll == 2, "Second adjustment rejected")
     game._resolve_hela_roll(0)
     game._process(1.0)
+    for i in range(2):
+        game._collapse_bridge(game._bridge_cells()[0])
     # Switching from solo to hotseat before the scheduled AI phase cancels AI.
     game.mode_picker.select(0)
     game.mode_picker.item_selected.emit(0)
