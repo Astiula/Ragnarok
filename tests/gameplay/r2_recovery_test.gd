@@ -27,7 +27,8 @@ func reset(advanced: bool) -> void:
     g.bridge_active = false
     g.hela_active = false
     g.hela_home = Vector2i(8,5)
-    g.command_points = [5,5]
+    g.command_points[0] = 5
+    g.command_points[1] = 5
     g.chosen = -1
     g.attackers.clear()
     g.storm_target = {}
@@ -114,7 +115,8 @@ func _run() -> void:
     saved.battle_healed = 1
     saved.rest_blocked = true
     saved.heal_ready = 4
-    g.command_points = [3,7]
+    g.command_points[0] = 3
+    g.command_points[1] = 7
     g.save_game()
     saved.hp = 5
     g.load_game()
