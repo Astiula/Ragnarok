@@ -50,3 +50,7 @@ Kolejne etapy: implementacja i testy mechaniki R2.0, integracja mapy A6-3D, prod
 Ragnarok jest samodzielnym projektem inspirowanym mitologią nordycką oraz tradycją strategicznych gier planszowych. Własny kod, mapa, grafika, modele, narracja i instrukcja są założeniami projektu. Nie jest oficjalną adaptacją ani produktem powiązanym z innym wydawcą gier. Przed publiczną dystrybucją wymagane są weryfikacja praw do zasobów, audyt licencji oraz sprawdzenie nazwy handlowej.
 
 Projekt w trakcie rozwoju. Niniejszy opis nie stanowi licencji na kopiowanie ani rozpowszechnianie zasobów.
+
+**© 2026 Astiula – Ragnarok. Wszystkie prawa zastrzeżone (All rights reserved).**
+
+Zastrzeżenie dotyczy własnych elementów projektu w zakresie przysługujących do nich praw. Zasoby i komponenty osób trzecich pozostają objęte właściwymi dla nich licencjami. Publiczna dostępność repozytorium nie oznacza udzielenia licencji na wykorzystywanie, modyfikowanie ani rozpowszechnianie chronionych elementów projektu poza zakresem dozwolonym przez prawo lub warunki platformy GitHub.
