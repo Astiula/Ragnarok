@@ -70,7 +70,18 @@ var setup_picker: CheckButton
 var setup_active := false
 var setup_side := 1
 var winner := -1
-const SAVE_PATH := "user://ragnarok_rules_test_v1.json"
+const SAVE_PATH := "user://ragnarok_r2_recovery_v1.json"
+const R2 = preload("res://scripts/r2_combat.gd")
+var command_points: Array[int] = [5,5]
+var heal_button: Button
+var skill_heal_button: Button
+var heal_source: Dictionary = {}
+var pool_queue: Array[Dictionary] = []
+var pool_amount := 0
+var pool_side := -1
+var pool_heal := false
+var pending_retreat: Array[Dictionary] = []
+var pending_retreat_side := -1
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_PASS
@@ -157,6 +168,24 @@ func _setup_controls() -> void:
         _refresh()
     )
     storm_button.hide()
+    heal_button = _new_button(stack,"Leczenie: 1 PŻ / 2 PD")
+    heal_button.pressed.connect(func():
+        if chosen >= 0 and chosen < pieces.size():
+            _command_heal(pieces[chosen])
+        _refresh()
+    )
+    skill_heal_button = _new_button(stack,"Zdolność leczenia")
+    skill_heal_button.pressed.connect(func():
+        if chosen >= 0 and chosen < pieces.size():
+            var p := pieces[chosen]
+            if p.label == "Yggdrasill":
+                _support_heal(p,{})
+            elif p.label == "Walkirie":
+                heal_source = p
+        _refresh()
+    )
+    heal_button.hide()
+    skill_heal_button.hide()
     hela_manual = CheckButton.new()
     hela_manual.text = "Chaos: wybór korekty Heli"
     hela_manual.button_pressed = true
@@ -180,10 +209,8 @@ func _setup_controls() -> void:
     button_load = _new_button(stack, "Wczytaj gre")
     button_load.pressed.connect(load_game)
     var combat_help := _new_button(stack, "Tabela walki")
-    combat_help.tooltip_text = "K6  |  -5 -4 -3 -2 -1  0 +1 +2 +3 +4 +5\n"
-    for row in range(6):
-        combat_help.tooltip_text += "%d:  %s\n" % [row+1, "  ".join(PackedStringArray(Rules.TABLE[row])).replace("DRAW","--")]
-    combat_help.tooltip_text += "BP/AP: pokonany; BU/AU: odwrót; --: remis"
+    combat_help.tooltip_text = "Wynik = ATK − OBR + modyfikatory + K6\n≤0: atakujący −2 PŻ, odwrót\n1–2: atakujący −1 PŻ, odwrót\n3–4: obie strony −1 PŻ\n5–6: obrońca −1 PŻ\n7–8: obrońca −2 PŻ, odwrót\n9–10: obrońca −3 PŻ, odwrót\n11+: obrońca −4 PŻ, odwrót\nZwycięzca odzyskuje 1–2 PŻ (maks. 2 na rundę)."
+
     var terrain_help := _new_button(stack, "Legenda")
     terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: most\nNiebieskie zetony: Odin\nZlote zetony: Loki"
     var note := Label.new()
@@ -214,6 +241,11 @@ func new_game() -> void:
     storm_target = {}
     storm_select = false
     winner = -1
+    command_points = [5,5]
+    heal_source = {}
+    pool_queue.clear()
+    pool_amount = 0
+    pending_retreat.clear()
     pieces.clear()
     solo = mode_picker.selected == 0
     difficulty = difficulty_picker.selected
@@ -273,6 +305,7 @@ func new_game() -> void:
     for i in range(6):
         _add_piece("Lodowy gigant",1,2,ice.pop_front())
     log_lines = ["Nowa gra. Ruch Chaosu.", "40 postaci; Burza Freya jest znacznikiem."]
+    _mark_rest_danger()
     _refresh()
 
 func _is_bridge(cell: Vector2i) -> bool:
@@ -335,7 +368,10 @@ func _setup_click(cell: Vector2i) -> void:
     _refresh()
 
 func _add_piece(label: String, team: int, strength: int, pos: Vector2i) -> void:
-    pieces.append({"label": label, "team": team, "power": strength, "q": pos.x, "r": pos.y, "acted": false})
+    var p := {"label": label, "team": team, "power": strength, "q": pos.x, "r": pos.y, "acted": false}
+    R2.init_unit(p)
+    p["heal_ready"] = 1
+    pieces.append(p)
 
 func _center(cell: Vector2i) -> Vector2:
     return ORIGIN + Vector2(cell.x * DX + float(cell.y % 2) * DX * 0.5, cell.y * DY)
@@ -399,6 +435,7 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
                 if _valid_cell(cell) and _occupied(cell) < 0 and _distance(start,cell) <= 5:
                     result.append(cell)
         return result
+    var limit := R2.movement(p)
     var frontier: Array[Vector2i] = [start]
     var costs := {start: 0}
     while not frontier.is_empty():
@@ -410,7 +447,7 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
             if occupant >= 0 and int(pieces[occupant].team) != current_side:
                 continue
             var cost: int = int(costs[pos]) + 1
-            if cost > 2:
+            if cost > limit:
                 continue
             var river := _crosses_river(pos,nxt) and Rules.river_limits(str(p.label),advanced)
             if river and cost != 1:
@@ -418,7 +455,7 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
             var stops := river or _enemy_near(nxt,current_side) or Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) or _hela_lethal(nxt,str(p.label))
             if occupant < 0 and nxt not in result:
                 result.append(nxt)
-            if not stops and cost < 2 and (not costs.has(nxt) or cost < int(costs[nxt])):
+            if not stops and cost < limit and (not costs.has(nxt) or cost < int(costs[nxt])):
                 costs[nxt] = cost
                 frontier.append(nxt)
     return result
@@ -433,11 +470,11 @@ func _show_lore(index: int) -> void:
         lore_popup = AcceptDialog.new()
         add_child(lore_popup)
     lore_popup.title = str(p.label)
-    lore_popup.dialog_text = "Siła: " + (str(p.power) if int(p.team) != 2 else "—") + "\n\n" + str(LORE.get(str(p.label), "Brak opisu tej postaci w dostarczonym tekście."))
+    lore_popup.dialog_text = "PŻ: %d/%d | ATK: %d | OBR: %d" % [p.hp,p.max_hp,R2.attack(p),R2.defense(p)] + "\n\n" + str(LORE.get(str(p.label), "Brak opisu tej postaci w dostarczonym tekście."))
     lore_popup.popup_centered(Vector2i(580,240))
 
 func _input(event: InputEvent) -> void:
-    if intro_active or not game_started or hela_active or ai_busy or battle_active or (solo and current_side == 1 and not setup_active and retreat_queue.is_empty() and not bridge_active):
+    if intro_active or not game_started or hela_active or ai_busy or battle_active or (solo and current_side == 1 and not setup_active and retreat_queue.is_empty() and not bridge_active and pool_amount==0):
         return
     if is_instance_valid(lore_popup) and lore_popup.visible:
         return
@@ -462,6 +499,11 @@ func _click_board(cell: Vector2i) -> void:
         if not solo:
             _collapse_bridge(cell)
         return
+    if pool_amount > 0:
+        var index := _occupied(cell)
+        if index >= 0 and not (solo and pool_side == 1):
+            _allocate_pool(pieces[index])
+        return
     if not retreat_queue.is_empty():
         if not (solo and retreat_side == 1):
             _retreat_to(cell)
@@ -469,6 +511,12 @@ func _click_board(cell: Vector2i) -> void:
     if not _valid_cell(cell) or (solo and current_side == 1):
         return
     var occupant := _occupied(cell)
+    if not heal_source.is_empty():
+        if occupant >= 0:
+            _support_heal(heal_source,pieces[occupant])
+        heal_source = {}
+        _refresh()
+        return
     if attack_phase:
         if occupant < 0:
             return
@@ -478,10 +526,11 @@ func _click_board(cell: Vector2i) -> void:
                 attackers.erase(p)
             else:
                 attackers.append(p)
-            chosen = -1
+            chosen = occupant
         elif int(p.team) == 1-current_side and not attackers.is_empty():
             _combat_group(attackers.duplicate(),p)
             attackers.clear()
+            chosen = -1
         _refresh()
         return
     if storm_select and chosen >= 0 and occupant >= 0:
@@ -502,6 +551,7 @@ func _click_board(cell: Vector2i) -> void:
         selected.q = cell.x
         selected.r = cell.y
         selected.acted = true
+        selected.rest_blocked = true
         _add_log("%s: ruch" % selected.label)
         chosen = -1
         storm_select = false
@@ -512,6 +562,7 @@ func _use_storm(frey: Dictionary,target: Dictionary) -> bool:
     if not advanced or attack_phase or frey.label != "Frey" or frey.acted or int(frey.team) != current_side or int(target.team) != 1-current_side or _distance(_pos(frey),_pos(target)) > 5:
         return false
     frey.acted = true
+    frey.rest_blocked = true
     storm_target = target
     _add_log("Burza Freya: %s nie może się poruszyć w następnej fazie ruchu." % target.label)
     return true
@@ -527,6 +578,7 @@ func _enemy_near(cell: Vector2i, side: int) -> bool:
 
 func _remove_piece(p: Dictionary) -> void:
     pieces.erase(p)
+    chosen = -1
     attackers.erase(p)
     if p == storm_target:
         storm_target = {}
@@ -556,13 +608,9 @@ func _prepare_retreat() -> void:
         var p: Dictionary = retreat_queue[0]
         if not pieces.has(p):
             retreat_queue.pop_front()
-        elif p.label == "Yggdrasill":
-            if not advanced:
-                _remove_piece(p)
-            retreat_queue.pop_front()
-        elif _retreat_options(p).is_empty():
-            _add_log("%s: brak odwrotu" % p.label)
-            _remove_piece(p)
+        elif p.label == "Yggdrasill" or _retreat_options(p).is_empty():
+            _add_log("%s: brak odwrotu, −2 PŻ" % p.label)
+            _damage(p,2)
             retreat_queue.pop_front()
         else:
             break
@@ -580,6 +628,7 @@ func _retreat_to(cell: Vector2i) -> void:
         return
     p.q = cell.x
     p.r = cell.y
+    p.rest_blocked = true
     retreat_queue.pop_front()
     _apply_hela_hazards()
     _prepare_retreat()
@@ -590,29 +639,145 @@ func _combat(attacker: int,defender: int) -> void:
 
 func _attack_difference(group: Array[Dictionary], d: Dictionary) -> int:
     var total := 0
+    var modifier := -1 if _terrain(_pos(d)) == "las" else 0
+    var directions: Array[Vector2i] = []
     for a in group:
-        var support: Array[String] = []
+        total += R2.attack(a)
+        if _terrain(_pos(a)) == "wzgorza" and _terrain(_pos(d)) != "wzgorza":
+            modifier += 1
+        if _west(_pos(a)) != _west(_pos(d)):
+            modifier -= 1
+        var offset := _axial(_pos(a))-_axial(_pos(d))
+        if _distance(_pos(a),_pos(d)) == 1:
+            directions.append(offset)
+        if advanced:
+            for supporter in pieces:
+                if supporter != a and supporter.team == a.team and _distance(_pos(supporter),_pos(a)) == 1:
+                    if supporter.label in ["Odin","Modi"] or (supporter.label=="Surtur" and a.label=="Plomienny gigant") or (supporter.label=="Thyrm" and a.label=="Lodowy gigant"):
+                        modifier += 1
+    for direction in directions:
+        if -direction in directions:
+            modifier += 2
+            break
+    return total-R2.defense(d)+clampi(modifier,-4,4)
+
+func _damage(p: Dictionary, amount: int) -> void:
+    if not pieces.has(p) or int(p.team)==2 or amount<=0:
+        return
+    p.rest_blocked = true
+    p.hp = maxi(0,int(p.hp)-amount)
+    if p.hp == 0:
+        _remove_piece(p)
+
+func _mark_rest_danger() -> void:
+    for p in pieces:
+        if int(p.team) in [0,1] and _enemy_near(_pos(p),int(p.team)):
+            p.rest_blocked = true
+
+func _rest_end_round() -> void:
+    _mark_rest_danger()
+    for p in pieces:
+        if not p.rest_blocked:
+            var healed := R2.recover(p,1,false)
+            if healed>0:
+                _add_log("%s: odpoczynek +%d PŻ" % [p.label,healed])
+        p.rest_blocked = false
+        p.battle_healed = 0
+    _mark_rest_danger()
+
+func _can_command_heal(p: Dictionary) -> bool:
+    return pieces.has(p) and int(p.team)==current_side and p.label!="Yggdrasill" and int(p.hp)<int(p.max_hp) and int(p.hp)>0 and not _enemy_near(_pos(p),current_side) and command_points[current_side]>=2 and not attack_phase and not game_over and not setup_active and not hela_active and not bridge_active and pool_amount==0 and retreat_queue.is_empty()
+
+func _command_heal(p: Dictionary) -> bool:
+    if not _can_command_heal(p):
+        return false
+    var gain := R2.recover(p,1,false)
+    if gain==0:
+        return false
+    command_points[current_side] -= 2
+    _add_log("%s: leczenie +1 PŻ (2 PD)" % p.label)
+    return true
+
+func _can_support(p: Dictionary) -> bool:
+    return pieces.has(p) and int(p.team)==current_side and p.label in ["Yggdrasill","Walkirie"] and not attack_phase and not p.acted and turn_number>=int(p.get("heal_ready",1)) and command_points[current_side]>=(3 if p.label=="Yggdrasill" else 2) and not game_over and not setup_active and not hela_active and not bridge_active and pool_amount==0 and retreat_queue.is_empty()
+
+func _support_heal(source: Dictionary,target: Dictionary) -> bool:
+    if not _can_support(source):
+        return false
+    var healed := 0
+    if source.label=="Yggdrasill":
         for p in pieces:
-            if p != a and p.team == a.team and _distance(_pos(p),_pos(a)) == 1:
-                support.append(str(p.label))
-        total += Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_west(_pos(a)) != _west(_pos(d)),advanced,support)
-    return total-int(d.power)
+            if p!=source and p.team==source.team and _distance(_pos(source),_pos(p))==1:
+                healed += R2.recover(p,1,false)
+    elif pieces.has(target) and target.team==source.team and _distance(_pos(source),_pos(target))<=2:
+        healed = R2.recover(target,2,false)
+    if healed==0:
+        return false
+    command_points[current_side] -= 3 if source.label=="Yggdrasill" else 2
+    source.heal_ready = turn_number+3
+    source.acted = true
+    source.rest_blocked = true
+    _add_log("%s: leczenie +%d PŻ" % [source.label,healed])
+    return true
+
+func _pool_eligible(p: Dictionary) -> bool:
+    return pieces.has(p) and p in pool_queue and int(p.hp)>0 and (not pool_heal or (p.label!="Yggdrasill" and int(p.hp)<int(p.max_hp) and int(p.battle_healed)<2))
+
+func _allocate_pool(p: Dictionary) -> void:
+    if pool_amount<=0 or not _pool_eligible(p) or game_over:
+        return
+    if pool_heal:
+        var gain := R2.recover(p,1,true)
+        _add_log("%s: zwycięstwo +%d PŻ" % [p.label,gain])
+    else:
+        _damage(p,1)
+    pool_amount -= 1
+    _continue_resolution()
+
+func _continue_resolution() -> void:
+    if game_over:
+        pool_amount = 0
+        pool_queue.clear()
+        pending_retreat.clear()
+        _refresh()
+        return
+    var eligible: Array[Dictionary] = []
+    for p in pool_queue:
+        if _pool_eligible(p):
+            eligible.append(p)
+    if pool_amount>0 and not eligible.is_empty():
+        if eligible.size()==1:
+            _allocate_pool(eligible[0])
+        else:
+            _refresh()
+        return
+    pool_amount = 0
+    pool_queue.clear()
+    if not pending_retreat.is_empty():
+        var group := pending_retreat.duplicate()
+        pending_retreat.clear()
+        _queue_retreat(group,pending_retreat_side)
+    if not game_over:
+        _apply_hela_hazards()
+    _refresh()
 
 func _combat_group(group: Array[Dictionary], d: Dictionary, forced_roll: int = 0, animate: bool = true) -> bool:
-    if group.is_empty() or not attack_phase or game_over or not pieces.has(d) or int(d.team) != 1-current_side or not retreat_queue.is_empty():
+    if group.is_empty() or not attack_phase or game_over or not pieces.has(d) or int(d.team) != 1-current_side or not retreat_queue.is_empty() or pool_amount>0:
         return false
     var unique: Array[Dictionary] = []
     for a in group:
-        if a in unique or not pieces.has(a) or int(a.team) != current_side or a.acted or a.label == "Yggdrasill" or _distance(_pos(a),_pos(d)) > Rules.attack_range(str(a.label),advanced):
+        if a in unique or not pieces.has(a) or int(a.team) != current_side or a.acted or int(a.range)==0 or _distance(_pos(a),_pos(d)) > int(a.range):
             _add_log("Każdy atakujący musi być w zasięgu i nie może walczyć drugi raz.")
             return false
         unique.append(a)
     var roll := forced_roll if forced_roll in range(1,7) else randi_range(1,6)
-    var score := _attack_difference(group,d)
-    var result: String = Rules.outcome(score,roll,str(d.label),advanced)
+    var score := _attack_difference(group,d)+roll
+    var result := R2.resolve(score)
     for a in group:
         a.acted = true
-    _add_log("Atak %d / %s: K6=%d, różnica=%d, %s" % [group.size(),d.label,roll,score,result])
+        a.rest_blocked = true
+    d.rest_blocked = true
+    _add_log("Atak %d / %s: K6=%d, wynik=%d, straty %d/%d PŻ" % [group.size(),d.label,roll,score,result.a,result.d])
     if not ai_busy and animate:
         battle_active = true
         var battle := BattleView.new()
@@ -624,19 +789,28 @@ func _combat_group(group: Array[Dictionary], d: Dictionary, forced_roll: int = 0
         var visual_a := group[0].duplicate()
         visual_a["terrain"] = _terrain(_pos(group[0]))
         visual_a["roll"] = roll
-        visual_a["result"] = result
-        battle.play(visual_a,d,result == "BP")
-    match result:
-        "BP": _remove_piece(d)
-        "AP":
-            for a in group:
-                _remove_piece(a)
-        "BU":
-            var defending: Array[Dictionary] = [d]
-            _queue_retreat(defending,current_side)
-        "AU": _queue_retreat(group,1-current_side)
-    if not game_over:
-        _apply_hela_hazards()
+        visual_a["result"] = "BP" if int(result.d)>=int(d.hp) else ("BU" if result.retreat=="d" else ("AU" if result.retreat=="a" else "DRAW"))
+        battle.play(visual_a,d.duplicate(),result.winner=="a")
+    _damage(d,int(result.d))
+    if game_over:
+        _refresh()
+        return true
+    pending_retreat.clear()
+    if result.retreat=="a":
+        pending_retreat = group.duplicate()
+        pending_retreat_side = 1-current_side
+    elif result.retreat=="d" and pieces.has(d):
+        pending_retreat = [d]
+        pending_retreat_side = current_side
+    if result.winner=="d" and pieces.has(d):
+        var gain := R2.recover(d,int(result.heal),true)
+        if gain>0:
+            _add_log("%s: zwycięstwo +%d PŻ" % [d.label,gain])
+    pool_queue = group.duplicate()
+    pool_heal = result.winner=="a"
+    pool_side = current_side
+    pool_amount = int(result.heal) if pool_heal else int(result.a)
+    _continue_resolution()
     return true
 
 func _win(team: int) -> void:
@@ -647,7 +821,7 @@ func _win(team: int) -> void:
     _add_log("KONIEC GRY: wygrywa %s" % ("Asgard" if team == 0 else "Chaos"))
 
 func end_turn() -> void:
-    if intro_active or not game_started or game_over or battle_active or hela_active or bridge_active or ai_busy or not retreat_queue.is_empty():
+    if intro_active or not game_started or game_over or battle_active or hela_active or bridge_active or ai_busy or not retreat_queue.is_empty() or pool_amount>0:
         return
     if setup_active:
         chosen = -1
@@ -655,6 +829,7 @@ func end_turn() -> void:
             setup_side = 0
         else:
             setup_active = false
+            _mark_rest_danger()
         _refresh()
         return
     if solo and current_side == 1:
@@ -665,6 +840,7 @@ func _advance_phase() -> void:
     chosen = -1
     attackers.clear()
     storm_select = false
+    heal_source = {}
     ai_delay = 0.35
     if not attack_phase:
         if not storm_target.is_empty() and int(storm_target.team) == current_side:
@@ -702,6 +878,7 @@ func _hela_lethal(cell: Vector2i, label: String) -> bool:
     return not hela.is_empty() and _distance(cell, _pos(hela)) <= 1
 
 func _apply_hela_hazards() -> void:
+    _mark_rest_danger()
     if game_over:
         return
     for p in pieces.duplicate():
@@ -834,7 +1011,12 @@ func _collapse_bridge(cell: Vector2i) -> void:
     var index := _occupied(cell)
     if index >= 0:
         _add_log("Odchłań pochłania %s" % pieces[index].label)
-        _remove_piece(pieces[index])
+        if pieces[index].label=="Hela":
+            pieces[index].q = hela_home.x
+            pieces[index].r = hela_home.y
+            _apply_hela_hazards()
+        else:
+            _remove_piece(pieces[index])
     bridge_remaining -= 1
     if game_over:
         bridge_active = false
@@ -847,7 +1029,14 @@ func _next_round() -> void:
     bridge_remaining = 0
     current_side = 1
     attack_phase = false
+    _rest_end_round()
     turn_number += 1
+    for side in range(2):
+        var income := 4
+        for p in pieces:
+            if int(p.team)==side and p.label==("Odin" if side==0 else "Loki"):
+                income += 1
+        command_points[side] = mini(8,command_points[side]+income)
     for p in pieces:
         if int(p.team) == current_side:
             p.acted = false
@@ -856,6 +1045,18 @@ func _next_round() -> void:
 
 func _process(delta: float) -> void:
     if intro_active or not game_started or battle_active or setup_active or game_over:
+        return
+    if pool_amount>0:
+        if solo and pool_side==1:
+            var candidates: Array[Dictionary] = []
+            for p in pool_queue:
+                if _pool_eligible(p):
+                    candidates.append(p)
+            candidates.sort_custom(func(a: Dictionary,b: Dictionary): return int(a.hp)<int(b.hp) if pool_heal else int(a.hp)>int(b.hp))
+            if not candidates.is_empty():
+                _allocate_pool(candidates[0])
+            else:
+                _continue_resolution()
         return
     if not retreat_queue.is_empty():
         if solo and retreat_side == 1:
@@ -888,7 +1089,7 @@ func _process(delta: float) -> void:
                 continue
             var group: Array[Dictionary] = []
             for p in pieces:
-                if int(p.team) == 1 and not p.acted and _distance(_pos(p),_pos(d)) <= Rules.attack_range(str(p.label),advanced):
+                if int(p.team) == 1 and not p.acted and _distance(_pos(p),_pos(d)) <= int(p.range):
                     group.append(p)
             if not group.is_empty():
                 _combat_group(group,d)
@@ -901,10 +1102,10 @@ func _process(delta: float) -> void:
         for p in pieces:
             if not p.acted and int(p.team) == 1:
                 for d in pieces:
-                    if int(d.team) == 0 and _distance(_pos(p),_pos(d)) <= Rules.attack_range(str(p.label),advanced):
+                    if int(d.team) == 0 and _distance(_pos(p),_pos(d)) <= int(p.range):
                         _refresh()
                         return
-        if retreat_queue.is_empty() and not game_over:
+        if retreat_queue.is_empty() and pool_amount==0 and not game_over:
             _advance_phase()
         else:
             _refresh()
@@ -915,6 +1116,10 @@ func _process(delta: float) -> void:
             break
         if not pieces.has(p) or int(p.team) != 1 or p.acted:
             continue
+        if int(p.hp)<int(p.max_hp) and not _is_bridge(_pos(p)) and not _enemy_near(_pos(p),1):
+            _command_heal(p)
+            if R2.heavy(p) and not p.rest_blocked and not _hela_lethal(_pos(p),str(p.label)):
+                continue
         var goal := Vector2i(2,9)
         for d in pieces:
             if d.label == "Yggdrasill":
@@ -929,6 +1134,8 @@ func _process(delta: float) -> void:
             for cell in options:
                 if _ai_move_score(cell,goal,p) > _ai_move_score(best,goal,p):
                     best = cell
+        if best != _pos(p):
+            p.rest_blocked = true
         p.q = best.x
         p.r = best.y
         p.acted = true
@@ -978,6 +1185,8 @@ func _refresh() -> void:
         info = "Rozstawienie: %s" % ("Asgard" if setup_side == 0 else "Chaos")
     elif bridge_active:
         info = "CHAOS — rozpad mostu\nPozostało pól: %d" % bridge_remaining
+    elif pool_amount>0:
+        info = "%s: rozdziel %d PŻ %s" % ["Asgard" if pool_side==0 else "Chaos",pool_amount,"leczenia" if pool_heal else "obrażeń"]
     elif not retreat_queue.is_empty():
         info = "%s wybiera odwrót:\n%s" % ["Asgard" if retreat_side == 0 else "Chaos",retreat_queue[0].label]
     elif hela_active:
@@ -985,11 +1194,20 @@ func _refresh() -> void:
         if hela_pending_roll != 0:
             info += "\nK6 = %d; decyzja Chaosu" % hela_pending_roll
     if chosen >= 0 and chosen < pieces.size():
-        info += "\nWybrano: %s (sila %d)" % [pieces[chosen].label, pieces[chosen].power]
+        var p := pieces[chosen]
+        info += "\n%s: %d/%d PŻ\nATK %d | OBR %d" % [p.label,p.hp,p.max_hp,R2.attack(p),R2.defense(p)]
+        if not p.rest_blocked and int(p.hp)<int(p.max_hp) and p.label!="Yggdrasill":
+            info += "\nOdpoczynek: możliwy"
+    if game_started:
+        info += "\nPD: %d" % command_points[current_side]
     if game_over:
         info += "\nWygrywa: %s" % ("Asgard" if winner == 0 else "Chaos")
     status_label.text = info
-    var locked := intro_active or hela_active or bridge_active or battle_active or ai_busy or not retreat_queue.is_empty()
+    var locked := intro_active or hela_active or bridge_active or battle_active or ai_busy or not retreat_queue.is_empty() or pool_amount>0
+    var selected: Dictionary = pieces[chosen] if chosen>=0 and chosen<pieces.size() else {}
+    heal_button.visible = not locked and not selected.is_empty() and _can_command_heal(selected) and not (solo and current_side==1)
+    skill_heal_button.visible = not locked and not selected.is_empty() and _can_support(selected) and not (solo and current_side==1)
+    skill_heal_button.text = "Wybierz rannego sojusznika" if not heal_source.is_empty() else "Zdolność leczenia"
     button_end.disabled = not game_started or game_over or locked or (solo and current_side == 1 and not setup_active)
     button_end.text = "Zatwierdź rozstawienie" if setup_active else "Koniec fazy"
     storm_button.visible = advanced and not attack_phase and not locked and not setup_active and chosen >= 0 and chosen < pieces.size() and pieces[chosen].label == "Frey" and not pieces[chosen].acted
@@ -1011,12 +1229,12 @@ func _refresh() -> void:
     queue_redraw()
 
 func save_game() -> void:
-    if intro_active or not game_started or hela_active or bridge_active or setup_active or ai_busy or battle_active or not retreat_queue.is_empty():
+    if intro_active or not game_started or hela_active or bridge_active or setup_active or ai_busy or battle_active or not retreat_queue.is_empty() or pool_amount>0:
         return
     var void_data: Array = []
     for cell in collapsed:
         void_data.append([cell.x,cell.y])
-    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase, "hela_home_q": hela_home.x, "hela_home_r": hela_home.y, "heimdall_home": [heimdall_home.x,heimdall_home.y], "collapsed": void_data, "storm_index": pieces.find(storm_target), "winner": winner}
+    var data := {"command_points":command_points,"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase, "hela_home_q": hela_home.x, "hela_home_r": hela_home.y, "heimdall_home": [heimdall_home.x,heimdall_home.y], "collapsed": void_data, "storm_index": pieces.find(storm_target), "winner": winner}
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
@@ -1027,7 +1245,7 @@ func save_game() -> void:
     _refresh()
 
 func load_game() -> void:
-    if intro_active or hela_active or bridge_active or ai_busy or battle_active or not retreat_queue.is_empty():
+    if intro_active or hela_active or bridge_active or ai_busy or battle_active or not retreat_queue.is_empty() or pool_amount>0:
         return
     if not FileAccess.file_exists(SAVE_PATH):
         _add_log("Nie znaleziono zapisu.")
@@ -1046,6 +1264,8 @@ func load_game() -> void:
     for p in loaded:
         if p is Dictionary and p.has("label") and p.has("q") and p.has("r") and p.has("power") and p.has("team"):
             pieces.append(p)
+    command_points = [clampi(int(parsed.get("command_points",[5,5])[0]),0,8),clampi(int(parsed.get("command_points",[5,5])[1]),0,8)]
+    heal_source = {}
     game_started = true
     setup_active = false
     attackers.clear()
@@ -1131,6 +1351,10 @@ func _draw() -> void:
                     var mid := (_center(a)+_center(b))*0.5
                     var tangent := (_center(b)-_center(a)).normalized().orthogonal()*RADIUS*0.5
                     draw_line(mid-tangent,mid+tangent,Color("#48b6ef"),5)
+    if pool_amount>0:
+        for p in pool_queue:
+            if _pool_eligible(p):
+                draw_arc(_center(_pos(p)),29,0,TAU,32,Color("#88ffb2") if pool_heal else Color("#ff7777"),4)
     if bridge_active:
         for cell in _bridge_cells():
             draw_arc(_center(cell),29,0,TAU,32,Color("#ffb05e"),3)
@@ -1147,7 +1371,7 @@ func _draw() -> void:
                 continue
             var legal := true
             for a in attackers:
-                if _distance(_pos(a),_pos(p)) > Rules.attack_range(str(a.label),advanced):
+                if _distance(_pos(a),_pos(p)) > int(a.range):
                     legal = false
             if legal:
                 draw_arc(_center(_pos(p)),29,0,TAU,32,Color("#ff5555"),3)
@@ -1167,7 +1391,7 @@ func _draw() -> void:
             draw_circle(_center(cell), 13, Color(0.33, 1.0, 0.56, 0.45))
         var selected: Dictionary = pieces[chosen]
         for enemy in pieces:
-            if attack_phase and int(enemy.team) == 1 - current_side and _distance(_pos(selected),_pos(enemy)) <= Rules.attack_range(str(selected.label),advanced) and not selected.acted:
+            if attack_phase and int(enemy.team) == 1 - current_side and _distance(_pos(selected),_pos(enemy)) <= int(selected.range) and not selected.acted:
                 draw_arc(_center(Vector2i(int(enemy.q), int(enemy.r))), 27, 0, TAU, 42, Color("#ff5555"), 4)
     for p in pieces:
         var team: int = int(p.team)
@@ -1186,7 +1410,7 @@ func _draw() -> void:
         var letter := str(codes.get(p.label,str(p.label).substr(0,2).to_upper()))
         draw_string(ThemeDB.fallback_font, location + Vector2(-12, 3), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
         if chosen >= 0 and chosen < pieces.size() and pieces[chosen] == p:
-            draw_string(ThemeDB.fallback_font, location + Vector2(-4, 18), str(p.power) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff1bb"))
+            draw_string(ThemeDB.fallback_font, location + Vector2(-4, 18), ("%d/%d" % [p.hp,p.max_hp]) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff1bb"))
         if p == storm_target:
             draw_arc(location,25,0,TAU,32,Color("#a3d8ff"),3)
         if p.acted:
