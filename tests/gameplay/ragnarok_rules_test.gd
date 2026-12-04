@@ -31,7 +31,8 @@ func reset_board() -> void:
     game.bridge_active = false
     game.setup_active = false
     game.advanced = false
-    game.command_points = [5,5]
+    game.command_points[0] = 5
+    game.command_points[1] = 5
     game.pool_amount = 0
     game.pool_queue.clear()
     game.pending_retreat.clear()
