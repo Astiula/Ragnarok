@@ -444,10 +444,15 @@ func _hela_immune(label: String) -> bool:
     return label in ["Hela", "Loki", "Yggdrasill", "Yggdrasil"]
 
 func _hela_lethal(cell: Vector2i, label: String) -> bool:
+    if label == "Hela":
+        return false
+    # Rule 6.8 applies to the starting hex even when Hela is elsewhere.
+    if cell == hela_home:
+        return true
     if _hela_immune(label):
         return false
     var hela := _hela_piece()
-    return cell == hela_home or (not hela.is_empty() and _distance(cell, _pos(hela)) <= 1)
+    return not hela.is_empty() and _distance(cell, _pos(hela)) <= 1
 
 func _apply_hela_hazards() -> void:
     if game_over:
@@ -456,6 +461,8 @@ func _apply_hela_hazards() -> void:
         if _hela_lethal(_pos(p), str(p.label)):
             _add_log("Hela eliminuje: %s" % p.label)
             _remove_piece(p)
+            if game_over:
+                return
 
 # Fixed board directions, independent of camera: NE, E, SE, SW, W, NW.
 func _hela_destination(cell: Vector2i, die: int) -> Vector2i:
