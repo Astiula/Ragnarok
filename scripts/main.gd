@@ -14,7 +14,7 @@ var pieces: Array[Dictionary] = []
 var current_side := 1
 var solo := true
 var difficulty := 1
-var free_disengage := true
+var free_disengage := false
 var disengage_picker: OptionButton
 var difficulty_picker: OptionButton
 var attack_phase := false
@@ -53,6 +53,24 @@ var button_load: Button
 var status_label: Label
 var hover_hex := Vector2i(-1, -1)
 var counter_top: Texture2D
+const HEIMDALL_BASE := Vector2i(9,7)
+const CONNECTOR := Vector2i(11,8)
+const RIVER_BOUNDARY := [6,6,7,7,6,6,5,5,6,6,6]
+var heimdall_home := HEIMDALL_BASE
+var collapsed: Array[Vector2i] = []
+var bridge_active := false
+var bridge_remaining := 0
+var attackers: Array[Dictionary] = []
+var retreat_queue: Array[Dictionary] = []
+var retreat_side := -1
+var storm_target: Dictionary = {}
+var storm_button: Button
+var storm_select := false
+var setup_picker: CheckButton
+var setup_active := false
+var setup_side := 1
+var winner := -1
+const SAVE_PATH := "user://ragnarok_rules_test_v1.json"
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_PASS
@@ -97,14 +115,14 @@ func _setup_controls() -> void:
     panel.custom_minimum_size = Vector2(365, 630)
     add_child(panel)
     var stack := VBoxContainer.new()
-    stack.add_theme_constant_override("separation", 13)
+    stack.add_theme_constant_override("separation", 7)
     panel.add_child(stack)
     var title := Label.new()
-    title.text = "VIKING GODS"
+    title.text = "RAGNAROK"
     title.add_theme_font_size_override("font_size", 25)
     stack.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = "Wersja 0.1  |  prototyp zasad"
+    subtitle.text = "Plansza testowa zasad"
     stack.add_child(subtitle)
     status_label = Label.new()
     status_label.custom_minimum_size.y = 95
@@ -121,16 +139,25 @@ func _setup_controls() -> void:
     difficulty_picker.select(1)
     stack.add_child(difficulty_picker)
     disengage_picker = OptionButton.new()
-    disengage_picker.add_item("Wycofanie: według trudności")
-    disengage_picker.add_item("Swobodne wycofanie")
-    disengage_picker.add_item("Oryginalna blokada ruchu")
+    disengage_picker.add_item("Blokada ruchu przy wrogu")
     stack.add_child(disengage_picker)
+    disengage_picker.hide()
     rule_picker = OptionButton.new()
-    rule_picker.add_item("Encore rozszerzone")
-    rule_picker.add_item("Encore podstawowe")
+    rule_picker.add_item("Zasady rozszerzone")
+    rule_picker.add_item("Zasady podstawowe")
     stack.add_child(rule_picker)
+    setup_picker = CheckButton.new()
+    setup_picker.text = "Ręczne rozstawienie"
+    stack.add_child(setup_picker)
+    storm_button = _new_button(stack, "Burza Freya")
+    storm_button.pressed.connect(func():
+        storm_select = not storm_select
+        _refresh()
+    )
+    storm_button.hide()
     hela_manual = CheckButton.new()
     hela_manual.text = "Chaos: wybór korekty Heli"
+    hela_manual.button_pressed = true
     hela_manual.tooltip_text = "Opcjonalnie wybierz -1, 0 lub +1 po rzucie Heli; jedna korekta na rundę."
     stack.add_child(hela_manual)
     hela_choices = HBoxContainer.new()
@@ -151,56 +178,158 @@ func _setup_controls() -> void:
     button_load = _new_button(stack, "Wczytaj gre")
     button_load.pressed.connect(load_game)
     var combat_help := _new_button(stack, "Tabela walki")
-    combat_help.tooltip_text = "Encore: K6 i roznica sil. BP/AP: pokonany, BU/AU: ucieczka, DRAW: remis."
+    combat_help.tooltip_text = "K6  |  -5 -4 -3 -2 -1  0 +1 +2 +3 +4 +5\n"
+    for row in range(6):
+        combat_help.tooltip_text += "%d:  %s\n" % [row+1, "  ".join(PackedStringArray(Rules.TABLE[row])).replace("DRAW","--")]
+    combat_help.tooltip_text += "BP/AP: pokonany; BU/AU: odwrót; --: remis"
     var terrain_help := _new_button(stack, "Legenda")
     terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: most\nNiebieskie zetony: Odin\nZlote zetony: Loki"
     var note := Label.new()
-    note.text = "KLIKNIJ ZETON, POTEM HEKS.\nZielony = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nEncore: czesciowa implementacja."
+    note.text = "Ruch: wybierz postać i pole. Atak: zaznacz kilku sojuszników, następnie wroga. Odwrót i rozpad: wybierz zaznaczone pola."
     note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(note)
 
 func _new_button(parent: Node, title: String) -> Button:
     var b := Button.new()
     b.text = title
-    b.custom_minimum_size.y = 44
+    b.custom_minimum_size.y = 34
     parent.add_child(b)
     return b
 
 func new_game() -> void:
-    if intro_active or hela_active or battle_active or ai_busy:
+    if intro_active or hela_active or bridge_active or battle_active or ai_busy or not retreat_queue.is_empty():
         return
     game_started = true
     ai_delay = 0.35
-    hela_home = HELA_DEFAULT_HOME
     hela_steps = 0
     hela_pending_roll = 0
     hela_modified = false
+    collapsed.clear()
+    bridge_active = false
+    bridge_remaining = 0
+    attackers.clear()
+    retreat_queue.clear()
+    storm_target = {}
+    storm_select = false
+    winner = -1
     pieces.clear()
     solo = mode_picker.selected == 0
     difficulty = difficulty_picker.selected
-    free_disengage = disengage_picker.selected == 1 or (disengage_picker.selected == 0 and difficulty <= 1)
+    free_disengage = false
     advanced = rule_picker.selected == 0
     current_side = 1
     attack_phase = false
     turn_number = 1
     chosen = -1
     game_over = false
-    _add_piece("Odin", 0, 4, Vector2i(1, 7))
-    _add_piece("Thor", 0, 5, Vector2i(3, 8))
-    _add_piece("Dwalin", 0, 2, Vector2i(2, 6))
-    _add_piece("Freke/Gere", 0, 2, Vector2i(5, 8))
-    _add_piece("Wojownicy", 0, 1, Vector2i(4, 9))
-    _add_piece("Wojownicy", 0, 1, Vector2i(1, 9))
-    _add_piece("Yggdrasill", 0, 4, Vector2i(2, 9))
-    _add_piece("Loki", 1, 4, Vector2i(13, 7))
-    _add_piece("Fenris", 1, 4, Vector2i(12, 8))
-    _add_piece("Garm", 1, 4, Vector2i(14, 8))
-    _add_piece("Lodowy gigant", 1, 2, Vector2i(12, 1))
-    _add_piece("Plomienny gigant", 1, 2, Vector2i(14, 6))
-    _add_piece("Plomienny gigant", 1, 2, Vector2i(13, 9))
-    _add_piece("Hela", 2, 0, hela_home)
-    log_lines = ["Nowa gra. Ruch Chaosu.", "Rozstawienie jest pogladowe."]
-    _apply_hela_hazards()
+    setup_active = setup_picker.button_pressed
+    setup_side = 0 if solo else 1
+    var candidates: Array[Vector2i] = []
+    for r in range(ROWS):
+        for q in range(COLS):
+            var cell := Vector2i(q,r)
+            if _valid_cell(cell) and _distance(cell, HELA_DEFAULT_HOME) <= 1:
+                candidates.append(cell)
+    hela_home = candidates.pick_random()
+    candidates.clear()
+    for r in range(ROWS):
+        for q in range(COLS):
+            var cell := Vector2i(q,r)
+            if _valid_cell(cell) and _distance(cell,HEIMDALL_BASE) <= 1 and _distance(cell,hela_home) >= 2:
+                candidates.append(cell)
+    heimdall_home = candidates.pick_random()
+    _add_piece("Hela",2,0,hela_home)
+    _add_piece("Heimdall",0,4,heimdall_home)
+    _add_piece("Yggdrasill",0,4,Vector2i(2,9))
+    var asgard := [["Odin",4],["Thor",5],["Frey",3],["Magni",3],["Modi",3],["Tyr",3],["Vidar",3],["Dwalin",2],["Freke/Gere",2],["Forseti",2],["Sif",2],["Uller",2],["Walkirie",1]]
+    for i in range(6):
+        asgard.append(["Wojownicy",1])
+    var west: Array[Vector2i] = []
+    var ice: Array[Vector2i] = []
+    var bridge: Array[Vector2i] = []
+    for r in range(ROWS):
+        for q in range(COLS):
+            var cell := Vector2i(q,r)
+            if not _valid_cell(cell) or _occupied(cell) >= 0 or _hela_lethal(cell,"unit"):
+                continue
+            if _terrain(cell) == "most":
+                bridge.append(cell)
+            elif _terrain(cell) == "lodowiec":
+                ice.append(cell)
+            elif _west(cell):
+                west.append(cell)
+    west.sort_custom(func(a: Vector2i,b: Vector2i): return _distance(a,Vector2i(3,6)) < _distance(b,Vector2i(3,6)))
+    bridge.sort_custom(func(a: Vector2i,b: Vector2i): return _distance(a,CONNECTOR) < _distance(b,CONNECTOR))
+    for unit in asgard:
+        _add_piece(unit[0],0,unit[1],west.pop_front())
+    var chaos := [["Loki",4],["Fenris",4],["Garm",4],["Jormungandr",5],["Surtur",3]]
+    for i in range(6):
+        chaos.append(["Plomienny gigant",2])
+    for unit in chaos:
+        _add_piece(unit[0],1,unit[1],bridge.pop_front())
+    _add_piece("Thyrm",1,3,ice.pop_front())
+    for i in range(6):
+        _add_piece("Lodowy gigant",1,2,ice.pop_front())
+    log_lines = ["Nowa gra. Ruch Chaosu.", "40 postaci; Burza Freya jest znacznikiem."]
+    _refresh()
+
+func _is_bridge(cell: Vector2i) -> bool:
+    return cell.x >= 12 and cell.x < COLS and cell.y >= 7 and cell.y < ROWS
+
+func _valid_cell(cell: Vector2i) -> bool:
+    if cell.x < 0 or cell.x >= COLS or cell.y < 0 or cell.y >= ROWS or cell in collapsed:
+        return false
+    if cell == CONNECTOR:
+        return true
+    if cell.y == 6 and cell.x >= 11:
+        return false
+    if cell.y >= 7 and cell.x == 11:
+        return false
+    return true
+
+func _west(cell: Vector2i) -> bool:
+    return cell.x < RIVER_BOUNDARY[cell.y]
+
+func _crosses_river(a: Vector2i,b: Vector2i) -> bool:
+    return _valid_cell(a) and _valid_cell(b) and _distance(a,b) == 1 and _west(a) != _west(b)
+
+func _neighbors(cell: Vector2i) -> Array[Vector2i]:
+    var odd := cell.y & 1
+    return [cell+Vector2i(odd,-1),cell+Vector2i(1,0),cell+Vector2i(odd,1),cell+Vector2i(odd-1,1),cell+Vector2i(-1,0),cell+Vector2i(odd-1,-1)]
+
+func _setup_zone(p: Dictionary,cell: Vector2i) -> bool:
+    if not _valid_cell(cell) or _hela_lethal(cell,str(p.label)):
+        return false
+    if p.label in ["Hela","Heimdall","Yggdrasill"]:
+        return false
+    if int(p.team) == 0:
+        return _west(cell)
+    if p.label in ["Thyrm","Lodowy gigant"]:
+        return _terrain(cell) == "lodowiec"
+    return _is_bridge(cell)
+
+func _setup_click(cell: Vector2i) -> void:
+    if not _valid_cell(cell):
+        return
+    var index := _occupied(cell)
+    if chosen >= 0 and chosen < pieces.size():
+        var p := pieces[chosen]
+        if _setup_zone(p,cell):
+            if index < 0:
+                p.q = cell.x
+                p.r = cell.y
+                chosen = -1
+            elif index != chosen and int(pieces[index].team) == setup_side and _setup_zone(pieces[index],_pos(p)):
+                var old := _pos(p)
+                pieces[index].q = old.x
+                pieces[index].r = old.y
+                p.q = cell.x
+                p.r = cell.y
+                chosen = -1
+                _refresh()
+                return
+    if index >= 0 and int(pieces[index].team) == setup_side and _setup_zone(pieces[index],cell):
+        chosen = index
     _refresh()
 
 func _add_piece(label: String, team: int, strength: int, pos: Vector2i) -> void:
@@ -218,7 +347,7 @@ func _hex_at(mouse: Vector2) -> Vector2i:
             if d < dist:
                 dist = d
                 best = Vector2i(q, r)
-    if dist <= RADIUS:
+    if dist <= RADIUS and (_valid_cell(best) or bridge_active):
         return best
     return Vector2i(-1, -1)
 
@@ -247,10 +376,8 @@ func _terrain(cell: Vector2i) -> String:
         return "las"
     if (cell.x >= 3 and cell.x <= 5 and cell.y <= 3) or (cell.y >= 8 and cell.x >= 6 and cell.x <= 10):
         return "wzgorza"
-    if cell.x >= 11 and cell.y >= 9:
+    if _is_bridge(cell):
         return "most"
-    if absf(float(cell.x) - (3.3 + sin(float(cell.y) * 0.7) * 1.1)) < 0.42:
-        return "rzeka"
     return "rownina"
 
 func _movement_cells(piece_index: int) -> Array[Vector2i]:
@@ -258,27 +385,40 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
     if piece_index < 0 or piece_index >= pieces.size():
         return result
     var p := pieces[piece_index]
-    if attack_phase or p.acted or int(p.team) != current_side or p.label == "Yggdrasill":
+    if attack_phase or p.acted or int(p.team) != current_side or p.label == "Yggdrasill" or p == storm_target:
         return result
-    var start := Vector2i(int(p.q), int(p.r))
-    if not free_disengage and _enemy_near(start, current_side):
+    var start := _pos(p)
+    if _enemy_near(start,current_side):
+        return result
+    if advanced and p.label == "Freke/Gere":
+        for r in range(ROWS):
+            for q in range(COLS):
+                var cell := Vector2i(q,r)
+                if _valid_cell(cell) and _occupied(cell) < 0 and _distance(start,cell) <= 5:
+                    result.append(cell)
         return result
     var frontier: Array[Vector2i] = [start]
     var costs := {start: 0}
     while not frontier.is_empty():
         var pos: Vector2i = frontier.pop_front()
-        for row in range(maxi(0, pos.y - 1), mini(ROWS, pos.y + 2)):
-            for col in range(maxi(0, pos.x - 1), mini(COLS, pos.x + 2)):
-                var nxt := Vector2i(col, row)
-                if _distance(pos, nxt) != 1 or costs.has(nxt) or _occupied(nxt) >= 0:
-                    continue
-                var cost: int = int(costs[pos]) + 1
-                if cost > 2:
-                    continue
-                costs[nxt] = cost
+        for nxt in _neighbors(pos):
+            if not _valid_cell(nxt) or nxt == start:
+                continue
+            var occupant := _occupied(nxt)
+            if occupant >= 0 and int(pieces[occupant].team) != current_side:
+                continue
+            var cost: int = int(costs[pos]) + 1
+            if cost > 2:
+                continue
+            var river := _crosses_river(pos,nxt) and Rules.river_limits(str(p.label),advanced)
+            if river and cost != 1:
+                continue
+            var stops := river or _enemy_near(nxt,current_side) or Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) or _hela_lethal(nxt,str(p.label))
+            if occupant < 0 and nxt not in result:
                 result.append(nxt)
-                if not _hela_lethal(nxt, str(p.label)) and not _enemy_near(nxt,current_side) and not Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) and not (_terrain(nxt) == "rzeka" and Rules.river_limits(str(p.label),advanced)):
-                    frontier.append(nxt)
+            if not stops and cost < 2 and (not costs.has(nxt) or cost < int(costs[nxt])):
+                costs[nxt] = cost
+                frontier.append(nxt)
     return result
 
 const LORE = {"Odin":"Bóg mądrości, poezji i czarów, znawca run. Oddał oko za łyk z krynicy Mimira. Włada oszczepem Gungnir.","Thor":"Syn Odyna, bóg piorunów. Włada Mjolnirem i nieustannie walczy z gigantami.","Tyr":"Bóg wojny. Stracił dłoń podczas pętania Fenrisa.","Heimdall":"Strażnik Tęczowego Mostu. Jego niezwykły słuch pozwala wykryć nawet najcichsze zagrożenie.","Loki":"Bóg psot i figli. Wygnany z Asgardu i przykuty do skały. Ojciec Heli, Fenrisa i Jormungandra.","Hela":"Bogini umarłych, potomkini Lokiego.","Fenris":"Potężny wilk, potomstwo Lokiego. Podczas pętania odgryzł dłoń Tyra.","Jormangandr":"Wąż, potomstwo Lokiego, uczestnik Ragnaröku.","Surtur":"Przywódca płomiennych gigantów podczas Ragnaröku.","Thrym":"Przywódca lodowych gigantów podczas Ragnaröku.","Yggdrasill":"Drzewo Życia. Jego korzenie sięgają pod całym światem, a konary rozciągają się nad nim.","Dwalin":"Krasnolud, twórca oszczepu Gungnir.","Wojownicy":"Poległych wielkich wojowników Walkirie i Odyn zabierają do Asgardu, gdzie przygotowują się do dalszej walki.","Plomienny gigant":"Giganci z południa, prowadzeni przez Surtura podczas Ragnaröku.","Lodowy gigant":"Giganci z północy, prowadzeni przez Thryma podczas Ragnaröku.","Walkirie":"Wybierają poległych wojowników i zabierają ich do Asgardu."}
@@ -295,7 +435,7 @@ func _show_lore(index: int) -> void:
     lore_popup.popup_centered(Vector2i(580,240))
 
 func _input(event: InputEvent) -> void:
-    if intro_active or not game_started or hela_active or ai_busy or battle_active or (solo and current_side == 1):
+    if intro_active or not game_started or hela_active or ai_busy or battle_active or (solo and current_side == 1 and not setup_active and retreat_queue.is_empty() and not bridge_active):
         return
     if is_instance_valid(lore_popup) and lore_popup.visible:
         return
@@ -311,29 +451,68 @@ func _input(event: InputEvent) -> void:
         _click_board(_hex_at(event.position))
 
 func _click_board(cell: Vector2i) -> void:
-    if intro_active or not game_started or hela_active or ai_busy or battle_active or game_over or (solo and current_side == 1) or cell.x < 0:
+    if intro_active or not game_started or hela_active or ai_busy or battle_active or game_over or cell.x < 0:
+        return
+    if setup_active:
+        _setup_click(cell)
+        return
+    if bridge_active:
+        if not solo:
+            _collapse_bridge(cell)
+        return
+    if not retreat_queue.is_empty():
+        if not (solo and retreat_side == 1):
+            _retreat_to(cell)
+        return
+    if not _valid_cell(cell) or (solo and current_side == 1):
         return
     var occupant := _occupied(cell)
+    if attack_phase:
+        if occupant < 0:
+            return
+        var p := pieces[occupant]
+        if int(p.team) == current_side and not p.acted and p.label != "Yggdrasill":
+            if p in attackers:
+                attackers.erase(p)
+            else:
+                attackers.append(p)
+            chosen = -1
+        elif int(p.team) == 1-current_side and not attackers.is_empty():
+            _combat_group(attackers.duplicate(),p)
+            attackers.clear()
+        _refresh()
+        return
+    if storm_select and chosen >= 0 and occupant >= 0:
+        if _use_storm(pieces[chosen],pieces[occupant]):
+            chosen = -1
+            storm_select = false
+            _refresh()
+            return
     if occupant >= 0 and int(pieces[occupant].team) == current_side and not pieces[occupant].acted:
         chosen = occupant
+        storm_select = false
         _refresh()
         return
     if chosen < 0:
         return
-    var selected: Dictionary = pieces[chosen]
-    if occupant == -1:
-        if cell in _movement_cells(chosen):
-            pieces[chosen].q = cell.x
-            pieces[chosen].r = cell.y
-            pieces[chosen].acted = true
-            _add_log("%s: ruch na (%d, %d)" % [selected.label, cell.x, cell.y])
-            chosen = -1
-            _apply_hela_hazards()
-    elif int(pieces[occupant].team) != current_side and int(pieces[occupant].team) != 2:
-        if attack_phase and _distance(Vector2i(int(selected.q), int(selected.r)), cell) <= Rules.attack_range(str(selected.label),advanced) and not selected.acted and selected.label != "Yggdrasill":
-            _combat(chosen, occupant)
-            chosen = -1
+    if occupant == -1 and cell in _movement_cells(chosen):
+        var selected := pieces[chosen]
+        selected.q = cell.x
+        selected.r = cell.y
+        selected.acted = true
+        _add_log("%s: ruch" % selected.label)
+        chosen = -1
+        storm_select = false
+        _apply_hela_hazards()
     _refresh()
+
+func _use_storm(frey: Dictionary,target: Dictionary) -> bool:
+    if not advanced or attack_phase or frey.label != "Frey" or frey.acted or int(frey.team) != current_side or int(target.team) != 1-current_side or _distance(_pos(frey),_pos(target)) > 5:
+        return false
+    frey.acted = true
+    storm_target = target
+    _add_log("Burza Freya: %s nie może się poruszyć w następnej fazie ruchu." % target.label)
+    return true
 
 func _pos(p: Dictionary) -> Vector2i:
     return Vector2i(int(p.q),int(p.r))
@@ -351,44 +530,85 @@ func _remove_piece(p: Dictionary) -> void:
     elif p.label == "Yggdrasill":
         _win(1)
 
-func _retreat(p: Dictionary) -> void:
+func _retreat_options(p: Dictionary) -> Array[Vector2i]:
     var options: Array[Vector2i] = []
     var safe: Array[Vector2i] = []
-    for y in range(ROWS):
-        for x in range(COLS):
-            var cell := Vector2i(x,y)
-            if _distance(cell,_pos(p)) != 1 or _occupied(cell) >= 0:
-                continue
-            options.append(cell)
-            if not _enemy_near(cell,int(p.team)):
-                safe.append(cell)
-    if not safe.is_empty():
-        options = safe
-    if options.is_empty():
-        _remove_piece(p)
-    else:
-        p.q = options[0].x
-        p.r = options[0].y
-        _apply_hela_hazards()
+    for cell in _neighbors(_pos(p)):
+        if not _valid_cell(cell) or _occupied(cell) >= 0:
+            continue
+        options.append(cell)
+        if not _enemy_near(cell,int(p.team)):
+            safe.append(cell)
+    return safe if not safe.is_empty() else options
 
-func _combat(attacker: int, defender: int) -> void:
-    var a: Dictionary = pieces[attacker]
-    var d: Dictionary = pieces[defender]
-    var roll := randi_range(1,6)
-    var dice_audio := AudioStreamPlayer.new()
-    add_child(dice_audio)
-    dice_audio.stream = preload("res://scripts/audio_factory.gd").sound("dice")
-    dice_audio.finished.connect(dice_audio.queue_free)
-    dice_audio.play()
-    var support: Array[String] = []
-    for p in pieces:
-        if p != a and p.team == a.team and _distance(_pos(p),_pos(a)) == 1:
-            support.append(str(p.label))
-    var score: int = Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_terrain(_pos(d)) == "rzeka",advanced,support)-int(d.power)
+func _queue_retreat(group: Array[Dictionary], side: int) -> void:
+    retreat_queue = group.duplicate()
+    retreat_side = side
+    _prepare_retreat()
+
+func _prepare_retreat() -> void:
+    while not retreat_queue.is_empty() and not game_over:
+        var p: Dictionary = retreat_queue[0]
+        if not pieces.has(p):
+            retreat_queue.pop_front()
+        elif p.label == "Yggdrasill":
+            if not advanced:
+                _remove_piece(p)
+            retreat_queue.pop_front()
+        elif _retreat_options(p).is_empty():
+            _add_log("%s: brak odwrotu" % p.label)
+            _remove_piece(p)
+            retreat_queue.pop_front()
+        else:
+            break
+    if game_over:
+        retreat_queue.clear()
+    if retreat_queue.is_empty():
+        retreat_side = -1
+    _refresh()
+
+func _retreat_to(cell: Vector2i) -> void:
+    if retreat_queue.is_empty():
+        return
+    var p := retreat_queue[0]
+    if cell not in _retreat_options(p):
+        return
+    p.q = cell.x
+    p.r = cell.y
+    retreat_queue.pop_front()
+    _apply_hela_hazards()
+    _prepare_retreat()
+
+func _combat(attacker: int,defender: int) -> void:
+    var group: Array[Dictionary] = [pieces[attacker]]
+    _combat_group(group,pieces[defender])
+
+func _attack_difference(group: Array[Dictionary], d: Dictionary) -> int:
+    var total := 0
+    for a in group:
+        var support: Array[String] = []
+        for p in pieces:
+            if p != a and p.team == a.team and _distance(_pos(p),_pos(a)) == 1:
+                support.append(str(p.label))
+        total += Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_crosses_river(_pos(a),_pos(d)),advanced,support)
+    return total-int(d.power)
+
+func _combat_group(group: Array[Dictionary], d: Dictionary, forced_roll: int = 0, animate: bool = true) -> bool:
+    if group.is_empty() or not attack_phase or game_over or not pieces.has(d) or int(d.team) != 1-current_side or not retreat_queue.is_empty():
+        return false
+    var unique: Array[Dictionary] = []
+    for a in group:
+        if a in unique or not pieces.has(a) or int(a.team) != current_side or a.acted or a.label == "Yggdrasill" or _distance(_pos(a),_pos(d)) > Rules.attack_range(str(a.label),advanced):
+            _add_log("Każdy atakujący musi być w zasięgu i nie może walczyć drugi raz.")
+            return false
+        unique.append(a)
+    var roll := forced_roll if forced_roll in range(1,7) else randi_range(1,6)
+    var score := _attack_difference(group,d)
     var result: String = Rules.outcome(score,roll,str(d.label),advanced)
-    a.acted = true
-    _add_log("%s / %s: K6=%d, %s" % [a.label,d.label,roll,result])
-    if not ai_busy:
+    for a in group:
+        a.acted = true
+    _add_log("Atak %d / %s: K6=%d, różnica=%d, %s" % [group.size(),d.label,roll,score,result])
+    if not ai_busy and animate:
         battle_active = true
         var battle := BattleView.new()
         add_child(battle)
@@ -396,32 +616,54 @@ func _combat(attacker: int, defender: int) -> void:
             battle_active = false
             _refresh()
         )
-        var visual_a := a.duplicate()
-        visual_a["terrain"] = _terrain(_pos(a))
+        var visual_a := group[0].duplicate()
+        visual_a["terrain"] = _terrain(_pos(group[0]))
         visual_a["roll"] = roll
         visual_a["result"] = result
         battle.play(visual_a,d,result == "BP")
     match result:
         "BP": _remove_piece(d)
-        "AP": _remove_piece(a)
-        "BU": _retreat(d)
-        "AU": _retreat(a)
+        "AP":
+            for a in group:
+                _remove_piece(a)
+        "BU":
+            var defending: Array[Dictionary] = [d]
+            _queue_retreat(defending,current_side)
+        "AU": _queue_retreat(group,1-current_side)
     if not game_over:
         _apply_hela_hazards()
+    return true
 
 func _win(team: int) -> void:
+    if game_over:
+        return
     game_over = true
-    _add_log("KONIEC GRY: wygrywa %s" % ("Odin" if team == 0 else "Loki"))
+    winner = team
+    _add_log("KONIEC GRY: wygrywa %s" % ("Asgard" if team == 0 else "Chaos"))
 
 func end_turn() -> void:
-    if intro_active or not game_started or game_over or battle_active or hela_active or ai_busy or (solo and current_side == 1):
+    if intro_active or not game_started or game_over or battle_active or hela_active or bridge_active or ai_busy or not retreat_queue.is_empty():
+        return
+    if setup_active:
+        chosen = -1
+        if setup_side == 1:
+            setup_side = 0
+        else:
+            setup_active = false
+        _refresh()
+        return
+    if solo and current_side == 1:
         return
     _advance_phase()
 
 func _advance_phase() -> void:
     chosen = -1
+    attackers.clear()
+    storm_select = false
     ai_delay = 0.35
     if not attack_phase:
+        if not storm_target.is_empty() and int(storm_target.team) == current_side:
+            storm_target = {}
         attack_phase = true
     elif current_side == 0:
         _start_hela_phase()
@@ -469,7 +711,7 @@ func _hela_destination(cell: Vector2i, die: int) -> Vector2i:
     var odd := cell.y & 1
     var offsets: Array[Vector2i] = [Vector2i(odd,-1), Vector2i(1,0), Vector2i(odd,1), Vector2i(odd-1,1), Vector2i(-1,0), Vector2i(odd-1,-1)]
     var target := cell + offsets[die-1]
-    if target.x < 0 or target.x >= COLS or target.y < 0 or target.y >= ROWS:
+    if not _valid_cell(target):
         return hela_home
     return target
 
@@ -560,66 +802,147 @@ func _tick_hela(delta: float) -> void:
 func _finish_hela_phase() -> void:
     hela_active = false
     hela_pending_roll = 0
-    if not game_over:
-        current_side = 1
-        attack_phase = false
-        turn_number += 1
-        for p in pieces:
-            if int(p.team) == current_side:
-                p.acted = false
+    if game_over:
+        _refresh()
+        return
+    bridge_active = true
+    bridge_remaining = mini(2,_bridge_cells().size())
+    if bridge_remaining == 0:
+        _next_round()
+    else:
+        _add_log("Chaos wybiera dwa pola mostu do usunięcia.")
+        _refresh()
+
+func _bridge_cells() -> Array[Vector2i]:
+    var cells: Array[Vector2i] = []
+    for r in range(7,ROWS):
+        for q in range(12,COLS):
+            var cell := Vector2i(q,r)
+            if _valid_cell(cell):
+                cells.append(cell)
+    return cells
+
+func _collapse_bridge(cell: Vector2i) -> void:
+    if not bridge_active or game_over or cell not in _bridge_cells():
+        return
+    collapsed.append(cell)
+    var index := _occupied(cell)
+    if index >= 0:
+        _add_log("Odchłań pochłania %s" % pieces[index].label)
+        _remove_piece(pieces[index])
+    bridge_remaining -= 1
+    if game_over:
+        bridge_active = false
+    elif bridge_remaining == 0:
+        _next_round()
+    _refresh()
+
+func _next_round() -> void:
+    bridge_active = false
+    bridge_remaining = 0
+    current_side = 1
+    attack_phase = false
+    turn_number += 1
+    for p in pieces:
+        if int(p.team) == current_side:
+            p.acted = false
     ai_delay = 0.35
     _refresh()
 
 func _process(delta: float) -> void:
-    if intro_active or not game_started or battle_active:
+    if intro_active or not game_started or battle_active or setup_active or game_over:
+        return
+    if not retreat_queue.is_empty():
+        if solo and retreat_side == 1:
+            var p := retreat_queue[0]
+            var options := _retreat_options(p)
+            options.sort_custom(func(a: Vector2i,b: Vector2i): return int(_hela_lethal(a,str(p.label))) > int(_hela_lethal(b,str(p.label))))
+            if not options.is_empty():
+                _retreat_to(options[0])
         return
     if hela_active:
         _tick_hela(delta)
         return
-    if not solo or current_side != 1 or game_over or ai_busy:
+    if bridge_active:
+        if solo:
+            var options := _bridge_cells()
+            options.sort_custom(func(a: Vector2i,b: Vector2i): return _bridge_score(a) > _bridge_score(b))
+            if not options.is_empty():
+                _collapse_bridge(options[0])
+        return
+    if not solo or current_side != 1 or ai_busy:
         ai_delay = 0.35
         return
     ai_delay -= delta
     if ai_delay > 0.0:
         return
     ai_busy = true
+    if attack_phase:
+        for d in pieces.duplicate():
+            if int(d.team) != 0:
+                continue
+            var group: Array[Dictionary] = []
+            for p in pieces:
+                if int(p.team) == 1 and not p.acted and _distance(_pos(p),_pos(d)) <= Rules.attack_range(str(p.label),advanced):
+                    group.append(p)
+            if not group.is_empty():
+                _combat_group(group,d)
+                break
+        ai_busy = false
+        for p in pieces:
+            if not p.acted and int(p.team) == 1:
+                for d in pieces:
+                    if int(d.team) == 0 and _distance(_pos(p),_pos(d)) <= Rules.attack_range(str(p.label),advanced):
+                        _refresh()
+                        return
+        if retreat_queue.is_empty() and not game_over:
+            _advance_phase()
+        else:
+            _refresh()
+        return
     var snapshot := pieces.duplicate()
     for p in snapshot:
         if game_over:
             break
         if not pieces.has(p) or int(p.team) != 1 or p.acted:
             continue
-        var idx := pieces.find(p)
-        if attack_phase:
-            for d in pieces.duplicate():
-                if int(d.team) == 0 and _distance(_pos(p),_pos(d)) <= Rules.attack_range(str(p.label),advanced):
-                    _combat(idx,pieces.find(d))
-                    break
+        var goal := Vector2i(2,9)
+        for d in pieces:
+            if d.label == "Yggdrasill":
+                goal = _pos(d)
+        if _is_bridge(_pos(p)):
+            goal = CONNECTOR
+        var best := _pos(p)
+        var options := _movement_cells(pieces.find(p))
+        if difficulty == 0 and not options.is_empty():
+            best = options.pick_random()
         else:
-            var goal := Vector2i(2,9)
-            for d in pieces:
-                if d.label == "Yggdrasill":
-                    goal = _pos(d)
-            var best := _pos(p)
-            var options := _movement_cells(idx)
-            if difficulty == 0 and not options.is_empty():
-                best = options.pick_random()
-            else:
-                for cell in options:
-                    if _ai_move_score(cell,goal,p) > _ai_move_score(best,goal,p):
-                        best = cell
-            p.q = best.x
-            p.r = best.y
-            p.acted = true
-            _apply_hela_hazards()
+            for cell in options:
+                if _ai_move_score(cell,goal,p) > _ai_move_score(best,goal,p):
+                    best = cell
+        p.q = best.x
+        p.r = best.y
+        p.acted = true
+        _apply_hela_hazards()
     ai_busy = false
     if not game_over:
         _advance_phase()
     else:
         _refresh()
 
+func _bridge_score(cell: Vector2i) -> int:
+    var score := _distance(cell,CONNECTOR)
+    var occupant := _occupied(cell)
+    if occupant >= 0:
+        score += 100 if int(pieces[occupant].team) == 0 else -100
+        if pieces[occupant].label == "Loki":
+            score -= 10000
+    return score
+
 func _ai_move_score(cell: Vector2i, goal: Vector2i, p: Dictionary) -> float:
     var score := -float(_distance(cell,goal))
+    if _hela_lethal(cell,str(p.label)):
+        score -= 100.0
     if difficulty >= 2:
         for other in pieces:
             if other == p:
@@ -642,6 +965,12 @@ func _refresh() -> void:
     var info := "%s — %s\nRunda: %d" % [side, "atak" if attack_phase else "ruch", turn_number]
     if not game_started:
         info = "Wybierz tryb i kliknij Nowa gra."
+    elif setup_active:
+        info = "Rozstawienie: %s" % ("Asgard" if setup_side == 0 else "Chaos")
+    elif bridge_active:
+        info = "CHAOS — rozpad mostu\nPozostało pól: %d" % bridge_remaining
+    elif not retreat_queue.is_empty():
+        info = "%s wybiera odwrót:\n%s" % ["Asgard" if retreat_side == 0 else "Chaos",retreat_queue[0].label]
     elif hela_active:
         info = "HELA — ruch %d/3\nRunda: %d" % [mini(hela_steps+1,3), turn_number]
         if hela_pending_roll != 0:
@@ -651,12 +980,17 @@ func _refresh() -> void:
     if game_over:
         info += "\nKONIEC ROZGRYWKI"
     status_label.text = info
-    var locked := intro_active or hela_active or battle_active or ai_busy
-    button_end.disabled = not game_started or game_over or locked or (solo and current_side == 1)
+    var locked := intro_active or hela_active or bridge_active or battle_active or ai_busy or not retreat_queue.is_empty()
+    button_end.disabled = not game_started or game_over or locked or (solo and current_side == 1 and not setup_active)
+    button_end.text = "Zatwierdź rozstawienie" if setup_active else "Koniec fazy"
+    storm_button.visible = advanced and not attack_phase and not locked and not setup_active and chosen >= 0 and chosen < pieces.size() and pieces[chosen].label == "Frey" and not pieces[chosen].acted
+    storm_button.text = "Wybierz cel burzy" if storm_select else "Burza Freya"
+    if not attackers.is_empty():
+        status_label.text += "\nAtakujący: %d" % attackers.size()
     button_new.disabled = locked
     button_load.disabled = locked
-    button_save.disabled = locked or not game_started
-    mode_picker.disabled = locked
+    button_save.disabled = locked or not game_started or setup_active
+    mode_picker.disabled = locked or setup_active
     hela_manual.visible = not solo
     hela_manual.disabled = locked
     hela_choices.visible = hela_active and hela_pending_roll != 0 and not solo
@@ -668,10 +1002,13 @@ func _refresh() -> void:
     queue_redraw()
 
 func save_game() -> void:
-    if intro_active or not game_started or hela_active or ai_busy or battle_active:
+    if intro_active or not game_started or hela_active or bridge_active or setup_active or ai_busy or battle_active or not retreat_queue.is_empty():
         return
-    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase, "hela_home_q": hela_home.x, "hela_home_r": hela_home.y}
-    var file := FileAccess.open("user://viking_save.json", FileAccess.WRITE)
+    var void_data: Array = []
+    for cell in collapsed:
+        void_data.append([cell.x,cell.y])
+    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase, "hela_home_q": hela_home.x, "hela_home_r": hela_home.y, "heimdall_home": [heimdall_home.x,heimdall_home.y], "collapsed": void_data, "storm_index": pieces.find(storm_target), "winner": winner}
+    var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
         return
@@ -681,13 +1018,13 @@ func save_game() -> void:
     _refresh()
 
 func load_game() -> void:
-    if intro_active or hela_active or ai_busy or battle_active:
+    if intro_active or hela_active or bridge_active or ai_busy or battle_active or not retreat_queue.is_empty():
         return
-    if not FileAccess.file_exists("user://viking_save.json"):
+    if not FileAccess.file_exists(SAVE_PATH):
         _add_log("Nie znaleziono zapisu.")
         _refresh()
         return
-    var file := FileAccess.open("user://viking_save.json", FileAccess.READ)
+    var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
     if file == null:
         return
     var parsed: Variant = JSON.parse_string(file.get_as_text())
@@ -701,6 +1038,17 @@ func load_game() -> void:
         if p is Dictionary and p.has("label") and p.has("q") and p.has("r") and p.has("power") and p.has("team"):
             pieces.append(p)
     game_started = true
+    setup_active = false
+    attackers.clear()
+    storm_select = false
+    collapsed.clear()
+    for cell in parsed.get("collapsed",[]):
+        collapsed.append(Vector2i(int(cell[0]),int(cell[1])))
+    var home: Array = parsed.get("heimdall_home",[9,7])
+    heimdall_home = Vector2i(int(home[0]),int(home[1]))
+    winner = int(parsed.get("winner",-1))
+    var storm_index := int(parsed.get("storm_index",-1))
+    storm_target = pieces[storm_index] if storm_index >= 0 and storm_index < pieces.size() else {}
     ai_delay = 0.35
     hela_home = Vector2i(clampi(int(parsed.get("hela_home_q", HELA_DEFAULT_HOME.x)),0,COLS-1), clampi(int(parsed.get("hela_home_r", HELA_DEFAULT_HOME.y)),0,ROWS-1))
     hela_pending_roll = 0
@@ -711,8 +1059,8 @@ func load_game() -> void:
     solo = bool(parsed.get("solo",true))
     difficulty = clampi(int(parsed.get("difficulty",1)),0,3)
     difficulty_picker.select(difficulty)
-    free_disengage = bool(parsed.get("free_disengage",difficulty <= 1))
-    disengage_picker.select(clampi(int(parsed.get("disengage_option",0)),0,2))
+    free_disengage = false
+    disengage_picker.select(0)
     advanced = bool(parsed.get("advanced",true))
     attack_phase = bool(parsed.get("attack_phase",false))
     mode_picker.select(0 if solo else 1)
@@ -726,11 +1074,13 @@ func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
     if intro_active:
         return
-    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
-    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — zasady Encore w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
+    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
+    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — plansza testowa mechaniki", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
         for col in range(COLS):
             var cell := Vector2i(col, row)
+            if not _valid_cell(cell):
+                continue
             var center := _center(cell)
             var corners := PackedVector2Array()
             for k in range(6):
@@ -746,6 +1096,10 @@ func _draw() -> void:
                 "most": base = Color("#c77735")
             if cell == hela_home:
                 base = Color("#24172d")
+            elif cell == heimdall_home:
+                base = Color("#527b9e")
+            elif cell == CONNECTOR:
+                base = Color("#e8cf8c")
             draw_colored_polygon(corners, base)
             for k in range(6):
                 draw_line(corners[k], corners[(k + 1) % 6], Color("#27353a"), 1.2)
@@ -758,6 +1112,30 @@ func _draw() -> void:
             elif type == "wzgorza":
                 draw_line(center + Vector2(-16, 10), center + Vector2(-3, -9), Color("#dfc59c"), 3)
                 draw_line(center + Vector2(-3, -9), center + Vector2(15, 10), Color("#dfc59c"), 3)
+    for r in range(ROWS):
+        for q in range(COLS):
+            var a := Vector2i(q,r)
+            if not _valid_cell(a):
+                continue
+            for b in _neighbors(a):
+                if _crosses_river(a,b) and _west(a):
+                    var mid := (_center(a)+_center(b))*0.5
+                    var tangent := (_center(b)-_center(a)).normalized().orthogonal()*RADIUS*0.5
+                    draw_line(mid-tangent,mid+tangent,Color("#48b6ef"),5)
+    if bridge_active:
+        for cell in _bridge_cells():
+            draw_arc(_center(cell),29,0,TAU,32,Color("#ffb05e"),3)
+    if not retreat_queue.is_empty():
+        draw_arc(_center(_pos(retreat_queue[0])),30,0,TAU,32,Color.WHITE,4)
+        for cell in _retreat_options(retreat_queue[0]):
+            draw_circle(_center(cell),13,Color("#f1e28b"))
+    for a in attackers:
+        if pieces.has(a):
+            draw_arc(_center(_pos(a)),30,0,TAU,32,Color("#ffda79"),4)
+    if storm_select and chosen >= 0 and chosen < pieces.size():
+        for p in pieces:
+            if int(p.team) == 1-current_side and _distance(_pos(pieces[chosen]),_pos(p)) <= 5:
+                draw_arc(_center(_pos(p)),29,0,TAU,32,Color("#a3d8ff"),4)
     var home_center := _center(hela_home)
     for i in range(6):
         var angle := deg_to_rad(float(i*60-60))
@@ -788,6 +1166,8 @@ func _draw() -> void:
         var letter := str(p.label).substr(0, 2).to_upper()
         draw_string(ThemeDB.fallback_font, location + Vector2(-12, 3), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
         draw_string(ThemeDB.fallback_font, location + Vector2(-4, 18), str(p.power) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff1bb"))
+        if p == storm_target:
+            draw_arc(location,25,0,TAU,32,Color("#a3d8ff"),3)
         if p.acted:
             draw_line(location + Vector2(-16, -16), location + Vector2(16, 16), Color(0.8, 0.8, 0.8, 0.65), 2)
     if hover_hex.x >= 0:
