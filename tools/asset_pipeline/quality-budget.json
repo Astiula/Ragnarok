@@ -1,18 +1,18 @@
 {
-  "target_bytes": 5500000000,
-  "max_bytes": 6000000000,
+  "target_bytes": 8000000000,
+  "max_bytes": 9000000000,
   "unit": "decimal bytes",
   "budgets_mb": {
-    "engine_code": 150,
-    "characters": 850,
-    "creatures": 450,
-    "equipment": 250,
-    "shared_textures": 1700,
-    "terrain_landmarks": 850,
-    "animations": 400,
-    "audio": 450,
-    "effects_ui": 150,
-    "reserve": 250
+    "engine_code": 200,
+    "characters": 1400,
+    "creatures": 800,
+    "equipment": 350,
+    "shared_textures": 2200,
+    "terrain_landmarks": 1300,
+    "animations": 600,
+    "audio": 500,
+    "effects_ui": 250,
+    "reserve": 400
   },
   "mesh_triangle_targets": {
     "hero_lod0": 40000,
@@ -32,10 +32,10 @@
     "hero_lod4": 500
   },
   "texture_limits": {
-    "hero_face": 1024,
-    "hero_body": 1024,
-    "weapon": 1024,
-    "shared_terrain": 1024,
+    "hero_face": 2048,
+    "hero_body": 2048,
+    "weapon": 2048,
+    "shared_terrain": 2048,
     "small_props": 1024,
     "counters": 512
   },
