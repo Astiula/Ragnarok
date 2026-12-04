@@ -2,6 +2,8 @@
 
 **Niezależna turowa gra strategiczno-taktyczna osadzona w mitologii nordyckiej.**
 
+**Twórca: Astiula / Kondar**
+
 **Status:** grywalny prototyp w rozwoju. Docelowa mechanika R2.0 i mapa A6-3D są projektami zatwierdzonymi do realizacji, a nie funkcjami ukończonej gry.
 
 ## O grze
@@ -51,6 +53,6 @@ Ragnarok jest samodzielnym projektem inspirowanym mitologią nordycką oraz trad
 
 Projekt w trakcie rozwoju. Niniejszy opis nie stanowi licencji na kopiowanie ani rozpowszechnianie zasobów.
 
-**© 2026 Astiula – Ragnarok. Wszystkie prawa zastrzeżone (All rights reserved).**
+**© 2026 Astiula / Kondar – Ragnarok. Wszystkie prawa zastrzeżone (All rights reserved).**
 
 Zastrzeżenie dotyczy własnych elementów projektu w zakresie przysługujących do nich praw. Zasoby i komponenty osób trzecich pozostają objęte właściwymi dla nich licencjami. Publiczna dostępność repozytorium nie oznacza udzielenia licencji na wykorzystywanie, modyfikowanie ani rozpowszechnianie chronionych elementów projektu poza zakresem dozwolonym przez prawo lub warunki platformy GitHub.
