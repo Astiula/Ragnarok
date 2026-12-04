@@ -31,9 +31,11 @@ def save_json(path,data):
 def main():
     deferred=[]
     external_art_jobs={"weapons/sword","weapons/axe","weapons/bow","weapons/arrows"}
+    repairs={"repairs/die":"board/die","repairs/shield":"weapons/shield","repairs/mjolnir":"weapons/mjolnir"}
     for job in (Path(os.environ.get("VIKING_JOBS",T/"jobs.txt"))).read_text().splitlines():
         if not job.strip(): continue
         key=job.replace("/","__")
+        asset_job=repairs.get(job,job)
         receipt=W/"completed"/(key+".json")
         manifest=W/"staging"/(key+".json")
         pending=W/"staging"/(key+".pending.json")
@@ -43,10 +45,10 @@ def main():
             if d.get("job")==job and d.get("commit") and d.get("files") and all((R/f).is_file() for f in d["files"]) and subprocess.run(["git","merge-base","--is-ancestor",d["commit"],"HEAD"],cwd=R).returncode==0:
                 record(job,"completed",commit=d["commit"]);continue
             record(job,"invalid_receipt");return 1
-        if not pending.exists() and not manifest.exists() and (job in external_art_jobs or (deferred and job.startswith(("animations/","integration/")))):
+        if not pending.exists() and not manifest.exists() and (job in external_art_jobs or (deferred and (job=="animations/combat" or job.startswith("integration/"))) or job.startswith("integration/")):
             if changed() or git("diff","--cached","--name-only"):
                 record(job,"dirty_workspace",files=sorted(changed()));return 1
-            reason="Licensed game-art asset and verified handoff required" if job in external_art_jobs else "Deferred until outstanding assets are resolved"
+            reason=("Licensed game-art asset and verified handoff required" if job in external_art_jobs else ("Final integration requires tested R2.0 and approved A6-3D topology; separate acceptance needed" if job.startswith("integration/") else "Deferred until outstanding assets are resolved"))
             record(job,"deferred",reason=reason)
             deferred.append(job)
             continue
@@ -62,7 +64,7 @@ def main():
                     record(job,"dirty_workspace",files=sorted(changed()));return 1
                 before=git("rev-parse","HEAD")
                 record(job,"running")
-                prompt=f"""Execute ONLY job {job}. In rebuild mode an older runtime model alone is not evidence of completion. Inspect existing verified source artifacts and receipts first; reuse compatible materials, rigs and passing stages as specified in the cost-aware execution section of PRODUCTION.md. Repair only the defective stage when the installed workflow permits it, then run all required downstream checks. Preserve the old runtime version until the replacement passes validation. Mjolnir remains explicitly included in rebuild mode; preserve its original source. Never skip mandatory checks, hooks or approvals. Keep one worker and one expensive operation at a time; do not enable optional 512 control previews without explicit workflow support and recorded approval. Using {T/'PRODUCTION.md'} and {T/'quality-budget.json'}.
+                prompt=f"""Execute ONLY job {job}, runtime asset path {asset_job}. In rebuild mode an older runtime model alone is not evidence of completion. Inspect existing verified source artifacts and receipts first; reuse compatible materials, rigs and passing stages as specified in the cost-aware execution section of PRODUCTION.md. Repair only the defective stage when the installed workflow permits it, then run all required downstream checks. Preserve the old runtime version until the replacement passes validation. Repair jobs use the original asset paths and a separate job receipt; follow the exact correction in PRODUCTION.md, never replace an accepted model merely to increase texture resolution. For equipment/helmet use the verified accepted archive in workspace references; do not generate again. Effects, rigs and animations require their actual engine/Blender deliverables, not a static placeholder. Mjolnir remains explicitly included in rebuild mode; preserve its original source. Never skip mandatory checks, hooks or approvals. Keep one worker and one expensive operation at a time; do not enable optional 512 control previews without explicit workflow support and recorded approval. Using {T/'PRODUCTION.md'} and {T/'quality-budget.json'}.
 Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume only this job; an aborted run requires a fresh unique run name. Use explicit text-only mode unless a reference PNG exists. Use existing textures. Follow all hooks and approvals. Generate, validate and integrate actual assets. Test Godot if available, otherwise report pending. Do not stage, commit, push or modify .git; the outer supervisor handles publication. Do not modify the production manager or unrelated files. After successful preparation write a handoff manifest {manifest} with keys job, base_commit (must equal {before}), files (all changed repository-relative deliverables), validation, godot_test. This is not a Procedura receipt or a completion receipt. Do not write it for unfinished work. Stop after this job."""
                 log=W/"logs"/(key+".log")
                 with log.open("a") as out:
@@ -79,7 +81,7 @@ Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume onl
             for f in files:
                 rel=Path(f)
                 path=R/rel
-                allowed=f.startswith("assets/packs/default/"+job+"/") or f.startswith("asset_sources/"+job+"/") or f.startswith("scripts/") or f.startswith("tests/") or (job.startswith(("characters/","creatures/")) and f.startswith("assets/packs/default/characters/") and f.endswith(".tscn"))
+                allowed=f.startswith("assets/packs/default/"+asset_job+"/") or f.startswith("asset_sources/"+asset_job+"/") or f.startswith("scripts/") or f.startswith("tests/") or (job.startswith(("characters/","creatures/")) and f.startswith("assets/packs/default/characters/") and f.endswith(".tscn"))
                 if not allowed or rel.is_absolute() or ".." in rel.parts or not path.resolve().is_relative_to(R.resolve()) or path.is_symlink() or not path.is_file() or path.stat().st_size>=100_000_000:
                     record(job,"unsafe_or_large_file",file=f);return 1
                 if path.suffix.lower()==".glb":run([sys.executable,str(T/"validate-assets.py"),str(path)])
