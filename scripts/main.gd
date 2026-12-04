@@ -106,6 +106,8 @@ func _on_mode_selected(index: int) -> void:
     solo = index == 0
     ai_delay = 0.35
     chosen = -1
+    attackers.clear()
+    storm_select = false
     _refresh()
 
 func _setup_controls() -> void:
@@ -446,7 +448,7 @@ func _input(event: InputEvent) -> void:
         hover_hex = _hex_at(event.position)
         queue_redraw()
     if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-        if game_over or event.position.x > 1030:
+        if game_over or event.position.x > 1044:
             return
         _click_board(_hex_at(event.position))
 
@@ -525,6 +527,9 @@ func _enemy_near(cell: Vector2i, side: int) -> bool:
 
 func _remove_piece(p: Dictionary) -> void:
     pieces.erase(p)
+    attackers.erase(p)
+    if p == storm_target:
+        storm_target = {}
     if p.label == "Loki":
         _win(0)
     elif p.label == "Yggdrasill":
@@ -590,7 +595,7 @@ func _attack_difference(group: Array[Dictionary], d: Dictionary) -> int:
         for p in pieces:
             if p != a and p.team == a.team and _distance(_pos(p),_pos(a)) == 1:
                 support.append(str(p.label))
-        total += Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_crosses_river(_pos(a),_pos(d)),advanced,support)
+        total += Rules.attack_power(str(a.label),int(a.power),str(d.label),_terrain(_pos(a)),_west(_pos(a)) != _west(_pos(d)),advanced,support)
     return total-int(d.power)
 
 func _combat_group(group: Array[Dictionary], d: Dictionary, forced_roll: int = 0, animate: bool = true) -> bool:
@@ -888,6 +893,10 @@ func _process(delta: float) -> void:
             if not group.is_empty():
                 _combat_group(group,d)
                 break
+        if game_over:
+            ai_busy = false
+            _refresh()
+            return
         ai_busy = false
         for p in pieces:
             if not p.acted and int(p.team) == 1:
@@ -978,7 +987,7 @@ func _refresh() -> void:
     if chosen >= 0 and chosen < pieces.size():
         info += "\nWybrano: %s (sila %d)" % [pieces[chosen].label, pieces[chosen].power]
     if game_over:
-        info += "\nKONIEC ROZGRYWKI"
+        info += "\nWygrywa: %s" % ("Asgard" if winner == 0 else "Chaos")
     status_label.text = info
     var locked := intro_active or hela_active or bridge_active or battle_active or ai_busy or not retreat_queue.is_empty()
     button_end.disabled = not game_started or game_over or locked or (solo and current_side == 1 and not setup_active)
@@ -1132,6 +1141,16 @@ func _draw() -> void:
     for a in attackers:
         if pieces.has(a):
             draw_arc(_center(_pos(a)),30,0,TAU,32,Color("#ffda79"),4)
+    if not attackers.is_empty():
+        for p in pieces:
+            if int(p.team) != 1-current_side:
+                continue
+            var legal := true
+            for a in attackers:
+                if _distance(_pos(a),_pos(p)) > Rules.attack_range(str(a.label),advanced):
+                    legal = false
+            if legal:
+                draw_arc(_center(_pos(p)),29,0,TAU,32,Color("#ff5555"),3)
     if storm_select and chosen >= 0 and chosen < pieces.size():
         for p in pieces:
             if int(p.team) == 1-current_side and _distance(_pos(pieces[chosen]),_pos(p)) <= 5:
@@ -1148,7 +1167,7 @@ func _draw() -> void:
             draw_circle(_center(cell), 13, Color(0.33, 1.0, 0.56, 0.45))
         var selected: Dictionary = pieces[chosen]
         for enemy in pieces:
-            if int(enemy.team) == 1 - current_side and _distance(Vector2i(int(selected.q), int(selected.r)), Vector2i(int(enemy.q), int(enemy.r))) == 1 and not selected.acted:
+            if attack_phase and int(enemy.team) == 1 - current_side and _distance(_pos(selected),_pos(enemy)) <= Rules.attack_range(str(selected.label),advanced) and not selected.acted:
                 draw_arc(_center(Vector2i(int(enemy.q), int(enemy.r))), 27, 0, TAU, 42, Color("#ff5555"), 4)
     for p in pieces:
         var team: int = int(p.team)
@@ -1163,9 +1182,11 @@ func _draw() -> void:
             draw_circle(location, 23, Color("#1b2834"))
             draw_arc(location, 23, 0, TAU, 40, tint, 4)
             draw_circle(location, 17, tint.darkened(0.55))
-        var letter := str(p.label).substr(0, 2).to_upper()
+        var codes := {"Loki":"LK","Lodowy gigant":"LG","Plomienny gigant":"PG","Frey":"FR","Freke/Gere":"FG","Forseti":"FO","Heimdall":"HE","Hela":"HL","Thyrm":"TY","Thor":"TH","Tyr":"TR","Walkirie":"WA","Wojownicy":"WO","Magni":"MA","Modi":"MO"}
+        var letter := str(codes.get(p.label,str(p.label).substr(0,2).to_upper()))
         draw_string(ThemeDB.fallback_font, location + Vector2(-12, 3), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
-        draw_string(ThemeDB.fallback_font, location + Vector2(-4, 18), str(p.power) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff1bb"))
+        if chosen >= 0 and chosen < pieces.size() and pieces[chosen] == p:
+            draw_string(ThemeDB.fallback_font, location + Vector2(-4, 18), str(p.power) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff1bb"))
         if p == storm_target:
             draw_arc(location,25,0,TAU,32,Color("#a3d8ff"),3)
         if p.acted:
