@@ -20,6 +20,23 @@ var difficulty_picker: OptionButton
 var attack_phase := false
 var advanced := true
 var ai_busy := false
+var ai_delay := 0.35
+var game_started := false
+var intro_active := false
+@export var play_intro_on_start := true
+var control_panel: PanelContainer
+var board_music: AudioStreamPlayer
+const HELA_DEFAULT_HOME := Vector2i(8, 5)
+var hela_home := HELA_DEFAULT_HOME
+var hela_active := false
+var hela_steps := 0
+var hela_delay := 0.0
+var hela_pending_roll := 0
+var hela_modified := false
+var hela_manual: CheckButton
+var hela_choices: HBoxContainer
+var hela_minus: Button
+var hela_plus: Button
 const Rules = preload("res://scripts/encore_rules.gd")
 var mode_picker: OptionButton
 var rule_picker: OptionButton
@@ -42,17 +59,40 @@ func _ready() -> void:
     if ResourceLoader.exists(COUNTER_TOP, "Texture2D"):
         counter_top = load(COUNTER_TOP) as Texture2D
     _setup_controls()
-    var music := AudioStreamPlayer.new()
-    add_child(music)
-    music.stream = preload("res://scripts/audio_factory.gd").sound("music")
-    music.volume_db = -14
-    music.play()
+    board_music = AudioStreamPlayer.new()
+    add_child(board_music)
+    board_music.stream = preload("res://scripts/audio_factory.gd").sound("music")
+    board_music.volume_db = -14
     new_game()
-    var intro = preload("res://scripts/intro.gd").new()
-    add_child(intro)
+    # Do not let Chaos AI move before the player chooses a mode and starts.
+    game_started = false
+    if play_intro_on_start:
+        intro_active = true
+        control_panel.hide()
+        var intro = preload("res://scripts/intro.gd").new()
+        intro.tree_exited.connect(_intro_finished)
+        add_child(intro)
+    else:
+        board_music.play()
+    _refresh()
+
+func _intro_finished() -> void:
+    if is_queued_for_deletion() or not is_inside_tree():
+        return
+    intro_active = false
+    control_panel.show()
+    board_music.play()
+    _refresh()
+
+func _on_mode_selected(index: int) -> void:
+    solo = index == 0
+    ai_delay = 0.35
+    chosen = -1
+    _refresh()
 
 func _setup_controls() -> void:
     var panel := PanelContainer.new()
+    control_panel = panel
     panel.position = Vector2(1045, 96)
     panel.custom_minimum_size = Vector2(365, 630)
     add_child(panel)
@@ -74,6 +114,7 @@ func _setup_controls() -> void:
     mode_picker.add_item("1 gracz — Asgard kontra komputer")
     mode_picker.add_item("2 graczy — lokalnie")
     stack.add_child(mode_picker)
+    mode_picker.item_selected.connect(_on_mode_selected)
     difficulty_picker = OptionButton.new()
     for level in ["Łatwy", "Normalny", "Trudny", "Ekspert"]:
         difficulty_picker.add_item(level)
@@ -88,6 +129,19 @@ func _setup_controls() -> void:
     rule_picker.add_item("Encore rozszerzone")
     rule_picker.add_item("Encore podstawowe")
     stack.add_child(rule_picker)
+    hela_manual = CheckButton.new()
+    hela_manual.text = "Chaos: wybór korekty Heli"
+    hela_manual.tooltip_text = "Opcjonalnie wybierz -1, 0 lub +1 po rzucie Heli; jedna korekta na rundę."
+    stack.add_child(hela_manual)
+    hela_choices = HBoxContainer.new()
+    stack.add_child(hela_choices)
+    hela_minus = _new_button(hela_choices, "−1")
+    hela_minus.pressed.connect(_resolve_hela_roll.bind(-1))
+    var unchanged := _new_button(hela_choices, "Bez zmiany")
+    unchanged.pressed.connect(_resolve_hela_roll.bind(0))
+    hela_plus = _new_button(hela_choices, "+1")
+    hela_plus.pressed.connect(_resolve_hela_roll.bind(1))
+    hela_choices.hide()
     button_end = _new_button(stack, "Koniec fazy")
     button_end.pressed.connect(end_turn)
     button_new = _new_button(stack, "Nowa gra")
@@ -113,6 +167,14 @@ func _new_button(parent: Node, title: String) -> Button:
     return b
 
 func new_game() -> void:
+    if intro_active or hela_active or battle_active or ai_busy:
+        return
+    game_started = true
+    ai_delay = 0.35
+    hela_home = HELA_DEFAULT_HOME
+    hela_steps = 0
+    hela_pending_roll = 0
+    hela_modified = false
     pieces.clear()
     solo = mode_picker.selected == 0
     difficulty = difficulty_picker.selected
@@ -136,8 +198,9 @@ func new_game() -> void:
     _add_piece("Lodowy gigant", 1, 2, Vector2i(12, 1))
     _add_piece("Plomienny gigant", 1, 2, Vector2i(14, 6))
     _add_piece("Plomienny gigant", 1, 2, Vector2i(13, 9))
-    _add_piece("Hela", 2, 0, Vector2i(8, 5))
+    _add_piece("Hela", 2, 0, hela_home)
     log_lines = ["Nowa gra. Ruch Chaosu.", "Rozstawienie jest pogladowe."]
+    _apply_hela_hazards()
     _refresh()
 
 func _add_piece(label: String, team: int, strength: int, pos: Vector2i) -> void:
@@ -214,7 +277,7 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
                     continue
                 costs[nxt] = cost
                 result.append(nxt)
-                if not _enemy_near(nxt,current_side) and not Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) and not (_terrain(nxt) == "rzeka" and Rules.river_limits(str(p.label),advanced)):
+                if not _hela_lethal(nxt, str(p.label)) and not _enemy_near(nxt,current_side) and not Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) and not (_terrain(nxt) == "rzeka" and Rules.river_limits(str(p.label),advanced)):
                     frontier.append(nxt)
     return result
 
@@ -232,7 +295,7 @@ func _show_lore(index: int) -> void:
     lore_popup.popup_centered(Vector2i(580,240))
 
 func _input(event: InputEvent) -> void:
-    if battle_active or (solo and current_side == 1):
+    if intro_active or not game_started or hela_active or ai_busy or battle_active or (solo and current_side == 1):
         return
     if is_instance_valid(lore_popup) and lore_popup.visible:
         return
@@ -248,7 +311,7 @@ func _input(event: InputEvent) -> void:
         _click_board(_hex_at(event.position))
 
 func _click_board(cell: Vector2i) -> void:
-    if cell.x < 0:
+    if intro_active or not game_started or hela_active or ai_busy or battle_active or game_over or (solo and current_side == 1) or cell.x < 0:
         return
     var occupant := _occupied(cell)
     if occupant >= 0 and int(pieces[occupant].team) == current_side and not pieces[occupant].acted:
@@ -265,6 +328,7 @@ func _click_board(cell: Vector2i) -> void:
             pieces[chosen].acted = true
             _add_log("%s: ruch na (%d, %d)" % [selected.label, cell.x, cell.y])
             chosen = -1
+            _apply_hela_hazards()
     elif int(pieces[occupant].team) != current_side and int(pieces[occupant].team) != 2:
         if attack_phase and _distance(Vector2i(int(selected.q), int(selected.r)), cell) <= Rules.attack_range(str(selected.label),advanced) and not selected.acted and selected.label != "Yggdrasill":
             _combat(chosen, occupant)
@@ -305,6 +369,7 @@ func _retreat(p: Dictionary) -> void:
     else:
         p.q = options[0].x
         p.r = options[0].y
+        _apply_hela_hazards()
 
 func _combat(attacker: int, defender: int) -> void:
     var a: Dictionary = pieces[attacker]
@@ -327,7 +392,10 @@ func _combat(attacker: int, defender: int) -> void:
         battle_active = true
         var battle := BattleView.new()
         add_child(battle)
-        battle.finished.connect(func(): battle_active = false)
+        battle.finished.connect(func():
+            battle_active = false
+            _refresh()
+        )
         var visual_a := a.duplicate()
         visual_a["terrain"] = _terrain(_pos(a))
         visual_a["roll"] = roll
@@ -338,35 +406,176 @@ func _combat(attacker: int, defender: int) -> void:
         "AP": _remove_piece(a)
         "BU": _retreat(d)
         "AU": _retreat(a)
+    if not game_over:
+        _apply_hela_hazards()
 
 func _win(team: int) -> void:
     game_over = true
     _add_log("KONIEC GRY: wygrywa %s" % ("Odin" if team == 0 else "Loki"))
 
 func end_turn() -> void:
-    if game_over or battle_active:
+    if intro_active or not game_started or game_over or battle_active or hela_active or ai_busy or (solo and current_side == 1):
         return
+    _advance_phase()
+
+func _advance_phase() -> void:
+    chosen = -1
+    ai_delay = 0.35
     if not attack_phase:
         attack_phase = true
+    elif current_side == 0:
+        _start_hela_phase()
+        return
     else:
         attack_phase = false
-        current_side = 1-current_side
-        if current_side == 1:
-            turn_number += 1
+        current_side = 0
     for p in pieces:
         if int(p.team) == current_side:
             p.acted = false
-    chosen = -1
     _refresh()
 
-func _process(_delta: float) -> void:
-    if not solo or current_side != 1 or game_over or battle_active or ai_busy:
+func _hela_piece() -> Dictionary:
+    for p in pieces:
+        if p.label == "Hela":
+            return p
+    return {}
+
+func _hela_immune(label: String) -> bool:
+    return label in ["Hela", "Loki", "Yggdrasill", "Yggdrasil"]
+
+func _hela_lethal(cell: Vector2i, label: String) -> bool:
+    if _hela_immune(label):
+        return false
+    var hela := _hela_piece()
+    return cell == hela_home or (not hela.is_empty() and _distance(cell, _pos(hela)) <= 1)
+
+func _apply_hela_hazards() -> void:
+    if game_over:
+        return
+    for p in pieces.duplicate():
+        if _hela_lethal(_pos(p), str(p.label)):
+            _add_log("Hela eliminuje: %s" % p.label)
+            _remove_piece(p)
+
+# Fixed board directions, independent of camera: NE, E, SE, SW, W, NW.
+func _hela_destination(cell: Vector2i, die: int) -> Vector2i:
+    var odd := cell.y & 1
+    var offsets: Array[Vector2i] = [Vector2i(odd,-1), Vector2i(1,0), Vector2i(odd,1), Vector2i(odd-1,1), Vector2i(-1,0), Vector2i(odd-1,-1)]
+    var target := cell + offsets[die-1]
+    if target.x < 0 or target.x >= COLS or target.y < 0 or target.y >= ROWS:
+        return hela_home
+    return target
+
+func _hela_die_allowed(cell: Vector2i, die: int) -> bool:
+    if die < 1 or die > 6:
+        return false
+    var target := _hela_destination(cell, die)
+    for p in pieces:
+        if str(p.label) in ["Loki", "Yggdrasill", "Yggdrasil"] and _pos(p) == target:
+            return false
+    return true
+
+func _start_hela_phase() -> void:
+    hela_active = true
+    hela_steps = 0
+    hela_delay = 0.45
+    hela_pending_roll = 0
+    hela_modified = false
+    _add_log("Faza Heli: trzy rzuty.")
+    _apply_hela_hazards()
+    _refresh()
+
+func _resolve_hela_roll(adjustment: int) -> void:
+    if not hela_active or hela_pending_roll == 0:
+        return
+    var hela := _hela_piece()
+    if hela.is_empty():
+        _finish_hela_phase()
+        return
+    if absi(adjustment) > 1 or (adjustment != 0 and hela_modified):
+        return
+    var die := hela_pending_roll + adjustment
+    if not _hela_die_allowed(_pos(hela), die):
+        return
+    if adjustment != 0:
+        hela_modified = true
+    var target := _hela_destination(_pos(hela), die)
+    _add_log("Hela %d/3: K6=%d, kierunek %d" % [hela_steps+1, hela_pending_roll, die])
+    hela.q = target.x
+    hela.r = target.y
+    hela_steps += 1
+    hela_pending_roll = 0
+    hela_delay = 0.55
+    _apply_hela_hazards()
+    _refresh()
+
+func _hela_score(cell: Vector2i) -> int:
+    var score := 0
+    for p in pieces:
+        if not _hela_immune(str(p.label)) and _distance(cell, _pos(p)) <= 1:
+            score += 1 if int(p.team) == 0 else -1
+    return score
+
+func _tick_hela(delta: float) -> void:
+    if game_over or hela_steps >= 3 or _hela_piece().is_empty():
+        _finish_hela_phase()
+        return
+    if hela_pending_roll != 0:
+        return
+    hela_delay -= delta
+    if hela_delay > 0.0:
+        return
+    var cell := _pos(_hela_piece())
+    var allowed: Array[int] = []
+    for die in range(1,7):
+        if _hela_die_allowed(cell,die):
+            allowed.append(die)
+    if allowed.is_empty():
+        _add_log("Hela: brak legalnego kierunku.")
+        _finish_hela_phase()
+        return
+    # Uniformly choosing a permitted face is equivalent to rerolling forbidden faces.
+    hela_pending_roll = int(allowed.pick_random())
+    if not hela_modified and not solo and hela_manual.button_pressed:
+        _refresh()
+        return
+    var adjustment := 0
+    if solo and not hela_modified:
+        var best := _hela_score(_hela_destination(cell, hela_pending_roll))
+        for candidate in [-1,1]:
+            if _hela_die_allowed(cell, hela_pending_roll + candidate):
+                var score := _hela_score(_hela_destination(cell, hela_pending_roll + candidate))
+                if score > best:
+                    best = score
+                    adjustment = candidate
+    _resolve_hela_roll(adjustment)
+
+func _finish_hela_phase() -> void:
+    hela_active = false
+    hela_pending_roll = 0
+    if not game_over:
+        current_side = 1
+        attack_phase = false
+        turn_number += 1
+        for p in pieces:
+            if int(p.team) == current_side:
+                p.acted = false
+    ai_delay = 0.35
+    _refresh()
+
+func _process(delta: float) -> void:
+    if intro_active or not game_started or battle_active:
+        return
+    if hela_active:
+        _tick_hela(delta)
+        return
+    if not solo or current_side != 1 or game_over or ai_busy:
+        ai_delay = 0.35
+        return
+    ai_delay -= delta
+    if ai_delay > 0.0:
         return
     ai_busy = true
-    await get_tree().create_timer(0.35).timeout
-    if not solo or current_side != 1 or game_over:
-        ai_busy = false
-        return
     var snapshot := pieces.duplicate()
     for p in snapshot:
         if game_over:
@@ -395,8 +604,12 @@ func _process(_delta: float) -> void:
             p.q = best.x
             p.r = best.y
             p.acted = true
+            _apply_hela_hazards()
     ai_busy = false
-    end_turn()
+    if not game_over:
+        _advance_phase()
+    else:
+        _refresh()
 
 func _ai_move_score(cell: Vector2i, goal: Vector2i, p: Dictionary) -> float:
     var score := -float(_distance(cell,goal))
@@ -418,18 +631,39 @@ func _add_log(line: String) -> void:
         log_lines.resize(5)
 
 func _refresh() -> void:
-    var side := "ODIN" if current_side == 0 else "LOKI"
+    var side := "ASGARD" if current_side == 0 else "CHAOS"
     var info := "%s — %s\nRunda: %d" % [side, "atak" if attack_phase else "ruch", turn_number]
+    if not game_started:
+        info = "Wybierz tryb i kliknij Nowa gra."
+    elif hela_active:
+        info = "HELA — ruch %d/3\nRunda: %d" % [mini(hela_steps+1,3), turn_number]
+        if hela_pending_roll != 0:
+            info += "\nK6 = %d; decyzja Chaosu" % hela_pending_roll
     if chosen >= 0 and chosen < pieces.size():
         info += "\nWybrano: %s (sila %d)" % [pieces[chosen].label, pieces[chosen].power]
     if game_over:
         info += "\nKONIEC ROZGRYWKI"
     status_label.text = info
-    button_end.disabled = game_over or (solo and current_side == 1)
+    var locked := intro_active or hela_active or battle_active or ai_busy
+    button_end.disabled = not game_started or game_over or locked or (solo and current_side == 1)
+    button_new.disabled = locked
+    button_load.disabled = locked
+    button_save.disabled = locked or not game_started
+    mode_picker.disabled = locked
+    hela_manual.visible = not solo
+    hela_manual.disabled = locked
+    hela_choices.visible = hela_active and hela_pending_roll != 0 and not solo
+    if hela_choices.visible:
+        var hela := _hela_piece()
+        if not hela.is_empty():
+            hela_minus.disabled = not _hela_die_allowed(_pos(hela), hela_pending_roll-1)
+            hela_plus.disabled = not _hela_die_allowed(_pos(hela), hela_pending_roll+1)
     queue_redraw()
 
 func save_game() -> void:
-    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase}
+    if intro_active or not game_started or hela_active or ai_busy or battle_active:
+        return
+    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase, "hela_home_q": hela_home.x, "hela_home_r": hela_home.y}
     var file := FileAccess.open("user://viking_save.json", FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
@@ -440,6 +674,8 @@ func save_game() -> void:
     _refresh()
 
 func load_game() -> void:
+    if intro_active or hela_active or ai_busy or battle_active:
+        return
     if not FileAccess.file_exists("user://viking_save.json"):
         _add_log("Nie znaleziono zapisu.")
         _refresh()
@@ -457,6 +693,11 @@ func load_game() -> void:
     for p in loaded:
         if p is Dictionary and p.has("label") and p.has("q") and p.has("r") and p.has("power") and p.has("team"):
             pieces.append(p)
+    game_started = true
+    ai_delay = 0.35
+    hela_home = Vector2i(clampi(int(parsed.get("hela_home_q", HELA_DEFAULT_HOME.x)),0,COLS-1), clampi(int(parsed.get("hela_home_r", HELA_DEFAULT_HOME.y)),0,ROWS-1))
+    hela_pending_roll = 0
+    hela_modified = false
     current_side = int(parsed.get("side", 0))
     turn_number = int(parsed.get("turn", 1))
     game_over = bool(parsed.get("over", false))
@@ -471,10 +712,13 @@ func load_game() -> void:
     rule_picker.select(0 if advanced else 1)
     chosen = -1
     _add_log("Wczytano gre.")
+    _apply_hela_hazards()
     _refresh()
 
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
+    if intro_active:
+        return
     draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
     draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — zasady Encore w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
@@ -493,6 +737,8 @@ func _draw() -> void:
                 "rzeka": base = Color("#367eaf")
                 "lodowiec": base = Color("#b3dfea")
                 "most": base = Color("#c77735")
+            if cell == hela_home:
+                base = Color("#24172d")
             draw_colored_polygon(corners, base)
             for k in range(6):
                 draw_line(corners[k], corners[(k + 1) % 6], Color("#27353a"), 1.2)
@@ -505,6 +751,11 @@ func _draw() -> void:
             elif type == "wzgorza":
                 draw_line(center + Vector2(-16, 10), center + Vector2(-3, -9), Color("#dfc59c"), 3)
                 draw_line(center + Vector2(-3, -9), center + Vector2(15, 10), Color("#dfc59c"), 3)
+    var home_center := _center(hela_home)
+    for i in range(6):
+        var angle := deg_to_rad(float(i*60-60))
+        var mark := home_center + Vector2(cos(angle),sin(angle))*29.0
+        draw_string(ThemeDB.fallback_font, mark+Vector2(-3,4), str(i+1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#ead6fa"))
     if chosen >= 0 and chosen < pieces.size():
         var origin := _center(Vector2i(int(pieces[chosen].q), int(pieces[chosen].r)))
         draw_arc(origin, 30, 0, TAU, 48, Color("#fff9a4"), 4)
