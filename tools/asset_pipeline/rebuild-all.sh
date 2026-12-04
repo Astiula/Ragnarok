@@ -13,7 +13,7 @@ flock -n 9 || { echo "Another production manager is active"; exit 1; }
 export VIKING_JOBS="$VIKING_WORK/jobs.txt"
 if [[ ! -f "$VIKING_JOBS" ]]; then
   [[ -z "$(git status --porcelain)" ]] || { echo "Repository has uncommitted changes"; exit 1; }
-  { echo weapons/mjolnir; cat "$P/jobs.txt"; } | awk 'NF && !seen[$0]++' > "$VIKING_JOBS.tmp"
+  cat "$P/jobs.txt" | awk 'NF && !seen[$0]++' > "$VIKING_JOBS.tmp"
   mv "$VIKING_JOBS.tmp" "$VIKING_JOBS"
   git rev-parse HEAD > "$VIKING_WORK/original-commit"
 fi
