@@ -126,7 +126,7 @@ func _run() -> void:
     game._add_piece("Garm",1,4,Vector2i(2,4))
     game.attack_phase = true
     group = [unit("Wojownicy")]
-    check(game._combat_group(group,unit("Garm"),1,false),"Retreat outcome")
+    check(game._combat_group(group,unit("Garm"),2,false),"Retreat outcome")
     check(game.retreat_side == 1 and game.retreat_queue.size() == 1,"Opponent controls retreat")
     var options: Array[Vector2i] = game._retreat_options(group[0])
     if not options.is_empty():
