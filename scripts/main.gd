@@ -226,7 +226,7 @@ func _new_button(parent: Node, title: String) -> Button:
     return b
 
 func new_game() -> void:
-    if intro_active or hela_active or bridge_active or battle_active or ai_busy or not retreat_queue.is_empty():
+    if intro_active or hela_active or bridge_active or battle_active or ai_busy or not retreat_queue.is_empty() or pool_amount>0:
         return
     game_started = true
     ai_delay = 0.35
@@ -829,6 +829,8 @@ func end_turn() -> void:
             setup_side = 0
         else:
             setup_active = false
+            for p in pieces:
+                p.rest_blocked = false
             _mark_rest_danger()
         _refresh()
         return
@@ -1196,7 +1198,7 @@ func _refresh() -> void:
     if chosen >= 0 and chosen < pieces.size():
         var p := pieces[chosen]
         info += "\n%s: %d/%d PŻ\nATK %d | OBR %d" % [p.label,p.hp,p.max_hp,R2.attack(p),R2.defense(p)]
-        if not p.rest_blocked and int(p.hp)<int(p.max_hp) and p.label!="Yggdrasill":
+        if not p.rest_blocked and not _enemy_near(_pos(p),int(p.team)) and int(p.hp)<int(p.max_hp) and p.label!="Yggdrasill":
             info += "\nOdpoczynek: możliwy"
     if game_started:
         info += "\nPD: %d" % command_points[current_side]
