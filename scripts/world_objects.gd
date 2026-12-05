@@ -1,5 +1,6 @@
 extends RefCounted
 const F = preload("res://scripts/character_factory.gd")
+const ROCK_MODEL := "res://assets/packs/default/terrain/rocks/rocks.glb"
 const COUNTER_MODEL := "res://assets/packs/default/board/counters/counter.glb"
 
 static func counter(label: String, strength: int, team: int) -> Node3D:
@@ -51,6 +52,10 @@ static func terrain(parent: Node3D, kind: String) -> void:
     collision.shape = shape
     collision.position.y = -0.2
     floor_body.add_child(collision)
+    var rock_model: PackedScene
+    if kind in ["lodowiec", "wzgorza"] and ResourceLoader.exists(ROCK_MODEL, "PackedScene"):
+        rock_model = load(ROCK_MODEL) as PackedScene
+    var rock_collision: ConvexPolygonShape3D
     for i in range(24):
         var x := rng.randf_range(-8,8)
         var z := rng.randf_range(3,6)*(-1 if i%2==0 else 1)
@@ -64,8 +69,42 @@ static func terrain(parent: Node3D, kind: String) -> void:
                 cone.height = 1.65
                 F.part(parent,cone,Vector3(x,height*0.55+float(j)*0.65,z),Color("#28452e"))
         elif kind in ["lodowiec","wzgorza"]:
-            var rock := F.sphere(parent,Vector3(x,0.25,z),Vector3(rng.randf_range(0.8,2.1),rng.randf_range(0.5,1.6),1.2),color.lightened(0.15))
-            rock.rotation.y = rng.randf_range(0,TAU)
+            var width := rng.randf_range(0.8, 2.1)
+            var height := rng.randf_range(0.5, 1.6)
+            var yaw := rng.randf_range(0, TAU)
+            var rock := rock_model.instantiate() as Node3D if rock_model != null else null
+            var near_mesh := rock.get_node_or_null("RockNear") as MeshInstance3D if rock != null else null
+            var mid_mesh := rock.get_node_or_null("RockMid") as MeshInstance3D if rock != null else null
+            var far_mesh := rock.get_node_or_null("RockFar") as MeshInstance3D if rock != null else null
+            if near_mesh == null or mid_mesh == null or far_mesh == null:
+                if rock != null:
+                    rock.free()
+                var fallback := F.sphere(parent, Vector3(x, 0.25, z), Vector3(width, height, 1.2), color.lightened(0.15))
+                fallback.rotation.y = yaw
+                continue
+            near_mesh.visibility_range_end = 12.0
+            mid_mesh.visibility_range_begin = 12.0
+            mid_mesh.visibility_range_end = 24.0
+            far_mesh.visibility_range_begin = 24.0
+            if rock_collision == null:
+                rock_collision = far_mesh.mesh.create_convex_shape(true, true)
+            rock.position = Vector3(x, 0.0, z)
+            rock.rotation.y = yaw
+            var size := width / 2.8
+            rock.scale = Vector3(size, size * lerpf(0.85, 1.15, (height - 0.5) / 1.1), size)
+            var body := StaticBody3D.new()
+            var proxy := CollisionShape3D.new()
+            var points := PackedVector3Array()
+            for point in rock_collision.points:
+                points.append(rock.scale * (far_mesh.transform * point))
+            var shape_for_rock := ConvexPolygonShape3D.new()
+            shape_for_rock.points = points
+            proxy.shape = shape_for_rock
+            body.position = rock.position
+            body.rotation = rock.rotation
+            body.add_child(proxy)
+            parent.add_child(body)
+            parent.add_child(rock)
         elif kind=="rownina":
             for j in range(3):
                 var grass := F.box(parent,Vector3(x+float(j)*0.1,0.12,z),Vector3(0.035,0.24,0.035),Color("#697b42"))

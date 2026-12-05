@@ -1,0 +1,58 @@
+{
+  "materials": [
+    {
+      "id": "m1",
+      "name": "weathered cool gray glacial stone",
+      "color": [
+        0.4549019607843137,
+        0.4666666666666667,
+        0.4823529411764706
+      ],
+      "hex": "#74777b",
+      "material": "stone",
+      "roughness": 0.83,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.25,
+      "dirt": 0.06,
+      "emission": 0,
+      "where": "main boulder and front spall"
+    },
+    {
+      "id": "m2",
+      "name": "warm gray fractured stone",
+      "color": [
+        0.5294117647058824,
+        0.5019607843137255,
+        0.47058823529411764
+      ],
+      "hex": "#878078",
+      "material": "stone",
+      "roughness": 0.88,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.23,
+      "dirt": 0.08,
+      "emission": 0,
+      "where": "right boulder and right spall"
+    },
+    {
+      "id": "m3",
+      "name": "dark gray weathered split stone",
+      "color": [
+        0.37254901960784315,
+        0.3764705882352941,
+        0.3843137254901961
+      ],
+      "hex": "#5f6062",
+      "material": "stone",
+      "roughness": 0.91,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.18,
+      "dirt": 0.09,
+      "emission": 0,
+      "where": "back spall"
+    }
+  ]
+}
