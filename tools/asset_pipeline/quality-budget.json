@@ -1,17 +1,17 @@
 {
-  "target_bytes": 9000000000,
-  "max_bytes": 10000000000,
+  "target_bytes": 12000000000,
+  "max_bytes": 14000000000,
   "unit": "decimal bytes",
   "budgets_mb": {
     "engine_code": 200,
-    "characters": 1400,
-    "creatures": 800,
-    "equipment": 350,
-    "shared_textures": 2550,
-    "terrain_landmarks": 1950,
-    "animations": 600,
-    "audio": 500,
-    "effects_ui": 250,
+    "characters": 2000,
+    "creatures": 1200,
+    "equipment": 450,
+    "shared_textures": 3400,
+    "terrain_landmarks": 2600,
+    "animations": 800,
+    "audio": 600,
+    "effects_ui": 350,
     "reserve": 400
   },
   "mesh_triangle_targets": {
@@ -35,7 +35,7 @@
     "rock_lod2": 500
   },
   "texture_limits": {
-    "hero_face": 2048,
+    "hero_face": 4096,
     "hero_body": 2048,
     "weapon": 2048,
     "shared_terrain": 2048,
@@ -49,5 +49,16 @@
     "music": "OGG stereo 128-160 kbps",
     "voice": "OGG mono 64-96 kbps",
     "effects": "OGG mono where appropriate"
+  },
+  "vfx_planning_mb": {
+    "weather": 35,
+    "combat": 40,
+    "deity_magic": 60,
+    "terrain_events": 30,
+    "shared_fx_textures": 35
+  },
+  "effects_ui_planning_mb": {
+    "vfx": 200,
+    "ui": 150
   }
 }

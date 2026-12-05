@@ -26,11 +26,11 @@ Projekt wykorzystuje Godot. Docelowe platformy: Windows i Linux. Przewidziano gr
 ## Grafika i standard produkcyjny
 
 - Własna koncepcja trójwymiarowej mapy A6-3D, realistyczne środowisko i modele mitologicznych postaci.
-- Materiały PBR, maksymalna rozdzielczość tekstur 2048 × 2048 (również dla twarzy), z wyjątkiem uzasadnionych map kory i skał do 4096 × 4096; mniejsze tekstury dla drobnych zasobów i żetonów.
+- Materiały PBR, maksymalna rozdzielczość tekstur 2048 × 2048, z wyjątkiem uzasadnionych map twarzy głównych bogów, kory i skał do 4096 × 4096; mniejsze tekstury dla drobnych zasobów i żetonów.
 - Poziomy szczegółowości LOD, współdzielone materiały oraz optymalizacja wczytywania zasobów.
 - Kamera strategiczna 3D, filmowe pojedynki FPP i TPP, możliwość pominięcia animacji walki.
 - Realistyczna fizyka, efekty cząsteczkowe, dym, ogień oraz filmowe intro z własną narracją.
-- Docelowy rozmiar gotowej gry: 9 GB; nieprzekraczalny limit: 10 GB (dziesiętne).
+- Docelowy rozmiar gotowej gry: 12 GB; nieprzekraczalny limit: 14 GB (dziesiętne).
 
 Parametry te określają cele produkcji, nie gwarantują jeszcze osiągniętej jakości ani wydajności.
 
@@ -56,3 +56,6 @@ Projekt w trakcie rozwoju. Niniejszy opis nie stanowi licencji na kopiowanie ani
 **© 2026 Astiula / Kondar – Ragnarok. Wszystkie prawa zastrzeżone (All rights reserved).**
 
 Zastrzeżenie dotyczy własnych elementów projektu w zakresie przysługujących do nich praw. Zasoby i komponenty osób trzecich pozostają objęte właściwymi dla nich licencjami. Publiczna dostępność repozytorium nie oznacza udzielenia licencji na wykorzystywanie, modyfikowanie ani rozpowszechnianie chronionych elementów projektu poza zakresem dozwolonym przez prawo lub warunki platformy GitHub.
+
+## Wymagania sprzętowe (wstępne)
+Minimum projektowe: Core i5-8400 / Ryzen 5 2600, GTX 1050 Ti / RX 570 (4 GB VRAM), 8 GB RAM, SSD z 20 GB wolnego miejsca, Windows 10/11 64-bit. Cel: 720p / niskie / 30 FPS. Wymagania nie są jeszcze potwierdzone benchmarkami. [Pełna tabela i plan testów](docs/hardware-targets.md).
