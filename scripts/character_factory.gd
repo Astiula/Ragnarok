@@ -159,6 +159,14 @@ static func make_character(label: String, team: int) -> Node3D:
             var model := hammer.instantiate()
             if model is Node3D:
                 weapon.add_child(model)
+                if path.ends_with("/mjolnir.glb"):
+                    # Keep the grip in Thor's hand and clear the armored forearm.
+                    weapon.position.z = -0.035
+                    weapon.rotation_degrees = Vector3(-150, 0, -48)
+                    for collider in model.find_children("*", "StaticBody3D", true, false):
+                        collider.collision_layer = 0
+                        collider.collision_mask = 0
+                    attach_mjolnir_distant(model)
                 break
             if model != null:
                 model.free()
@@ -250,6 +258,32 @@ static func attach_cloak_brooch(cape: Node3D, bronze: Color) -> void:
             brooch.free()
     var fallback := cylinder(mount, Vector3(0, 0.004, 0), 0.033, 0.008, bronze)
     fallback.name = "FallbackBrooch"
+
+static func attach_mjolnir_distant(model: Node3D) -> void:
+    const DISTANT_PATH := "res://assets/packs/default/weapons/mjolnir/mjolnir_distant.glb"
+    const DISTANT_RANGE := 16.0
+    var close_mesh := model.find_child("Mjolnir", true, false) as MeshInstance3D
+    if close_mesh == null or not ResourceLoader.exists(DISTANT_PATH, "PackedScene"):
+        return
+    var scene := load(DISTANT_PATH) as PackedScene
+    if scene == null:
+        return
+    var instance := scene.instantiate()
+    var distant := instance.find_child("Mjolnir", true, false) as MeshInstance3D
+    if distant == null or distant.mesh.get_surface_count() != close_mesh.mesh.get_surface_count():
+        instance.free()
+        return
+    for index in distant.mesh.get_surface_count():
+        var distant_material := distant.mesh.surface_get_material(index)
+        var close_material := close_mesh.mesh.surface_get_material(index)
+        if distant_material == null or close_material == null or distant_material.resource_name != close_material.resource_name:
+            instance.free()
+            return
+        distant.set_surface_override_material(index, close_material)
+    close_mesh.visibility_range_end = DISTANT_RANGE
+    distant.visibility_range_begin = DISTANT_RANGE
+    instance.name = "DistantLOD"
+    model.add_child(instance)
 
 static func attach_shield(body: Node3D, faction: Color, steel: Color, gold: Color) -> void:
     const SHIELD_PATH := "res://assets/packs/default/weapons/shield/shield.glb"

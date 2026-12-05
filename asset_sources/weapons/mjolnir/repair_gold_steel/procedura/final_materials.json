@@ -1,0 +1,242 @@
+{
+  "stem": "final",
+  "palette": [
+    {
+      "id": "m1",
+      "name": "steel",
+      "color": [
+        0.3137254901960784,
+        0.3333333333333333,
+        0.3607843137254902
+      ],
+      "hex": "#50555c",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "where": "chamfered head"
+    },
+    {
+      "id": "m2",
+      "name": "bronze",
+      "color": [
+        0.5686274509803921,
+        0.40784313725490196,
+        0.25882352941176473
+      ],
+      "hex": "#916842",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "where": "paired frames and heel"
+    },
+    {
+      "id": "m3",
+      "name": "gold",
+      "color": [
+        0.788235294117647,
+        0.6352941176470588,
+        0.39215686274509803
+      ],
+      "hex": "#c9a264",
+      "material": "metal",
+      "roughness": 0.36,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "where": "front lightning and knotwork"
+    },
+    {
+      "id": "m4",
+      "name": "ash_wood",
+      "color": [
+        0.5176470588235295,
+        0.396078431372549,
+        0.29411764705882354
+      ],
+      "hex": "#84654b",
+      "material": "wood",
+      "roughness": 0.63,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "where": "exposed haft"
+    },
+    {
+      "id": "m5",
+      "name": "leather",
+      "color": [
+        0.18823529411764706,
+        0.1450980392156863,
+        0.13333333333333333
+      ],
+      "hex": "#302522",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "where": "wrap and wrist loop"
+    }
+  ],
+  "parts": [
+    {
+      "name": "head",
+      "color": [
+        0.3137254901960784,
+        0.3333333333333333,
+        0.3607843137254902
+      ],
+      "hex": "#50555c",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "steel"
+    },
+    {
+      "name": "haft",
+      "color": [
+        0.5176470588235295,
+        0.396078431372549,
+        0.29411764705882354
+      ],
+      "hex": "#84654b",
+      "material": "wood",
+      "roughness": 0.63,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "ash_wood"
+    },
+    {
+      "name": "left_frame",
+      "color": [
+        0.5686274509803921,
+        0.40784313725490196,
+        0.25882352941176473
+      ],
+      "hex": "#916842",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m2",
+      "materialName": "bronze"
+    },
+    {
+      "name": "right_frame",
+      "color": [
+        0.5686274509803921,
+        0.40784313725490196,
+        0.25882352941176473
+      ],
+      "hex": "#916842",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m2",
+      "materialName": "bronze"
+    },
+    {
+      "name": "front_relief",
+      "color": [
+        0.788235294117647,
+        0.6352941176470588,
+        0.39215686274509803
+      ],
+      "hex": "#c9a264",
+      "material": "metal",
+      "roughness": 0.36,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m3",
+      "materialName": "gold"
+    },
+    {
+      "name": "grip",
+      "color": [
+        0.18823529411764706,
+        0.1450980392156863,
+        0.13333333333333333
+      ],
+      "hex": "#302522",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "leather"
+    },
+    {
+      "name": "heel",
+      "color": [
+        0.5686274509803921,
+        0.40784313725490196,
+        0.25882352941176473
+      ],
+      "hex": "#916842",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m2",
+      "materialName": "bronze"
+    },
+    {
+      "name": "wrist_loop",
+      "color": [
+        0.18823529411764706,
+        0.1450980392156863,
+        0.13333333333333333
+      ],
+      "hex": "#302522",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.09,
+      "dirt": 0.04,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "leather"
+    }
+  ],
+  "subpartModules": 0
+}

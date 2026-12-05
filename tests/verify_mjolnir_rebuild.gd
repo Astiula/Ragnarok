@@ -50,4 +50,25 @@ func verify_weapon(weapon: Node3D) -> bool:
         first_lods += count if lods.is_empty() else int(lods[1].size() / bytes_per_triangle)
         coarsest_lods += count if lods.is_empty() else int(lods[-1].size() / bytes_per_triangle)
     print("Mjolnir triangle totals: ", [triangles, first_lods, coarsest_lods])
-    return triangles == 6682 and first_lods <= 6000 and coarsest_lods < first_lods
+    return (triangles == 6846 and first_lods <= 6000 and coarsest_lods < first_lods
+        and verify_distant_lod(weapon, visual))
+
+func verify_distant_lod(weapon: Node3D, visual: MeshInstance3D) -> bool:
+    var lod_root := weapon.find_child("DistantLOD", true, false)
+    if lod_root == null:
+        return false
+    var distant := lod_root.find_child("Mjolnir", true, false) as MeshInstance3D
+    if distant == null or distant.mesh.get_surface_count() != visual.mesh.get_surface_count():
+        return false
+    if visual.visibility_range_end <= 0.0 or visual.visibility_range_end != distant.visibility_range_begin:
+        return false
+    var triangles := 0
+    for index in distant.mesh.get_surface_count():
+        if distant.get_surface_override_material(index) != visual.mesh.surface_get_material(index):
+            return false
+        var arrays := distant.mesh.surface_get_arrays(index)
+        if arrays[Mesh.ARRAY_TEX_UV].is_empty():
+            return false
+        triangles += int(arrays[Mesh.ARRAY_INDEX].size() / 3)
+    print("Mjolnir distant triangle total: ", triangles)
+    return triangles > 0 and triangles <= 1500
