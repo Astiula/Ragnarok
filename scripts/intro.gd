@@ -5,6 +5,7 @@ const LOKI_PRISON := "res://assets/packs/default/landmarks/loki_prison/loki_pris
 const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
 const Factory = preload("res://scripts/character_factory.gd")
 const FX = preload("res://scripts/cinematic_fx.gd")
+const Graphics = preload("res://scripts/graphics_settings.gd")
 var narration: AudioStreamPlayer
 var page := 0
 var elapsed := 0.0
@@ -25,6 +26,7 @@ func _ready() -> void:
     vp.size = Vector2i(1440,900)
     vp.own_world_3d = true
     view.add_child(vp)
+    Graphics.apply_viewport(vp, Graphics.load_settings())
     stage = Node3D.new()
     vp.add_child(stage)
     narration = AudioStreamPlayer.new()
@@ -155,6 +157,7 @@ func _scene() -> void:
                 _actor("Surtur",1,Vector3(5,0,0),1.5)
                 _actor("Thrym",1,Vector3(5,0,2),1.5)
                 _actor("Loki",1,Vector3(5,0,-2))
+    Graphics.apply_world(stage, Graphics.load_settings())
     modulate.a = 0.0
     create_tween().tween_property(self,"modulate:a",1.0,0.8)
 func _process(delta: float) -> void:

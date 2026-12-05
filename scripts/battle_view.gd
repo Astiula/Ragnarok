@@ -5,6 +5,7 @@ const Audio = preload("res://scripts/audio_factory.gd")
 const Die = preload("res://scripts/battle_die.gd")
 const Objects = preload("res://scripts/world_objects.gd")
 const FX = preload("res://scripts/cinematic_fx.gd")
+const Graphics = preload("res://scripts/graphics_settings.gd")
 var closed := false
 func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -21,6 +22,8 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     vp.size = Vector2i(1440,900)
     vp.own_world_3d = true
     view.add_child(vp)
+    var graphics := Graphics.load_settings()
+    Graphics.apply_viewport(vp, graphics)
     var world := Node3D.new()
     vp.add_child(world)
     var cam := Camera3D.new()
@@ -62,6 +65,7 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     right.position.x = 2
     left.rotation.y = -PI/2
     right.rotation.y = PI/2
+    Graphics.apply_world(world, graphics)
     var title := Label.new()
     title.text = str(a.label) + "  kontra  " + str(d.label)
     title.position = Vector2(35,25)

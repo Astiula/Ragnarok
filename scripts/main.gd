@@ -29,7 +29,9 @@ var turn_number := 1
 var game_over := false
 var battle_active := false
 const BattleView = preload("res://scripts/battle_view.gd")
-const VFX = preload("res://scripts/cinematic_fx.gd")
+const Graphics = preload("res://scripts/graphics_settings.gd")
+const GraphicsMenu = preload("res://scripts/graphics_menu.gd")
+var graphics_menu: ConfirmationDialog
 var log_lines: Array[String] = []
 var button_end: Button
 var button_new: Button
@@ -49,6 +51,7 @@ func _ready() -> void:
         if marker_scene != null:
             ability_markers = marker_scene.instantiate() as Node2D
             add_child(ability_markers)
+    Graphics.apply_global(Graphics.load_settings())
     _setup_controls()
     var music := AudioStreamPlayer.new()
     add_child(music)
@@ -96,15 +99,10 @@ func _setup_controls() -> void:
     rule_picker.add_item("Encore rozszerzone")
     rule_picker.add_item("Encore podstawowe")
     stack.add_child(rule_picker)
-    var vfx_picker := OptionButton.new()
-    for label in ["Efekty: wyłączone", "Efekty: niskie", "Efekty: średnie", "Efekty: wysokie", "Efekty: ultra"]:
-        vfx_picker.add_item(label)
-    vfx_picker.select(VFX.LEVELS.find(VFX.quality()))
-    vfx_picker.item_selected.connect(func(index: int):
-        if VFX.set_quality(VFX.LEVELS[index]) != OK:
-            push_warning("Nie zapisano ustawień VFX")
-    )
-    stack.add_child(vfx_picker)
+    graphics_menu = GraphicsMenu.new()
+    add_child(graphics_menu)
+    var graphics_button := _new_button(stack, "Ustawienia grafiki")
+    graphics_button.pressed.connect(graphics_menu.open_menu)
     button_end = _new_button(stack, "Koniec fazy")
     button_end.pressed.connect(end_turn)
     button_new = _new_button(stack, "Nowa gra")
@@ -402,6 +400,8 @@ func end_turn() -> void:
     _refresh()
 
 func _process(_delta: float) -> void:
+    if is_instance_valid(graphics_menu) and graphics_menu.visible:
+        return
     if not solo or current_side != 1 or game_over or battle_active or ai_busy:
         return
     ai_busy = true

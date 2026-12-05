@@ -1,4 +1,5 @@
 extends RefCounted
+const Graphics = preload("res://scripts/graphics_settings.gd")
 ## Visual-only library. Effects never change combat outcomes, HP or terrain.
 const LEVELS := ["off", "low", "medium", "high", "ultra"]
 const DENSITY := {"off": 0.0, "low": 0.25, "medium": 0.5, "high": 0.75, "ultra": 1.0}
@@ -61,26 +62,15 @@ const PRESETS := {
 static var _soft_texture: ImageTexture
 
 static func quality() -> String:
-    var config := ConfigFile.new()
-    if config.load(SETTINGS_PATH) == OK:
-        var value := str(config.get_value("vfx", "quality", "ultra"))
-        if value in LEVELS:
-            return value
-    var defaults: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://settings/defaults.json"))
-    if defaults is Dictionary:
-        if not bool(defaults.get("particles", true)):
-            return "off"
-        var value := str(defaults.get("graphics", "ultra"))
-        if value in LEVELS:
-            return value
-    return "ultra"
+    return str(Graphics.load_settings()["particles"])
 
 static func set_quality(value: String) -> Error:
     if value not in LEVELS:
         return ERR_INVALID_PARAMETER
-    var config := ConfigFile.new()
-    config.set_value("vfx", "quality", value)
-    return config.save(SETTINGS_PATH)
+    var values := Graphics.load_settings()
+    values["particles"] = value
+    values["preset"] = "custom"
+    return Graphics.save_settings(values)
 
 static func _texture() -> ImageTexture:
     if _soft_texture == null:
