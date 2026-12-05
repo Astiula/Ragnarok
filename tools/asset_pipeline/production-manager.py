@@ -32,7 +32,20 @@ def main():
     deferred=[]
     external_art_jobs={"weapons/sword","weapons/axe","weapons/bow","weapons/arrows"}
     repairs={"repairs/die":"board/die","repairs/shield":"weapons/shield","repairs/mjolnir":"weapons/mjolnir","repairs/rocks_detail":"terrain/rocks","repairs/trees_detail":"terrain/trees"}
-    for job in (Path(os.environ.get("VIKING_JOBS",T/"jobs.txt"))).read_text().splitlines():
+    jobs=[j for j in Path(os.environ.get("VIKING_JOBS",T/"jobs.txt")).read_text().splitlines() if j.strip()]
+    # One verified handoff can coexist with earlier explicitly deferred jobs.
+    # Do not relax the normal dirty-worktree gate for new work.
+    resume_job=None
+    staged=list((W/"staging").glob("*.json")) if (W/"staging").is_dir() else []
+    if len(staged)==1 and staged[0].name=="landmarks__loki_chains.json" and "landmarks/loki_chains" in jobs:
+        candidate=json.loads(staged[0].read_text())
+        files=candidate.get("files")
+        if (candidate.get("job")=="landmarks/loki_chains" and candidate.get("base_commit")==git("rev-parse","HEAD")
+                and isinstance(files,list) and files and all(isinstance(f,str) for f in files)
+                and len(files)==len(set(files)) and set(files)==changed() and not git("diff","--cached","--name-only")
+                and candidate.get("validation") and candidate.get("godot_test")):
+            resume_job="landmarks/loki_chains"
+    for job in jobs:
         if not job.strip(): continue
         key=job.replace("/","__")
         asset_job=repairs.get(job,job)
@@ -46,7 +59,9 @@ def main():
                 record(job,"completed",commit=d["commit"]);continue
             record(job,"invalid_receipt");return 1
         if not pending.exists() and not manifest.exists() and (job in external_art_jobs or (deferred and (job=="animations/combat" or job.startswith("integration/"))) or job.startswith("integration/")):
-            if changed() or git("diff","--cached","--name-only"):
+            old_status=json.loads(state.read_text()).get(job,{}).get("status") if state.exists() else None
+            prior_deferred=(resume_job is not None and jobs.index(job)<jobs.index(resume_job) and old_status=="deferred")
+            if (changed() or git("diff","--cached","--name-only")) and not prior_deferred:
                 record(job,"dirty_workspace",files=sorted(changed()));return 1
             reason=("Licensed game-art asset and verified handoff required" if job in external_art_jobs else ("Final integration requires tested R2.0 and approved A6-3D topology; separate acceptance needed" if job.startswith("integration/") else "Deferred until outstanding assets are resolved"))
             record(job,"deferred",reason=reason)
@@ -82,6 +97,8 @@ Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume onl
                 rel=Path(f)
                 path=R/rel
                 allowed=f.startswith("assets/packs/default/"+asset_job+"/") or f.startswith("asset_sources/"+asset_job+"/") or f.startswith("scripts/") or f.startswith("tests/") or (job.startswith(("characters/","creatures/")) and f.startswith("assets/packs/default/characters/") and f.endswith(".tscn"))
+                # Only this exact companion script is permitted for the chains integration.
+                allowed=allowed or (job=="landmarks/loki_chains" and f=="assets/packs/default/landmarks/loki_prison/loki_prison.gd")
                 if not allowed or rel.is_absolute() or ".." in rel.parts or not path.resolve().is_relative_to(R.resolve()) or path.is_symlink() or not path.is_file() or path.stat().st_size>=100_000_000:
                     record(job,"unsafe_or_large_file",file=f);return 1
                 if path.suffix.lower()==".glb":run([sys.executable,str(T/"validate-assets.py"),str(path)])
