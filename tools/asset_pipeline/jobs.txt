@@ -19,6 +19,8 @@ terrain/rocks
 terrain/trees
 landmarks/loki_prison
 landmarks/loki_chains
+repairs/rocks_detail
+repairs/trees_detail
 animations/humanoid_rig
 characters/dwalin
 characters/einheriar

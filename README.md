@@ -26,11 +26,11 @@ Projekt wykorzystuje Godot. Docelowe platformy: Windows i Linux. Przewidziano gr
 ## Grafika i standard produkcyjny
 
 - Własna koncepcja trójwymiarowej mapy A6-3D, realistyczne środowisko i modele mitologicznych postaci.
-- Materiały PBR, maksymalna rozdzielczość tekstur 2048 × 2048 (również dla twarzy); mniejsze tekstury dla drobnych zasobów i żetonów.
+- Materiały PBR, maksymalna rozdzielczość tekstur 2048 × 2048 (również dla twarzy), z wyjątkiem uzasadnionych map kory i skał do 4096 × 4096; mniejsze tekstury dla drobnych zasobów i żetonów.
 - Poziomy szczegółowości LOD, współdzielone materiały oraz optymalizacja wczytywania zasobów.
 - Kamera strategiczna 3D, filmowe pojedynki FPP i TPP, możliwość pominięcia animacji walki.
 - Realistyczna fizyka, efekty cząsteczkowe, dym, ogień oraz filmowe intro z własną narracją.
-- Docelowy rozmiar gotowej gry: 8 GB; nieprzekraczalny limit: 9 GB.
+- Docelowy rozmiar gotowej gry: 9 GB; nieprzekraczalny limit: 10 GB (dziesiętne).
 
 Parametry te określają cele produkcji, nie gwarantują jeszcze osiągniętej jakości ani wydajności.
 
