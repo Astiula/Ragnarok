@@ -119,7 +119,9 @@ static func make_character(label: String, team: int) -> Node3D:
     for x in [-0.21, 0.21]:
         cylinder(body, Vector3(x, 0.57, 0), 0.15, 0.82, leather)
         box(body, Vector3(x, 0.23, -0.12), Vector3(0.32, 0.24, 0.52), leather)
-    sphere(body, Vector3(0, 1.25, 0), Vector3(0.9, 1.05, 0.55), faction)
+    var has_tunic := attach_wool_tunic(body)
+    if not has_tunic:
+        sphere(body, Vector3(0, 1.25, 0), Vector3(0.9, 1.05, 0.55), faction)
     box(body, Vector3(0, 0.97, 0), Vector3(0.77, 0.15, 0.56), leather)
     sphere(body, Vector3(0, 1.99, 0), Vector3(0.47, 0.57, 0.46), skin)
     if odin_helmet == null:
@@ -128,7 +130,8 @@ static func make_character(label: String, team: int) -> Node3D:
         sphere(body, Vector3(0, 1.78, -0.18), Vector3(0.37, 0.45, 0.25), Color("#a86a3c") if label == "Thor" else Color("#a9a5a0"))
     for x in [-0.52, 0.52]:
         sphere(body, Vector3(x, 1.53, 0), Vector3(0.42, 0.4, 0.45), steel)
-        cylinder(body, Vector3(x, 1.19, 0), 0.13, 0.55, faction)
+        if not has_tunic:
+            cylinder(body, Vector3(x, 1.19, 0), 0.13, 0.55, faction)
         sphere(body, Vector3(x, 0.94, 0), Vector3(0.24, 0.24, 0.24), skin)
     var hair := Color("#a65b30") if label == "Thor" else Color("#504039")
     if label == "Odin":
@@ -249,6 +252,18 @@ static func make_character(label: String, team: int) -> Node3D:
     if odin_helmet != null:
         body.get_node("HeadSocket").add_child(odin_helmet.instantiate())
     return root
+
+static func attach_wool_tunic(body: Node3D) -> bool:
+    const TUNIC_PATH := "res://assets/packs/default/equipment/clothing/wool_tunic.tscn"
+    if not ResourceLoader.exists(TUNIC_PATH, "PackedScene"):
+        return false
+    var scene := load(TUNIC_PATH) as PackedScene
+    if scene == null:
+        return false
+    var tunic := scene.instantiate()
+    tunic.name = "WoolTunic"
+    body.add_child(tunic)
+    return true
 
 static func attach_cloak_brooch(cape: Node3D, bronze: Color) -> void:
     const BROOCH_PATH := "res://assets/packs/default/equipment/accessories/cloak_brooch.tscn"
