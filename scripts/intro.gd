@@ -1,6 +1,7 @@
 extends Control
 const PAGES = ["W zaczątkach świata za czasów Ymira\nNi piasku, ni morza, ni chłodnych bałwanów,\nNie było ziemi i nie było niebios,\nNi traw nie było — lecz czeluść otchłani.","Na północy panował lodowy Niflheim, na południu płonął Muspellheim. Z topniejącego lodu narodził się Ymir, ojciec lodowych gigantów, oraz krowa Aundumla.","Odyn, Wili i We stworzyli świat z ciała Ymira. Z jego kości powstały góry, z krwi morza, a z czaszki niebo.","Bogowie wznieśli Asgard i połączyli go z ziemią Tęczowym Mostem. Nad światem rozpostarł konary Yggdrasil, Drzewo Życia.","Loki, przykuty do skały, czekał na nadejście ostatniej bitwy. Jego potomstwo — Hela, Fenris i Jormungandr — zwiastowało zagładę.","Nadchodzi Ragnarök. Surtur prowadzi płomiennych gigantów, Thrym lodowych. Loki zrywa kajdany. Rozpoczyna się bitwa o los świata."]
 const HEADINGS = ["GINNUNGAGAP","NARODZINY YMIRA","STWORZENIE ŚWIATA","ASGARD","LOKI","RAGNARÖK"]
+const LOKI_PRISON := "res://assets/packs/default/landmarks/loki_prison/loki_prison.tscn"
 const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
 const Factory = preload("res://scripts/character_factory.gd")
 const FX = preload("res://scripts/cinematic_fx.gd")
@@ -130,10 +131,19 @@ func _scene() -> void:
                     Factory.box(stage,Vector3(float(i-3)*2,1,-5),Vector3(1.6,2,1.6),Color("#c5a45e"))
                     Factory.box(stage,Vector3(float(i-3)*1.3,0.15,3),Vector3(1.3,0.3,2),Color.from_hsv(float(i)/7,0.7,0.9))
             4:
-                Factory.box(stage,Vector3(0,1,-1),Vector3(3,2,2),Color("#494650"))
-                _actor("Loki",1,Vector3(0,0,1))
-                _actor("Fenris",1,Vector3(-3,0,0))
-                _actor("Hela",2,Vector3(3,0,0))
+                var prison: PackedScene
+                if ResourceLoader.exists(LOKI_PRISON, "PackedScene"):
+                    prison = load(LOKI_PRISON) as PackedScene
+                if prison != null:
+                    stage.add_child(prison.instantiate())
+                    _actor("Loki",1,Vector3(0,0.55,1.35))
+                    _actor("Fenris",1,Vector3(-4.3,0,3.8))
+                    _actor("Hela",2,Vector3(4.3,0,3.8))
+                else:
+                    Factory.box(stage,Vector3(0,1,-1),Vector3(3,2,2),Color("#494650"))
+                    _actor("Loki",1,Vector3(0,0,1))
+                    _actor("Fenris",1,Vector3(-3,0,0))
+                    _actor("Hela",2,Vector3(3,0,0))
             5:
                 _actor("Thor",0,Vector3(-5,0,0))
                 _actor("Odin",0,Vector3(-5,0,2))

@@ -1,0 +1,278 @@
+{
+  "stem": "final",
+  "palette": [
+    {
+      "id": "m1",
+      "name": "weathered basalt",
+      "color": [
+        0.2627450980392157,
+        0.27450980392156865,
+        0.2901960784313726
+      ],
+      "hex": "#43464a",
+      "material": "stone",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "where": "main buttresses and rear wall"
+    },
+    {
+      "id": "m2",
+      "name": "charcoal basalt",
+      "color": [
+        0.1607843137254902,
+        0.17647058823529413,
+        0.2
+      ],
+      "hex": "#292d33",
+      "material": "stone",
+      "roughness": 0.93,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "where": "lower exposed bedrock"
+    },
+    {
+      "id": "m3",
+      "name": "pale basalt fracture",
+      "color": [
+        0.4666666666666667,
+        0.48627450980392156,
+        0.5019607843137255
+      ],
+      "hex": "#777c80",
+      "material": "stone",
+      "roughness": 0.79,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "where": "fractured lintel and exposed edges"
+    },
+    {
+      "id": "m4",
+      "name": "dusty basalt tread",
+      "color": [
+        0.34901960784313724,
+        0.36470588235294116,
+        0.3686274509803922
+      ],
+      "hex": "#595d5e",
+      "material": "stone",
+      "roughness": 0.94,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "where": "approach"
+    },
+    {
+      "id": "m5",
+      "name": "weathered gray slab",
+      "color": [
+        0.40784313725490196,
+        0.4117647058823529,
+        0.40784313725490196
+      ],
+      "hex": "#686968",
+      "material": "stone",
+      "roughness": 0.86,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "where": "central slab"
+    },
+    {
+      "id": "m6",
+      "name": "aged bronze",
+      "color": [
+        0.4627450980392157,
+        0.35294117647058826,
+        0.21568627450980393
+      ],
+      "hex": "#765a37",
+      "material": "metal",
+      "roughness": 0.55,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "where": "catch bowl"
+    },
+    {
+      "id": "m7",
+      "name": "dark bronze oxidation",
+      "color": [
+        0.2235294117647059,
+        0.2823529411764706,
+        0.24313725490196078
+      ],
+      "hex": "#39483e",
+      "material": "metal",
+      "roughness": 0.76,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "where": "aged recesses of bowl"
+    }
+  ],
+  "parts": [
+    {
+      "name": "bedrock",
+      "color": [
+        0.1607843137254902,
+        0.17647058823529413,
+        0.2
+      ],
+      "hex": "#292d33",
+      "material": "stone",
+      "roughness": 0.93,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m2",
+      "materialName": "charcoal basalt"
+    },
+    {
+      "name": "left_buttress",
+      "color": [
+        0.2627450980392157,
+        0.27450980392156865,
+        0.2901960784313726
+      ],
+      "hex": "#43464a",
+      "material": "stone",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "weathered basalt"
+    },
+    {
+      "name": "right_buttress",
+      "color": [
+        0.2627450980392157,
+        0.27450980392156865,
+        0.2901960784313726
+      ],
+      "hex": "#43464a",
+      "material": "stone",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "weathered basalt"
+    },
+    {
+      "name": "lintel",
+      "color": [
+        0.4666666666666667,
+        0.48627450980392156,
+        0.5019607843137255
+      ],
+      "hex": "#777c80",
+      "material": "stone",
+      "roughness": 0.79,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m3",
+      "materialName": "pale basalt fracture"
+    },
+    {
+      "name": "approach",
+      "color": [
+        0.34901960784313724,
+        0.36470588235294116,
+        0.3686274509803922
+      ],
+      "hex": "#595d5e",
+      "material": "stone",
+      "roughness": 0.94,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "dusty basalt tread"
+    },
+    {
+      "name": "stone_slab",
+      "color": [
+        0.40784313725490196,
+        0.4117647058823529,
+        0.40784313725490196
+      ],
+      "hex": "#686968",
+      "material": "stone",
+      "roughness": 0.86,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "weathered gray slab"
+    },
+    {
+      "name": "catch_bowl",
+      "color": [
+        0.4627450980392157,
+        0.35294117647058826,
+        0.21568627450980393
+      ],
+      "hex": "#765a37",
+      "material": "metal",
+      "roughness": 0.55,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m6",
+      "materialName": "aged bronze"
+    },
+    {
+      "name": "rear_rock_face",
+      "color": [
+        0.2627450980392157,
+        0.27450980392156865,
+        0.2901960784313726
+      ],
+      "hex": "#43464a",
+      "material": "stone",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.17,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "weathered basalt"
+    }
+  ],
+  "subpartModules": 0
+}

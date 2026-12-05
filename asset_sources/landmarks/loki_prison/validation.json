@@ -1,0 +1,132 @@
+{
+  "job": "landmarks/loki_prison",
+  "method": "Fresh text-only Procedura with eight final parts, pinned Blender export and native Godot scene",
+  "procedura": {
+    "run": "/home/kondar/Procedura/outputs/mcp/loki_prison_rebuild_20261205_1916",
+    "status": "done_with_limitations",
+    "verified_artifacts": 210,
+    "planned_parts": 7,
+    "final_parts": 8,
+    "refinement": "passed, one connected assembly with rear wall added",
+    "paint": "passed per-part, no sub-part separation",
+    "usd_urdf_export": "passed",
+    "isaac_sim": "unavailable"
+  },
+  "geometry": {
+    "dimensions_m": [
+      9,
+      6.9,
+      4.503
+    ],
+    "axes": "width, depth, height",
+    "origin": "ground center",
+    "triangles": {
+      "near": 3162,
+      "far": 1052
+    },
+    "lod_switch_m": 24,
+    "collision": "eight static box proxies, open front",
+    "rig_and_animation": "not applicable to static landmark",
+    "blender_reimport": "passed",
+    "production_glb_validator": "passed",
+    "glb_bytes": 8193632,
+    "glb_sha256": "5559b653ceba46a37538957992cd5ed99d8e543d06d165ef50346d283644e018"
+  },
+  "materials": {
+    "stone": {
+      "directory": "/home/kondar/Viking-Production/rebuild/textures/stone",
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1989,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      },
+      "maps": {
+        "basecolor": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "sRGB",
+          "sha256": "84dd5617de728960889e534ccbcdd79a1f0b8de7ef469ac99aec95a4f585756d"
+        },
+        "normal": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear OpenGL +Y",
+          "sha256": "8b1b67e0dac5129d0e4a2a553e76728a6671a780d7f11074b3a4ac8e9f556576"
+        },
+        "metallic": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665"
+        },
+        "roughness": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "334e673b29d7f16019145e2e2d36684bd0445c108bdc5231c868f1cc165bd30c"
+        }
+      }
+    },
+    "bronze": {
+      "directory": "/home/kondar/Viking-Production/rebuild/textures/bronze",
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1983,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      },
+      "maps": {
+        "basecolor": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "sRGB",
+          "sha256": "b1c84bedf299f7cb4345d37e09c026de1768464267519378dec51e5c2796f383"
+        },
+        "normal": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear OpenGL +Y",
+          "sha256": "d97488ad74e6b7c237c5e98f9fce51afc1654effb0be2ec86e3d41bdf0035b9c"
+        },
+        "metallic": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3"
+        },
+        "roughness": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "24c7695c34625b6a76ec8b2c092592da8099bcd35e5c144975c8ff03c2cad72b"
+        }
+      }
+    }
+  },
+  "godot": {
+    "version": "4.5.1",
+    "import": "passed, editor TCP listeners denied by sandbox",
+    "runtime": "passed imported bounds, LODs, material sizes, entrance/rear/floor raycasts, intro transition, Escape input and asset-absent fallback",
+    "visual": "passed X11/OpenGL compatibility, first-person, strategic, distant and intro views",
+    "visual_evidence": "/home/kondar/Viking-Production/rebuild/tmp/job.XRDnmC9h/previews"
+  },
+  "windows_export_and_size": "pending final release",
+  "windows_hard_limit_bytes": 9000000000
+}
