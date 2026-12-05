@@ -9,6 +9,7 @@ const ORIGIN := Vector2(42, 116)
 const BLUE := Color("#6ab9e8")
 const GOLD := Color("#f0be59")
 const COUNTER_TOP := "res://assets/packs/default/board/counters/counter_top.png"
+const ABILITY_MARKERS := "res://assets/packs/default/effects/ability_markers/ability_markers.tscn"
 const DARK := Color("#07121e")
 var pieces: Array[Dictionary] = []
 var current_side := 1
@@ -36,11 +37,17 @@ var button_load: Button
 var status_label: Label
 var hover_hex := Vector2i(-1, -1)
 var counter_top: Texture2D
+var ability_markers: Node2D
 
 func _ready() -> void:
     mouse_filter = Control.MOUSE_FILTER_PASS
     if ResourceLoader.exists(COUNTER_TOP, "Texture2D"):
         counter_top = load(COUNTER_TOP) as Texture2D
+    if ResourceLoader.exists(ABILITY_MARKERS, "PackedScene"):
+        var marker_scene := load(ABILITY_MARKERS) as PackedScene
+        if marker_scene != null:
+            ability_markers = marker_scene.instantiate() as Node2D
+            add_child(ability_markers)
     _setup_controls()
     var music := AudioStreamPlayer.new()
     add_child(music)
@@ -265,14 +272,39 @@ func _click_board(cell: Vector2i) -> void:
             pieces[chosen].acted = true
             _add_log("%s: ruch na (%d, %d)" % [selected.label, cell.x, cell.y])
             chosen = -1
-    elif int(pieces[occupant].team) != current_side and int(pieces[occupant].team) != 2:
-        if attack_phase and _distance(Vector2i(int(selected.q), int(selected.r)), cell) <= Rules.attack_range(str(selected.label),advanced) and not selected.acted and selected.label != "Yggdrasill":
-            _combat(chosen, occupant)
-            chosen = -1
+    elif _can_attack(selected, pieces[occupant]):
+        _combat(chosen, occupant)
+        chosen = -1
     _refresh()
 
 func _pos(p: Dictionary) -> Vector2i:
     return Vector2i(int(p.q),int(p.r))
+
+func _can_attack(attacker: Dictionary, defender: Dictionary) -> bool:
+    return (
+        attack_phase and not attacker.acted and attacker.label != "Yggdrasill"
+        and int(defender.team) == 1 - current_side
+        and _distance(_pos(attacker), _pos(defender)) <= Rules.attack_range(str(attacker.label), advanced)
+    )
+
+func _show_board_markers() -> bool:
+    return not game_over and not battle_active and chosen >= 0 and chosen < pieces.size()
+
+func _update_ability_markers() -> void:
+    if ability_markers == null:
+        return
+    if not _show_board_markers():
+        ability_markers.hide()
+        return
+    var moves := PackedVector2Array()
+    for cell in _movement_cells(chosen):
+        moves.append(_center(cell))
+    var selected := pieces[chosen]
+    var targets := PackedVector2Array()
+    for defender in pieces:
+        if _can_attack(selected, defender):
+            targets.append(_center(_pos(defender)))
+    ability_markers.show_cells(_center(_pos(selected)), moves, targets)
 
 func _enemy_near(cell: Vector2i, side: int) -> bool:
     for p in pieces:
@@ -426,6 +458,7 @@ func _refresh() -> void:
         info += "\nKONIEC ROZGRYWKI"
     status_label.text = info
     button_end.disabled = game_over or (solo and current_side == 1)
+    _update_ability_markers()
     queue_redraw()
 
 func save_game() -> void:
@@ -505,15 +538,14 @@ func _draw() -> void:
             elif type == "wzgorza":
                 draw_line(center + Vector2(-16, 10), center + Vector2(-3, -9), Color("#dfc59c"), 3)
                 draw_line(center + Vector2(-3, -9), center + Vector2(15, 10), Color("#dfc59c"), 3)
-    if chosen >= 0 and chosen < pieces.size():
-        var origin := _center(Vector2i(int(pieces[chosen].q), int(pieces[chosen].r)))
-        draw_arc(origin, 30, 0, TAU, 48, Color("#fff9a4"), 4)
+    if ability_markers == null and _show_board_markers():
+        var selected := pieces[chosen]
+        draw_arc(_center(_pos(selected)), 30, 0, TAU, 48, Color("#fff9a4"), 4)
         for cell in _movement_cells(chosen):
             draw_circle(_center(cell), 13, Color(0.33, 1.0, 0.56, 0.45))
-        var selected: Dictionary = pieces[chosen]
-        for enemy in pieces:
-            if int(enemy.team) == 1 - current_side and _distance(Vector2i(int(selected.q), int(selected.r)), Vector2i(int(enemy.q), int(enemy.r))) == 1 and not selected.acted:
-                draw_arc(_center(Vector2i(int(enemy.q), int(enemy.r))), 27, 0, TAU, 42, Color("#ff5555"), 4)
+        for defender in pieces:
+            if _can_attack(selected, defender):
+                draw_arc(_center(_pos(defender)), 27, 0, TAU, 42, Color("#ff5555"), 4)
     for p in pieces:
         var team: int = int(p.team)
         var location := _center(Vector2i(int(p.q), int(p.r)))
