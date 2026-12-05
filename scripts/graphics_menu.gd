@@ -15,6 +15,7 @@ func _ready() -> void:
     title = "Ustawienia grafiki"
     ok_button_text = "Zastosuj"
     cancel_button_text = "Anuluj"
+    transient = true
     exclusive = true
     var stack := VBoxContainer.new()
     add_child(stack)

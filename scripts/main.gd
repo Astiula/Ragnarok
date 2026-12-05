@@ -31,7 +31,7 @@ var battle_active := false
 const BattleView = preload("res://scripts/battle_view.gd")
 const Graphics = preload("res://scripts/graphics_settings.gd")
 const GraphicsMenu = preload("res://scripts/graphics_menu.gd")
-var graphics_menu: ConfirmationDialog
+var graphics_menu: GraphicsMenu
 var log_lines: Array[String] = []
 var button_end: Button
 var button_new: Button

@@ -47,8 +47,9 @@ static func load_settings() -> Dictionary:
     var cfg := ConfigFile.new()
     if cfg.load(PATH) == OK:
         var values: Dictionary = {}
-        for key in cfg.get_section_keys("graphics") if cfg.has_section("graphics") else PackedStringArray():
-            values[key] = cfg.get_value("graphics", key)
+        if cfg.has_section("graphics"):
+            for key in cfg.get_section_keys("graphics"):
+                values[key] = cfg.get_value("graphics", key)
         return sanitize(values)
     var defaults: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://settings/defaults.json"))
     var result := profile("high")
