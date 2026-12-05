@@ -1,0 +1,59 @@
+{
+  "steel": {
+    "path": "/home/kondar/Viking-Production/rebuild/textures/steel",
+    "provenance": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1982,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material"
+    },
+    "maps": {
+      "basecolor.png": "72471e5f0d4a294569cfaa5a1c83c512bea5eefeb2dcbb77f4ae0527d616a41c",
+      "roughness.png": "288beb295394cecaa6f867908745e30e3a182e45e21402f6db979214f286d9e6",
+      "metallic.png": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3",
+      "normal.png": "a5adca26df465a0e202f060edfca42bcd8a0c696d7d25ed9eb3bd23cb65b413d"
+    },
+    "dimensions_px": [
+      1024,
+      1024
+    ]
+  },
+  "bronze": {
+    "path": "/home/kondar/Viking-Production/rebuild/textures/bronze",
+    "provenance": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1983,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material"
+    },
+    "maps": {
+      "basecolor.png": "b1c84bedf299f7cb4345d37e09c026de1768464267519378dec51e5c2796f383",
+      "roughness.png": "24c7695c34625b6a76ec8b2c092592da8099bcd35e5c144975c8ff03c2cad72b",
+      "metallic.png": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3",
+      "normal.png": "d97488ad74e6b7c237c5e98f9fce51afc1654effb0be2ec86e3d41bdf0035b9c"
+    },
+    "dimensions_px": [
+      1024,
+      1024
+    ]
+  },
+  "leather": {
+    "path": "/home/kondar/Viking-Production/rebuild/textures/leather",
+    "provenance": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1987,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material"
+    },
+    "maps": {
+      "basecolor.png": "58be422804ac1454caedc8da78744fb889d3a881180745a15389794f2fb7d140",
+      "roughness.png": "bbd8e421ff59a01c3aa98c90b98f7b0e06f28f716943d864f3d87ef4de25e9ff",
+      "metallic.png": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665",
+      "normal.png": "603d0dcec54dca4b4a5fdcb8519ffbae46124b08b4cb11836892e928f82f7482"
+    },
+    "dimensions_px": [
+      1024,
+      1024
+    ]
+  }
+}

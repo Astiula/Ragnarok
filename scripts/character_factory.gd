@@ -120,16 +120,21 @@ static func make_character(label: String, team: int) -> Node3D:
         cylinder(body, Vector3(x, 0.57, 0), 0.15, 0.82, leather)
         box(body, Vector3(x, 0.23, -0.12), Vector3(0.32, 0.24, 0.52), leather)
     var has_tunic := attach_wool_tunic(body)
-    if not has_tunic:
+    var has_armor := label == "Odin" and attach_torso_armor(body)
+    if has_armor and has_tunic:
+        # Keep the tunic sleeves and hem while tucking its torso inside the shell.
+        (body.get_node("WoolTunic") as Node3D).scale.z = 0.80
+    if not has_tunic and not has_armor:
         sphere(body, Vector3(0, 1.25, 0), Vector3(0.9, 1.05, 0.55), faction)
-    box(body, Vector3(0, 0.97, 0), Vector3(0.77, 0.15, 0.56), leather)
+    box(body, Vector3(0, 0.94 if has_armor else 0.97, 0), Vector3(0.77, 0.15, 0.56), leather)
     sphere(body, Vector3(0, 1.99, 0), Vector3(0.47, 0.57, 0.46), skin)
     if odin_helmet == null:
         sphere(body, Vector3(0, 2.15, 0.03), Vector3(0.54, 0.35, 0.53), steel)
     if label in ["Odin", "Thor", "Dwalin"]:
         sphere(body, Vector3(0, 1.78, -0.18), Vector3(0.37, 0.45, 0.25), Color("#a86a3c") if label == "Thor" else Color("#a9a5a0"))
     for x in [-0.52, 0.52]:
-        sphere(body, Vector3(x, 1.53, 0), Vector3(0.42, 0.4, 0.45), steel)
+        if not has_armor:
+            sphere(body, Vector3(x, 1.53, 0), Vector3(0.42, 0.4, 0.45), steel)
         if not has_tunic:
             cylinder(body, Vector3(x, 1.19, 0), 0.13, 0.55, faction)
         sphere(body, Vector3(x, 0.94, 0), Vector3(0.24, 0.24, 0.24), skin)
@@ -150,7 +155,7 @@ static func make_character(label: String, team: int) -> Node3D:
     for x in [-0.52,0.52]:
         for i in range(3):
             cylinder(body,Vector3(x,1.03+float(i)*0.09,0),0.145,0.055,steel)
-    box(body,Vector3(0,0.97,-0.30),Vector3(0.18,0.14,0.065),gold,0.8)
+    box(body,Vector3(0,0.94 if has_armor else 0.97,-0.30),Vector3(0.18,0.14,0.065),gold,0.8)
     var weapon := Node3D.new()
     weapon.name = "Weapon"
     body.add_child(weapon)
@@ -215,11 +220,14 @@ static func make_character(label: String, team: int) -> Node3D:
     for x in [-0.21,0.21]:
         for i in range(4):
             box(body,Vector3(x,0.38+float(i)*0.12,-0.135),Vector3(0.24,0.075,0.045),steel,0.65)
-    for i in range(5):
-        for j in range(4):
-            box(body,Vector3(-0.25+float(j)*0.16,1.08+float(i)*0.09,-0.25),Vector3(0.13,0.075,0.045),steel,0.7)
+    if not has_armor:
+        for i in range(5):
+            for j in range(4):
+                box(body,Vector3(-0.25+float(j)*0.16,1.08+float(i)*0.09,-0.25),Vector3(0.13,0.075,0.045),steel,0.7)
     if label in ["Odin","Loki","Hela","Heimdall"]:
         var cape := box(body,Vector3(0,1.13,0.31),Vector3(0.78,1.15,0.08),Color("#26232f") if label in ["Loki","Hela"] else faction)
+        if has_armor:
+            cape.position.z = 0.41
         cape.rotation.x = -0.12
         attach_cloak_brooch(cape, gold)
     if label in ["Walkirie","Sif","Hela"]:
@@ -252,6 +260,24 @@ static func make_character(label: String, team: int) -> Node3D:
     if odin_helmet != null:
         body.get_node("HeadSocket").add_child(odin_helmet.instantiate())
     return root
+
+static func attach_torso_armor(body: Node3D) -> bool:
+    const ARMOR_PATH := "res://assets/packs/default/equipment/armor/torso_armor.tscn"
+    if not ResourceLoader.exists(ARMOR_PATH, "PackedScene"):
+        return false
+    var scene := ResourceLoader.load(ARMOR_PATH, "PackedScene") as PackedScene
+    if scene == null:
+        return false
+    var instance := scene.instantiate()
+    if not instance is Node3D:
+        instance.free()
+        return false
+    var armor := instance as Node3D
+    armor.position.y = 1.025
+    # Fit the metric shell over the fallback Odin's stylized tunic.
+    armor.scale = Vector3(1.95, 1.30, 1.93)
+    body.add_child(armor)
+    return true
 
 static func attach_wool_tunic(body: Node3D) -> bool:
     const TUNIC_PATH := "res://assets/packs/default/equipment/clothing/wool_tunic.tscn"

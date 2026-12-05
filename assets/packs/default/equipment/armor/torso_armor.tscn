@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/packs/default/equipment/armor/torso_armor.glb" id="1_mesh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_torso"]
+size = Vector3(0.42, 0.44, 0.24)
+
+[node name="TorsoArmor" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_mesh")]
+
+[node name="CollisionProxy" type="StaticBody3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CollisionProxy"]
+position = Vector3(0, 0.23, 0)
+shape = SubResource("BoxShape3D_torso")

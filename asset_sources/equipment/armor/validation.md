@@ -1,0 +1,13 @@
+# Equipment armor validation
+
+The sealed text-only Procedura run `equipment_armor_rebuild_gffxvtwx` generated 12 of 12 parts. Procedura verified refinement, paint and static USD/URDF export. The source archive was independently checked against all 268 artifact hashes. The receipt SHA-256 is `fddd17813caf72357f74cdf6799fb7fef4332a2124ec33462f3e3495bca252b7`. The receipt notes a broad exposed strip of leather at each flank and records Isaac Sim as unavailable.
+
+The passing Blender 5.3 export was recovered after the quota interruption. The exporter transfers the painted material regions to the sealed union and removes one opposite-facing duplicate triangle pair. Geometry checks verified one connected manifold component, positive signed volume and clear center rays through the neck, waist and arm openings. Blender reimport verified UVs, dimensions and all required PBR channels. The repository GLB validator confirmed one mesh, nine embedded images and no external dependencies. The standalone shell spans 0.545 × 0.564 × 0.349 m in Godot (X, Y, Z), with its origin at waist height.
+
+The Blender source packs the verified 1024 × 1024 steel, bronze and leather maps. `textures.json` records the source paths, seeds, and SHA-256 of each original map. The exported GLB combines roughness and metallic into a packed texture for each material. The Godot scene keeps a separate box proxy with collision layers and masks zeroed for wearable use.
+
+The armor follows the existing rigid Body animation in Odin's fallback model. The fitting scales the armor on attachment, tucks the tunic inside it, lowers the belt and gives the cape clearance. The static shell has no skin or independent animation tracks. Godot confirmed movement during Odin's attack animation, Thor's unaffected attachment state, and the original Odin fallback with the armor scene absent.
+
+Godot 4.5.1 imported the asset with embedded textures and generated LODs. Leather has 4,990 / 1,976 / 988 triangles, steel has 9,674 / 6,056 / 3,028 / 1,514, and bronze has 696 / 444 / 222. Combined counts are 15,360 at full detail and 2,724 at the coarsest generated levels, within the 6,000-triangle distant target used for this torso attachment. A 1,500-triangle hero LOD3 was not reached. Headless runtime and startup checks passed. The headless editor logged an isolated TCP listen failure and still completed the import. Startup emitted a shutdown ObjectDB warning. Real X11 GL Compatibility renders were inspected from front, rear, isometric, close-up and strategic views. The fitted rear view is partially covered by Odin's cape. Logs and renders are in `Viking-Production/rebuild/tmp/job.7osnlzZY`.
+
+Windows export and the 9 GB Windows release-size gate remain pending final release integration.
