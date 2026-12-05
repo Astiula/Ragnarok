@@ -1,0 +1,197 @@
+{
+  "job": "landmarks/loki_chains",
+  "method": "Fresh text-only Procedura, pinned Blender 5.3.0 and native Godot scene",
+  "procedura": {
+    "run": "/home/kondar/Procedura/outputs/mcp/loki_chains_rebuild_syp7mdkh",
+    "status": "done_with_limitations",
+    "receipt_sha256": "b0ec05d0af80e6c909dfc3bf6762d0e97120008052136032e370c438d929bad4",
+    "pack_sha256": "c22e7c6af5267e18be7e59afc7b8c50f45f03639f6b2a3ec73d3e901af998432",
+    "verified_artifacts": 157,
+    "refinement": "Passed. Six parts form one connected assembly.",
+    "limitations": [
+      "Paint: sub-part pass produced 0 rewritten modules over 1 step(s) \u2014 shipping per-part colours only (no sub-part colour separation)",
+      "Motion: isaac validation skipped: Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)",
+      "Isaac validation did not pass: Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+    ]
+  },
+  "geometry": {
+    "dimensions_m_width_depth_height": [
+      2.5133,
+      1.2857,
+      0.1836
+    ],
+    "origin": "Horizontal bounds center at the nominal slab contact plane",
+    "triangles": {
+      "near": 11266,
+      "far": 3374
+    },
+    "lod_switch_m": 16,
+    "collision": "Simplified far mesh used as a static concave proxy and checked by raycast",
+    "prison_placement": {
+      "scale": 0.74,
+      "yaw_degrees": -13,
+      "position_m": [
+        -0.26,
+        1.136,
+        -0.45
+      ],
+      "slab_gap_range_m_at_seven_samples": [
+        -0.0167,
+        0.0082
+      ]
+    },
+    "rig_and_animation": "Static decorative landmark",
+    "blender_reimport": "passed",
+    "export_normalization": {
+      "center_m": [
+        0,
+        0,
+        0.091813
+      ],
+      "radius_m": 1.25666
+    },
+    "production_glb_validator": "passed",
+    "glb_bytes": 13444332,
+    "glb_sha256": "d12aebed47648c0343591c882998b6dcfb98b384c1ee8b2ca2a6ddf4413cf0e9"
+  },
+  "materials": {
+    "steel": {
+      "directory": "/home/kondar/Viking-Production/rebuild/textures/steel",
+      "maps": {
+        "basecolor": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "sRGB",
+          "sha256": "72471e5f0d4a294569cfaa5a1c83c512bea5eefeb2dcbb77f4ae0527d616a41c"
+        },
+        "roughness": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "288beb295394cecaa6f867908745e30e3a182e45e21402f6db979214f286d9e6"
+        },
+        "metallic": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3"
+        },
+        "normal": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear OpenGL +Y",
+          "sha256": "a5adca26df465a0e202f060edfca42bcd8a0c696d7d25ed9eb3bd23cb65b413d"
+        }
+      },
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1982,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      }
+    },
+    "iron": {
+      "directory": "/home/kondar/Viking-Production/rebuild/textures/iron",
+      "maps": {
+        "basecolor": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "sRGB",
+          "sha256": "9c2f69e75d28707b4d6b632095ebb9d16433e052fc81e7830a50f8035134e6c8"
+        },
+        "roughness": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "ab8328777bda4fa11bba7a33a2d5fac3b7a2ceb7fadc98cc0e2b6c752452bcc3"
+        },
+        "metallic": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3"
+        },
+        "normal": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear OpenGL +Y",
+          "sha256": "8a90160d499dba1c022f9e338e5cbe00528742fd972093f02335259737879c61"
+        }
+      },
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1985,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      }
+    },
+    "bronze": {
+      "directory": "/home/kondar/Viking-Production/rebuild/textures/bronze",
+      "maps": {
+        "basecolor": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "sRGB",
+          "sha256": "b1c84bedf299f7cb4345d37e09c026de1768464267519378dec51e5c2796f383"
+        },
+        "roughness": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "24c7695c34625b6a76ec8b2c092592da8099bcd35e5c144975c8ff03c2cad72b"
+        },
+        "metallic": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear",
+          "sha256": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3"
+        },
+        "normal": {
+          "size_px": [
+            1024,
+            1024
+          ],
+          "color_space": "linear OpenGL +Y",
+          "sha256": "d97488ad74e6b7c237c5e98f9fce51afc1654effb0be2ec86e3d41bdf0035b9c"
+        }
+      },
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1983,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      }
+    }
+  },
+  "godot": {
+    "version": "4.5.1",
+    "import": "Passed from clean isolated cache. Sandbox denied editor TCP listeners.",
+    "runtime": "Passed material, LOD, collision, slab contact, intro load and transition, and prison fallback checks.",
+    "visual": "Passed X11 OpenGL compatibility rendering in detail, approach, distant and intro views.",
+    "visual_evidence": "previews/godot-*.png"
+  },
+  "windows_export_and_size": "pending final release",
+  "windows_hard_limit_bytes": 10000000000
+}
