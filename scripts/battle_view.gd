@@ -106,7 +106,7 @@ func play(a: Dictionary, d: Dictionary, victory: bool) -> void:
     t.tween_property(left,"position:x",-0.65,0.65)
     t.tween_callback(func(): FX.animate(left,["attack","Attack"]))
     t.tween_callback(func(): Audio.spatial(world,"impact",Vector3(0,1,0)))
-    t.tween_callback(func(): FX.impact(world, Vector3(0,1,0), terrain, str(a.label), str(a.get("result","DRAW"))))
+    t.tween_callback(func(): FX.impact(world, right.position + Vector3(0,1,0), terrain, str(a.label), str(a.get("result","DRAW"))))
     t.tween_property(left,"rotation:z",-0.22,0.18)
     t.tween_property(left,"rotation:z",0.0,0.22)
     if settings.get("camera_shake", true) and str(a.label) == "Thor":

@@ -5,6 +5,14 @@ const DENSITY := {"off": 0.0, "low": 0.25, "medium": 0.5, "high": 0.75, "ultra":
 const SETTINGS_PATH := "user://ragnarok_vfx.cfg"
 const MAX_EMITTERS := 16
 const MAX_PARTICLES := 1600
+const MAX_BURST_LIGHTS := 2
+const DEITY_AURAS := {
+    "Odin": "odin_runes", "Thor": "lightning", "Hela": "hela_death_zone",
+    "Loki": "loki_illusion", "Heimdall": "bifrost", "Frey": "frey_storm",
+    "Walkirie": "healing", "Yggdrasill": "life_energy", "Surtur": "fire",
+    "Thrym": "frost_aura", "Ymir": "frost_aura", "Fenris": "breath",
+    "Jormungandr": "poison_mist"
+}
 # count, lifetime, tint, quad size (m), speed min/max, gravity Y, spread, direction, glow
 const PRESETS := {
     "snow": [350, 5, Color("#dceeff"), Vector2(0.055, 0.055), 0.7, 1.8, -0.25, 28, "down", false],
@@ -137,14 +145,28 @@ static func spawn(parent: Node3D, kind: String, position: Vector3,
     var tint: Color = p[2]
     ramp.colors = PackedColorArray([Color(tint, 0.0), tint, Color(tint, 0.65), Color(tint, 0.0)])
     cpu.color_ramp = ramp
-    var mesh := QuadMesh.new()
-    mesh.size = p[3]
+    var mesh: PrimitiveMesh
+    var solid := kind in ["wood_chips", "stone_chips", "ice_shards", "bridge_collapse"]
+    var size: Vector2 = p[3]
+    if solid:
+        var chip := BoxMesh.new()
+        chip.size = Vector3(size.x, size.y, size.x * 0.45)
+        mesh = chip
+        cpu.angular_velocity_min = -100.0
+        cpu.angular_velocity_max = 100.0
+    else:
+        var quad := QuadMesh.new()
+        quad.size = size
+        mesh = quad
     var material := StandardMaterial3D.new()
     material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
     material.vertex_color_use_as_albedo = true
-    material.albedo_texture = _texture()
+    if not solid:
+        material.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+        material.albedo_texture = _texture()
+    else:
+        material.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
     if bool(p[9]):
         material.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
     mesh.material = material
@@ -163,6 +185,20 @@ static func spawn(parent: Node3D, kind: String, position: Vector3,
     parent.add_child(emitter)
     emitter.position = position
     emitter.set("emitting", true)
+    if not continuous and level in ["high", "ultra"] and view != "strategic" and kind in ["lightning", "hammer_shock", "healing", "teleport", "bifrost", "fire"]:
+        var lights := 0
+        for child in parent.get_children():
+            if child.has_meta("ragnarok_vfx_light") and not child.is_queued_for_deletion():
+                lights += 1
+        if lights < MAX_BURST_LIGHTS:
+            emitter.set_meta("ragnarok_vfx_light", true)
+            var light := OmniLight3D.new()
+            light.light_color = tint
+            light.light_energy = 1.0 if level == "high" else 1.6
+            light.omni_range = 3.0
+            light.shadow_enabled = false
+            emitter.add_child(light)
+            emitter.create_tween().tween_property(light, "light_energy", 0.0, minf(float(p[1]), 0.8))
     if not continuous:
         # Scene-owned timer: frees even when GPU finished is delayed/offscreen.
         var timer := Timer.new()
@@ -195,6 +231,10 @@ static func impact(world: Node3D, pos: Vector3, terrain: String, label: String, 
     # No wound effect for retreats/draws or attacker defeat.
     if outcome == "BP":
         spawn(world, "wounds", pos)
+
+static func deity_aura(world: Node3D, label: String, pos: Vector3, view: String = "close") -> void:
+    if DEITY_AURAS.has(label):
+        event(world, str(DEITY_AURAS[label]), pos, view)
 
 static func event(world: Node3D, kind: String, pos: Vector3, view: String = "close") -> void:
     # Called by rules/integration only after an authoritative event.
