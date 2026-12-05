@@ -70,7 +70,8 @@ var setup_picker: CheckButton
 var setup_active := false
 var setup_side := 1
 var winner := -1
-const SAVE_PATH := "user://ragnarok_r2_recovery_v1.json"
+const SAVE_PATH := "user://ragnarok_r2_1_v1.json"
+var hela_traces: Array[Dictionary] = []
 const R2 = preload("res://scripts/r2_combat.gd")
 var command_points: Array[int] = [5,5]
 var heal_button: Button
@@ -234,6 +235,7 @@ func new_game() -> void:
     hela_pending_roll = 0
     hela_modified = false
     collapsed.clear()
+    hela_traces.clear()
     bridge_active = false
     bridge_remaining = 0
     attackers.clear()
@@ -470,7 +472,7 @@ func _show_lore(index: int) -> void:
         lore_popup = AcceptDialog.new()
         add_child(lore_popup)
     lore_popup.title = str(p.label)
-    lore_popup.dialog_text = "PŻ: %d/%d | ATK: %d | OBR: %d" % [p.hp,p.max_hp,R2.attack(p),R2.defense(p)] + "\n\n" + str(LORE.get(str(p.label), "Brak opisu tej postaci w dostarczonym tekście."))
+    lore_popup.dialog_text = "PŻ: %d/%d | ATK: %d | OBR: %d" % [p.hp,p.max_hp,R2.attack(p,turn_number),R2.defense(p)] + "\n\n" + str(LORE.get(str(p.label), "Brak opisu tej postaci w dostarczonym tekście."))
     lore_popup.popup_centered(Vector2i(580,240))
 
 func _input(event: InputEvent) -> void:
@@ -642,7 +644,7 @@ func _attack_difference(group: Array[Dictionary], d: Dictionary) -> int:
     var modifier := -1 if _terrain(_pos(d)) == "las" else 0
     var directions: Array[Vector2i] = []
     for a in group:
-        total += R2.attack(a)
+        total += R2.attack(a,turn_number)
         if _terrain(_pos(a)) == "wzgorza" and _terrain(_pos(d)) != "wzgorza":
             modifier += 1
         if _west(_pos(a)) != _west(_pos(d)):
@@ -879,6 +881,38 @@ func _hela_lethal(cell: Vector2i, label: String) -> bool:
     var hela := _hela_piece()
     return not hela.is_empty() and _distance(cell, _pos(hela)) <= 1
 
+func _mark_hela_trace(cell: Vector2i) -> void:
+    if not _valid_cell(cell):
+        return
+    for trace in hela_traces:
+        if int(trace.q)==cell.x and int(trace.r)==cell.y and int(trace.round)==turn_number+1:
+            return
+    hela_traces.append({"q":cell.x,"r":cell.y,"round":turn_number+1})
+
+func _is_hela_trace(cell: Vector2i, round_number: int) -> bool:
+    for trace in hela_traces:
+        if int(trace.q)==cell.x and int(trace.r)==cell.y and int(trace.round)==round_number:
+            return true
+    return false
+
+func _apply_hela_curses() -> void:
+    var hela := _hela_piece()
+    for p in pieces.duplicate():
+        if int(p.team)==2 or _hela_immune(str(p.label)):
+            continue
+        if _is_hela_trace(_pos(p),turn_number) and int(p.get("hela_trace_damage_round",0))!=turn_number:
+            p.hela_trace_damage_round = turn_number
+            _add_log("Ślad Heli: %s traci 1 PŻ." % p.label)
+            _damage(p,1)
+            if game_over:
+                return
+            if not pieces.has(p):
+                continue
+        if (hela_active or bridge_active) and not hela.is_empty() and _distance(_pos(p),_pos(hela))==2:
+            if int(p.get("hela_curse_round",0))!=turn_number+1:
+                p.hela_curse_round = turn_number+1
+                _add_log("Klątwa Heli: %s, -1 ATK w następnej rundzie." % p.label)
+
 func _apply_hela_hazards() -> void:
     _mark_rest_danger()
     if game_over:
@@ -889,6 +923,7 @@ func _apply_hela_hazards() -> void:
             _remove_piece(p)
             if game_over:
                 return
+    _apply_hela_curses()
 
 # Fixed board directions, independent of camera: NE, E, SE, SW, W, NW.
 func _hela_destination(cell: Vector2i, die: int) -> Vector2i:
@@ -934,6 +969,7 @@ func _resolve_hela_roll(adjustment: int) -> void:
         hela_modified = true
     var target := _hela_destination(_pos(hela), die)
     _add_log("Hela %d/3: K6=%d, kierunek %d" % [hela_steps+1, hela_pending_roll, die])
+    _mark_hela_trace(_pos(hela))
     hela.q = target.x
     hela.r = target.y
     hela_steps += 1
@@ -1033,6 +1069,10 @@ func _next_round() -> void:
     attack_phase = false
     _rest_end_round()
     turn_number += 1
+    for i in range(hela_traces.size()-1,-1,-1):
+        var trace: Dictionary = hela_traces[i]
+        if int(trace.round)<turn_number or not _valid_cell(Vector2i(int(trace.q),int(trace.r))):
+            hela_traces.remove_at(i)
     for side in range(2):
         var income := 4
         for p in pieces:
@@ -1042,6 +1082,7 @@ func _next_round() -> void:
     for p in pieces:
         if int(p.team) == current_side:
             p.acted = false
+    _apply_hela_hazards()
     ai_delay = 0.35
     _refresh()
 
@@ -1197,7 +1238,11 @@ func _refresh() -> void:
             info += "\nK6 = %d; decyzja Chaosu" % hela_pending_roll
     if chosen >= 0 and chosen < pieces.size():
         var p := pieces[chosen]
-        info += "\n%s: %d/%d PŻ\nATK %d | OBR %d" % [p.label,p.hp,p.max_hp,R2.attack(p),R2.defense(p)]
+        info += "\n%s: %d/%d PŻ\nATK %d | OBR %d" % [p.label,p.hp,p.max_hp,R2.attack(p,turn_number),R2.defense(p)]
+        if int(p.get("hela_curse_round",0))==turn_number:
+            info += "\nKlątwa Heli: -1 ATK"
+        elif int(p.get("hela_curse_round",0))==turn_number+1:
+            info += "\nKlątwa Heli: następna runda"
         if not p.rest_blocked and not _enemy_near(_pos(p),int(p.team)) and int(p.hp)<int(p.max_hp) and p.label!="Yggdrasill":
             info += "\nOdpoczynek: możliwy"
     if game_started:
@@ -1236,7 +1281,7 @@ func save_game() -> void:
     var void_data: Array = []
     for cell in collapsed:
         void_data.append([cell.x,cell.y])
-    var data := {"command_points":command_points,"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase, "hela_home_q": hela_home.x, "hela_home_r": hela_home.y, "heimdall_home": [heimdall_home.x,heimdall_home.y], "collapsed": void_data, "storm_index": pieces.find(storm_target), "winner": winner}
+    var data := {"hela_traces":hela_traces,"command_points":command_points,"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase, "hela_home_q": hela_home.x, "hela_home_r": hela_home.y, "heimdall_home": [heimdall_home.x,heimdall_home.y], "collapsed": void_data, "storm_index": pieces.find(storm_target), "winner": winner}
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
@@ -1267,6 +1312,10 @@ func load_game() -> void:
         if p is Dictionary and p.has("label") and p.has("q") and p.has("r") and p.has("power") and p.has("team"):
             pieces.append(p)
     command_points = [clampi(int(parsed.get("command_points",[5,5])[0]),0,8),clampi(int(parsed.get("command_points",[5,5])[1]),0,8)]
+    hela_traces.clear()
+    for trace in parsed.get("hela_traces",[]):
+        if trace is Dictionary and trace.has("q") and trace.has("r") and trace.has("round"):
+            hela_traces.append(trace)
     heal_source = {}
     game_started = true
     setup_active = false
@@ -1332,6 +1381,9 @@ func _draw() -> void:
             elif cell == CONNECTOR:
                 base = Color("#e8cf8c")
             draw_colored_polygon(corners, base)
+            if _is_hela_trace(cell,turn_number) or _is_hela_trace(cell,turn_number+1):
+                draw_colored_polygon(corners,Color(0.35,0.07,0.52,0.60))
+                draw_arc(center,30,0,TAU,32,Color("#df9bff"),3)
             for k in range(6):
                 draw_line(corners[k], corners[(k + 1) % 6], Color("#27353a"), 1.2)
             if type == "las":

@@ -19,8 +19,9 @@ static func init_unit(p: Dictionary) -> void:
 static func heavy(p: Dictionary) -> bool:
     return int(p.max_hp)>2 and int(p.hp)*2<=int(p.max_hp)
 
-static func attack(p: Dictionary) -> int:
-    return maxi(0,int(p.power)-int(heavy(p)))
+static func attack(p: Dictionary, round_number: int = 0) -> int:
+    var cursed := round_number > 0 and int(p.get("hela_curse_round",0)) == round_number
+    return maxi(0,int(p.power)-int(heavy(p))-int(cursed))
 
 static func defense(p: Dictionary) -> int:
     return maxi(0,int(p.defense)-int(int(p.max_hp)>2 and int(p.hp)==1))
