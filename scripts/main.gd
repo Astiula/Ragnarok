@@ -29,6 +29,7 @@ var turn_number := 1
 var game_over := false
 var battle_active := false
 const BattleView = preload("res://scripts/battle_view.gd")
+const VFX = preload("res://scripts/cinematic_fx.gd")
 var log_lines: Array[String] = []
 var button_end: Button
 var button_new: Button
@@ -95,6 +96,15 @@ func _setup_controls() -> void:
     rule_picker.add_item("Encore rozszerzone")
     rule_picker.add_item("Encore podstawowe")
     stack.add_child(rule_picker)
+    var vfx_picker := OptionButton.new()
+    for label in ["Efekty: wyłączone", "Efekty: niskie", "Efekty: średnie", "Efekty: wysokie", "Efekty: ultra"]:
+        vfx_picker.add_item(label)
+    vfx_picker.select(VFX.LEVELS.find(VFX.quality()))
+    vfx_picker.item_selected.connect(func(index: int):
+        if VFX.set_quality(VFX.LEVELS[index]) != OK:
+            push_warning("Nie zapisano ustawień VFX")
+    )
+    stack.add_child(vfx_picker)
     button_end = _new_button(stack, "Koniec fazy")
     button_end.pressed.connect(end_turn)
     button_new = _new_button(stack, "Nowa gra")

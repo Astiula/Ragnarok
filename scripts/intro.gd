@@ -101,6 +101,11 @@ func _scene() -> void:
     if page <= 1 or page == 5:
         FX.atmosphere(stage,"snow")
         FX.atmosphere(stage,"embers")
+    if page == 3:
+        FX.atmosphere(stage, "aurora")
+        FX.spawn(stage, "life_energy", Vector3(0, 1, -2), true)
+    elif page == 4:
+        FX.atmosphere(stage, "curse_fog")
     if page <= 1:
         for i in range(24):
             var x := -7.0 if i<12 else 7.0

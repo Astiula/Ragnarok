@@ -49,5 +49,16 @@
     "music": "OGG stereo 128-160 kbps",
     "voice": "OGG mono 64-96 kbps",
     "effects": "OGG mono where appropriate"
+  },
+  "effects_ui_planning_mb": {
+    "vfx": 200,
+    "ui": 50
+  },
+  "vfx_planning_mb": {
+    "weather": 35,
+    "combat": 40,
+    "deity_magic": 60,
+    "terrain_events": 30,
+    "shared_fx_textures": 35
   }
 }
