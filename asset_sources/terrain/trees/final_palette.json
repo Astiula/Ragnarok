@@ -1,0 +1,112 @@
+{
+  "materials": [
+    {
+      "id": "m1",
+      "name": "Bark",
+      "color": [
+        0.396078431372549,
+        0.3411764705882353,
+        0.2980392156862745
+      ],
+      "hex": "#65574c",
+      "material": "wood",
+      "roughness": 0.89,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "trunk"
+    },
+    {
+      "id": "m2",
+      "name": "Dark root bark",
+      "color": [
+        0.3176470588235294,
+        0.26666666666666666,
+        0.22745098039215686
+      ],
+      "hex": "#51443a",
+      "material": "wood",
+      "roughness": 0.93,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.06,
+      "emission": 0,
+      "where": "root collar"
+    },
+    {
+      "id": "m3",
+      "name": "Shaded mature needles",
+      "color": [
+        0.20392156862745098,
+        0.2980392156862745,
+        0.20784313725490197
+      ],
+      "hex": "#344c35",
+      "material": "painted",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "lower boughs"
+    },
+    {
+      "id": "m4",
+      "name": "Cool green needles",
+      "color": [
+        0.23529411764705882,
+        0.34509803921568627,
+        0.26666666666666666
+      ],
+      "hex": "#3c5844",
+      "material": "painted",
+      "roughness": 0.85,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "middle boughs"
+    },
+    {
+      "id": "m5",
+      "name": "Spruce tips",
+      "color": [
+        0.29411764705882354,
+        0.4,
+        0.3137254901960784
+      ],
+      "hex": "#4b6650",
+      "material": "painted",
+      "roughness": 0.81,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "upper boughs"
+    },
+    {
+      "id": "m6",
+      "name": "Young leader needles",
+      "color": [
+        0.3411764705882353,
+        0.4549019607843137,
+        0.34509803921568627
+      ],
+      "hex": "#577458",
+      "material": "painted",
+      "roughness": 0.79,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "crown leader"
+    }
+  ]
+}

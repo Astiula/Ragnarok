@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "name": "scandinavian_spruce",
+  "rootLink": "spruce",
+  "fixedBase": true,
+  "metersPerUnit": 0.001,
+  "selfCollision": false,
+  "defaultCollision": "convexHull",
+  "links": [
+    {
+      "name": "spruce",
+      "parts": [
+        "trunk",
+        "root_collar",
+        "lower_boughs",
+        "middle_boughs",
+        "upper_boughs",
+        "crown_leader"
+      ],
+      "rigidBody": "static",
+      "density": 400,
+      "collision": "meshSimplification"
+    }
+  ],
+  "joints": []
+}

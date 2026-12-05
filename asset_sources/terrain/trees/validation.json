@@ -1,0 +1,71 @@
+{
+  "job": "terrain/trees",
+  "method": "Fresh text-only Procedura spruce, followed by pinned Blender GLB conversion and Godot forest integration",
+  "procedura": {
+    "sealed_run": "/home/kondar/Procedura/outputs/mcp/terrain_trees_rebuild_20261205_175325",
+    "status": "done_with_limitations",
+    "pack_sha256": "c22e7c6af5267e18be7e59afc7b8c50f45f03639f6b2a3ec73d3e901af998432",
+    "verified_artifacts": 157,
+    "parts": 6,
+    "refinement": "ok",
+    "refinement_observation": "The original workflow critique noted regular spacing in the lower crown and an exposed inner waist.",
+    "paint": "per-part color",
+    "motion_export": "passed",
+    "isaac_sim": "unavailable"
+  },
+  "geometry": {
+    "height_m": 3.6,
+    "width_m": 1.708,
+    "origin": "ground at trunk center",
+    "triangles": {
+      "near": 7370,
+      "mid": 1998,
+      "far": 298
+    },
+    "lod_switch_distances_m": [
+      8,
+      15
+    ],
+    "collision": "grounded trunk cylinder, scaled with each instance",
+    "rig_and_animation": "not applicable to static terrain",
+    "blender_reimport": "passed",
+    "production_glb_validator": "passed",
+    "glb_sha256": "a5462ff1ffdc99a3f0bccc1f86ba39b0b402d14f2b978ec07b0bce712f2ebad4"
+  },
+  "materials": {
+    "bark_source": "/home/kondar/Viking-Production/rebuild/textures/bark",
+    "provenance": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1994,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material"
+    },
+    "size_px": [
+      1024,
+      1024
+    ],
+    "maps": {
+      "basecolor": {
+        "sha256": "4af6178b6a645e523bab83fc6028da5b900fd65135646b7083263e3f4f5934f1",
+        "color_space": "sRGB"
+      },
+      "normal": {
+        "sha256": "8cf8e93b9d6ea98e63bbd960c9b0113cada259261c8b0cab6c8250969e609c3c",
+        "color_space": "linear, OpenGL +Y"
+      },
+      "roughness": {
+        "sha256": "7c74e46f9c1358b9cc817ac7665298ad4934824a42fae459daf18dd541030a9c",
+        "color_space": "linear"
+      }
+    },
+    "foliage": "Sealed per-part palette converted from display RGB to linear at export"
+  },
+  "godot": {
+    "version": "4.5.1",
+    "import": "passed, editor socket listeners were denied by sandbox",
+    "runtime": "passed, 24 forest instances, imported triangle counts, material dimensions, LOD ranges and trunk raycast",
+    "visual": "passed, X11 OpenGL compatibility rendering, first-person, strategic and three distance captures"
+  },
+  "windows_export_and_size": "pending final release",
+  "windows_hard_limit_bytes": 9000000000
+}

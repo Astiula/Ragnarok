@@ -1,5 +1,6 @@
 extends RefCounted
 const F = preload("res://scripts/character_factory.gd")
+const TREE_MODEL := "res://assets/packs/default/terrain/trees/trees.glb"
 const ROCK_MODEL := "res://assets/packs/default/terrain/rocks/rocks.glb"
 const COUNTER_MODEL := "res://assets/packs/default/board/counters/counter.glb"
 
@@ -33,6 +34,38 @@ static func counter(label: String, strength: int, team: int) -> Node3D:
     text.position.y = 0.15
     return root
 
+static func _place_tree(parent: Node3D, model: PackedScene, position: Vector3, height: float, yaw: float) -> bool:
+    if model == null:
+        return false
+    var tree := model.instantiate() as Node3D
+    var near_mesh := tree.get_node_or_null("TreeNear") as MeshInstance3D
+    var mid_mesh := tree.get_node_or_null("TreeMid") as MeshInstance3D
+    var far_mesh := tree.get_node_or_null("TreeFar") as MeshInstance3D
+    if near_mesh == null or mid_mesh == null or far_mesh == null:
+        tree.free()
+        return false
+    near_mesh.visibility_range_end = 8.0
+    mid_mesh.visibility_range_begin = 8.0
+    mid_mesh.visibility_range_end = 15.0
+    far_mesh.visibility_range_begin = 15.0
+    var model_scale := height / 3.6
+    tree.scale = Vector3.ONE * model_scale
+    tree.rotation.y = yaw
+
+    var trunk := StaticBody3D.new()
+    trunk.name = "Spruce"
+    trunk.position = position
+    var proxy := CollisionShape3D.new()
+    var shape := CylinderShape3D.new()
+    shape.radius = 0.12 * model_scale
+    shape.height = 1.2 * model_scale
+    proxy.shape = shape
+    proxy.position.y = shape.height * 0.5
+    trunk.add_child(proxy)
+    trunk.add_child(tree)
+    parent.add_child(trunk)
+    return true
+
 static func terrain(parent: Node3D, kind: String) -> void:
     var rng := RandomNumberGenerator.new()
     rng.seed = 1982
@@ -52,6 +85,9 @@ static func terrain(parent: Node3D, kind: String) -> void:
     collision.shape = shape
     collision.position.y = -0.2
     floor_body.add_child(collision)
+    var tree_model: PackedScene
+    if kind == "las" and ResourceLoader.exists(TREE_MODEL, "PackedScene"):
+        tree_model = load(TREE_MODEL) as PackedScene
     var rock_model: PackedScene
     if kind in ["lodowiec", "wzgorza"] and ResourceLoader.exists(ROCK_MODEL, "PackedScene"):
         rock_model = load(ROCK_MODEL) as PackedScene
@@ -61,6 +97,8 @@ static func terrain(parent: Node3D, kind: String) -> void:
         var z := rng.randf_range(3,6)*(-1 if i%2==0 else 1)
         if kind=="las":
             var height := rng.randf_range(2.4,4.2)
+            if _place_tree(parent, tree_model, Vector3(x, 0, z), height, float(i) * 2.399963):
+                continue
             F.cylinder(parent,Vector3(x,height*0.5,z),0.15,height,Color("#49382a"))
             for j in range(3):
                 var cone := CylinderMesh.new()
