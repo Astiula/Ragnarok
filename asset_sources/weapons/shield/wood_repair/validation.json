@@ -1,0 +1,67 @@
+{
+  "job": "repairs/shield",
+  "validation": {
+    "status": "passed",
+    "method": "Material export repair. Projected the approved ash grain vertically, regraded ash and oxide pigment, and aligned the seam shading to the archived plank grooves.",
+    "source": "asset_sources/weapons/shield/final_painted.obj",
+    "source_receipt": "asset_sources/weapons/shield/procedura_completion.json",
+    "source_verification": "Archived OBJ, MTL and SCAD match the historical Procedura receipt hashes.",
+    "previous_job_receipt": "completed/weapons__shield.json",
+    "texture_provenance": "asset_sources/weapons/shield/texture_provenance.json",
+    "reused_textures": [
+      "textures/ash_wood",
+      "textures/iron",
+      "textures/leather"
+    ],
+    "texture_verification": "All four recorded maps for each set passed SHA-256 and PNG checks. The two shield-specific basecolors derive from the approved ash basecolor.",
+    "derived_basecolor_sha256": {
+      "weathered_dark_ash": "cac51b38f376debd907d2e87d1adca2eb13b032ab12ad22a8ca346dd826f085f",
+      "muted_oxide_red_pigment": "504b1bf97b0f4f521ae3f15646983736891d70bf768dc5ea59477aea20dd7ee0"
+    },
+    "embedded_texture_size": [
+      1024,
+      1024
+    ],
+    "embedded_images": 10,
+    "blender_reimport": "passed with pinned Blender 5.3.0",
+    "glb_structure": "passed",
+    "geometry_comparison": "Exact match for node transforms and material-assigned triangle positions, including the collision proxy.",
+    "runtime_sha256": "f7371f324166b8f4c46df0d55995d5fc8d335b43f19924cd505138aaea685c39",
+    "previous_runtime_sha256": "42c50231fab9b0be5cda50a79f95168cdf424cbc7fe74dcc71e9895ebe31a006",
+    "runtime_bytes": 12303880,
+    "diameter_m": 0.74,
+    "rig": "Static prop attached to Heimdall through the existing character factory. No armature, skin or animation tracks.",
+    "godot_triangles": {
+      "lod0": 5216,
+      "first_simplified": 2736,
+      "coarsest": 512
+    },
+    "weapon_triangle_ceilings": [
+      18000,
+      6000,
+      1500
+    ],
+    "comparison": "asset_sources/weapons/shield/wood_repair/comparison.png",
+    "previous_procedura_limitations": "The historical receipt records a failed sub-part paint render and unavailable optional Isaac Sim. The original job separately verified four PBR views. This repair validates the runtime material in Godot.",
+    "windows_export": "pending final release",
+    "windows_release_size": "pending final release, hard gate 9000000000 bytes"
+  },
+  "godot_test": {
+    "status": "passed",
+    "version": "4.5.1.stable",
+    "isolated_project": true,
+    "checks": [
+      "Headless import and main scene startup",
+      "Heimdall attachment transform, convex proxy and disabled collision layers",
+      "Six PBR surfaces with UVs, tangents and 1024-square portable compressed textures",
+      "Imported LOD triangle ceilings",
+      "Procedural fallback with runtime GLB and metadata removed in the isolated copy",
+      "X11 GL Compatibility real rendering reviewed at 1024 square from front, isometric, right, top, rear and strategic views"
+    ],
+    "notes": [
+      "Sandbox TCP debugger socket errors occurred during headless import. Import exited successfully and the imported candidate loaded in attachment and visual checks.",
+      "Main scene exited successfully with an ObjectDB cleanup warning.",
+      "The isolated Xvfb render used Mesa llvmpipe and emitted input-method and V-sync warnings."
+    ]
+  }
+}
