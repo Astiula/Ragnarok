@@ -204,6 +204,7 @@ static func make_character(label: String, team: int) -> Node3D:
     if label in ["Odin","Loki","Hela","Heimdall"]:
         var cape := box(body,Vector3(0,1.13,0.31),Vector3(0.78,1.15,0.08),Color("#26232f") if label in ["Loki","Hela"] else faction)
         cape.rotation.x = -0.12
+        attach_cloak_brooch(cape, gold)
     if label in ["Walkirie","Sif","Hela"]:
         for side in [-1,1]:
             sphere(body,Vector3(float(side)*0.20,1.88,0.12),Vector3(0.18,0.65,0.22),hair)
@@ -231,6 +232,24 @@ static func make_character(label: String, team: int) -> Node3D:
     if label == "Dwalin":
         body.scale = Vector3(1.1, 0.75, 1.1)
     return finish_model(root)
+
+static func attach_cloak_brooch(cape: Node3D, bronze: Color) -> void:
+    const BROOCH_PATH := "res://assets/packs/default/equipment/accessories/cloak_brooch.tscn"
+    var mount := Node3D.new()
+    mount.name = "BroochMount"
+    cape.add_child(mount)
+    mount.position = Vector3(0.30, 0.48, 0.040)
+    mount.rotation.x = PI / 2.0
+    if ResourceLoader.exists(BROOCH_PATH, "PackedScene"):
+        var scene := ResourceLoader.load(BROOCH_PATH, "PackedScene") as PackedScene
+        if scene != null:
+            var brooch := scene.instantiate()
+            if brooch is Node3D:
+                mount.add_child(brooch)
+                return
+            brooch.free()
+    var fallback := cylinder(mount, Vector3(0, 0.004, 0), 0.033, 0.008, bronze)
+    fallback.name = "FallbackBrooch"
 
 static func attach_shield(body: Node3D, faction: Color, steel: Color, gold: Color) -> void:
     const SHIELD_PATH := "res://assets/packs/default/weapons/shield/shield.glb"

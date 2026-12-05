@@ -1,0 +1,19 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/packs/default/equipment/accessories/cloak_brooch.glb" id="1_mesh"]
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_brooch"]
+height = 0.00885
+radius = 0.033
+
+[node name="CloakBrooch" type="Node3D"]
+
+[node name="Model" parent="." instance=ExtResource("1_mesh")]
+
+[node name="CollisionProxy" type="StaticBody3D" parent="."]
+collision_layer = 0
+collision_mask = 0
+
+[node name="Shape" type="CollisionShape3D" parent="CollisionProxy"]
+position = Vector3(0, 0.004425, 0)
+shape = SubResource("CylinderShape3D_brooch")

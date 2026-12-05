@@ -1,0 +1,67 @@
+{
+  "validation": {
+    "procedura": {
+      "status": "done_with_limitations",
+      "parts_generated": 3,
+      "parts_planned": 3,
+      "refine_verdict": "ok",
+      "pack_sha256": "0bb37e07c5949c474ff43423b7b316bf870234424d5ae6f12807be2027b3f175",
+      "limitations": [
+        "Paint: sub-part pass produced 0 rewritten modules over 1 step(s) \u2014 shipping per-part colours only (no sub-part colour separation)",
+        "Motion: isaac validation skipped: Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)",
+        "Isaac validation did not pass: Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+      ]
+    },
+    "procedura_artifacts_verified": 118,
+    "source_archive_sha256": "87eea3f1c1b9995c08325f605414202f62569bc71afbddda1a7ee888786624f9",
+    "blender_reimport": "passed for geometry, UVs, colors, metre scale and PBR maps",
+    "glb_validation": "passed",
+    "runtime_glb_sha256": "9942efb979a3fee7535c84afefedc9a571652fc9772e1535eba416b26302c6a8",
+    "runtime_glb_bytes": 4427932,
+    "lod_triangle_counts": [
+      4526,
+      2056,
+      1028
+    ],
+    "dimensions_metres": [
+      0.066,
+      0.00885,
+      0.066
+    ],
+    "collision_proxy": "Disabled cylinder on the cosmetic attachment",
+    "repair": "Reused the verified Procedura model and existing Blender export; moved the mount outward and configured Godot to keep compressed textures embedded.",
+    "textures": {
+      "reused_path": "/home/kondar/Viking-Production/rebuild/textures/bronze",
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1983,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      },
+      "license_record": "Original project-generated maps; the source provenance carries no separate license declaration.",
+      "dimensions_px": [
+        1024,
+        1024
+      ],
+      "source_sha256": {
+        "basecolor.png": "b1c84bedf299f7cb4345d37e09c026de1768464267519378dec51e5c2796f383",
+        "roughness.png": "24c7695c34625b6a76ec8b2c092592da8099bcd35e5c144975c8ff03c2cad72b",
+        "metallic.png": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3",
+        "normal.png": "d97488ad74e6b7c237c5e98f9fce51afc1654effb0be2ec86e3d41bdf0035b9c"
+      },
+      "channels": "sRGB base color, linear metallic and roughness in glTF G/B order (roughness G, metallic B), OpenGL +Y normal",
+      "runtime_import": "Embedded Basis Universal, with no external texture duplicates"
+    },
+    "rig_compatibility": "Rigid cosmetic attaches to the existing cape node; no skeleton, weights or animation library required.",
+    "release_size_gate": "Pending a Windows export with matching templates; 9,000,000,000-byte hard gate retained."
+  },
+  "godot_test": {
+    "version": "4.5.1.stable.official",
+    "isolated_headless_import": "passed with editor debugger socket errors in the sandbox",
+    "startup": "passed with an ObjectDB exit warning",
+    "attachment_and_materials": "passed for Odin, Loki, Hela and Heimdall; Thor has no brooch",
+    "missing_scene_fallback": "passed",
+    "visual_fit": "Close and strategic Blender renders of the Godot-exported Odin scene inspected after moving the mount to the cape exterior; embedded Basis Universal import then passed material and attachment checks.",
+    "live_display": "Godot display authorization request failed"
+  }
+}
