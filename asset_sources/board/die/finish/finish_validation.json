@@ -1,0 +1,105 @@
+{
+  "method": "Material-only Blender repair using accepted geometry and UVs",
+  "source_blend_sha256": "a973c080df31b5901e578c8e75d44d9578369987a4a7d40d6535c684401b1ec6",
+  "runtime_glb_sha256": "20ec524e39505bc31d2a393744db7dbc38a6792f019472636d2ee8ab9f1fde12",
+  "materials": {
+    "ash_wood": {
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1986,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      },
+      "basecolor": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/ash_wood/basecolor.png",
+        "sha256": "d324bf0ad311fb4aaa1c62140be449042a04c5abd035c9e67611811a1d89f0c4",
+        "color_space": "sRGB",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/ash_wood/roughness.png",
+        "sha256": "c76611cef4947f1129dd241b542bb585f3d20ae09990d91cd10a04a9ef7f8fc2",
+        "color_space": "Non-Color",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/ash_wood/normal.png",
+        "sha256": "3f06159c6c92dc8450af2467f6c51564d459abd4580a8dae1a64d3a9a83815b9",
+        "color_space": "Non-Color",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "gold": {
+      "provenance": {
+        "generator": "Viking Gods procedural textures",
+        "seed": 1984,
+        "resolution": 1024,
+        "source": "original synthetic noise; not scanned material"
+      },
+      "basecolor": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/gold/basecolor.png",
+        "sha256": "3f27d25921b0817b0ca5d67ed36562272118d311017b7e829678d8b2e197dacf",
+        "color_space": "sRGB",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/gold/roughness.png",
+        "sha256": "ee8111454bab341f55f437c033bd4bdab1a53240020e1ec1d84b325f7d413b00",
+        "color_space": "Non-Color",
+        "size": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/gold/normal.png",
+        "sha256": "30203243588b7310d0fb2e541fa7fd9a59a6c6188085e24032fda70b1a9d0a82",
+        "color_space": "Non-Color",
+        "size": [
+          1024,
+          1024
+        ]
+      }
+    }
+  },
+  "blender_reimport": "Matched triangle positions and material assignments against accepted source",
+  "triangles": 882,
+  "embedded_image_sizes": [
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ],
+    [
+      1024,
+      1024
+    ]
+  ]
+}
