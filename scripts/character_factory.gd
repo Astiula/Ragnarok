@@ -79,6 +79,10 @@ static func make_character(label: String, team: int) -> Node3D:
         faction = Color("#59446b")
     var steel := Color("#8d9ba4")
     var skin := Color("#c59b7b")
+    var odin_helmet: PackedScene
+    const HELMET_PATH := "res://assets/packs/default/equipment/helmet/odin_helmet.scn"
+    if label == "Odin" and ResourceLoader.exists(HELMET_PATH, "PackedScene"):
+        odin_helmet = load(HELMET_PATH) as PackedScene
     var leather := Color("#48352b")
     cylinder(root, Vector3(0, 0.08, 0), 0.75, 0.16, faction)
     if label in ["Fenris", "Garm", "Freke/Gere"]:
@@ -118,7 +122,8 @@ static func make_character(label: String, team: int) -> Node3D:
     sphere(body, Vector3(0, 1.25, 0), Vector3(0.9, 1.05, 0.55), faction)
     box(body, Vector3(0, 0.97, 0), Vector3(0.77, 0.15, 0.56), leather)
     sphere(body, Vector3(0, 1.99, 0), Vector3(0.47, 0.57, 0.46), skin)
-    sphere(body, Vector3(0, 2.15, 0.03), Vector3(0.54, 0.35, 0.53), steel)
+    if odin_helmet == null:
+        sphere(body, Vector3(0, 2.15, 0.03), Vector3(0.54, 0.35, 0.53), steel)
     if label in ["Odin", "Thor", "Dwalin"]:
         sphere(body, Vector3(0, 1.78, -0.18), Vector3(0.37, 0.45, 0.25), Color("#a86a3c") if label == "Thor" else Color("#a9a5a0"))
     for x in [-0.52, 0.52]:
@@ -135,9 +140,10 @@ static func make_character(label: String, team: int) -> Node3D:
         sphere(body,Vector3(x*2.15,1.99,0),Vector3(0.09,0.17,0.11),skin)
     sphere(body,Vector3(0,1.98,-0.245),Vector3(0.09,0.13,0.11),skin)
     box(body,Vector3(0,1.91,-0.225),Vector3(0.12,0.022,0.025),Color("#754c42"))
-    for i in range(12):
-        var a := float(i)*TAU/12.0
-        sphere(body,Vector3(cos(a)*0.245,2.12,sin(a)*0.245),Vector3(0.075,0.075,0.075),gold)
+    if odin_helmet == null:
+        for i in range(12):
+            var a := float(i)*TAU/12.0
+            sphere(body,Vector3(cos(a)*0.245,2.12,sin(a)*0.245),Vector3(0.075,0.075,0.075),gold)
     for x in [-0.52,0.52]:
         for i in range(3):
             cylinder(body,Vector3(x,1.03+float(i)*0.09,0),0.145,0.055,steel)
@@ -239,7 +245,10 @@ static func make_character(label: String, team: int) -> Node3D:
         body.scale = Vector3(1.35, 1.45, 1.35)
     if label == "Dwalin":
         body.scale = Vector3(1.1, 0.75, 1.1)
-    return finish_model(root)
+    finish_model(root)
+    if odin_helmet != null:
+        body.get_node("HeadSocket").add_child(odin_helmet.instantiate())
+    return root
 
 static func attach_cloak_brooch(cape: Node3D, bronze: Color) -> void:
     const BROOCH_PATH := "res://assets/packs/default/equipment/accessories/cloak_brooch.tscn"
