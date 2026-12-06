@@ -82,15 +82,27 @@ func _ready() -> void:
     var vp := SubViewport.new()
     vp.size = Vector2i(1440,900)
     if Story.VFX.volumetric():
-        var quality := OS.get_environment("RAGNAROK_INTRO_QUALITY")
-        if quality=="ultra":
-            RenderingServer.environment_set_volumetric_fog_volume_size(224,128)
-            vp.msaa_3d = Viewport.MSAA_4X
-        elif quality=="balanced":
-            RenderingServer.environment_set_volumetric_fog_volume_size(112,64)
-        else:
-            RenderingServer.environment_set_volumetric_fog_volume_size(192,96)
+        var quality := Story.VFX.quality()
+        # Preserve the output/UI resolution. Render only the 3D image at reduced scale.
+        vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_FSR
+        vp.scaling_3d_scale = 0.67
+        vp.msaa_3d = Viewport.MSAA_DISABLED
+        vp.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA
+        match quality:
+            "ultra":
+                RenderingServer.environment_set_volumetric_fog_volume_size(160,80)
+                vp.scaling_3d_scale = 1.0
+                vp.scaling_3d_mode = Viewport.SCALING_3D_MODE_BILINEAR
+            "high":
+                RenderingServer.environment_set_volumetric_fog_volume_size(128,64)
+                vp.scaling_3d_scale = 0.77
+            "balanced":
+                RenderingServer.environment_set_volumetric_fog_volume_size(112,56)
+                vp.scaling_3d_scale = 0.70
+            _:
+                RenderingServer.environment_set_volumetric_fog_volume_size(96,48)
         RenderingServer.environment_set_volumetric_fog_filter_active(true)
+        print("INTRO_PROFILE ",quality," scale=",vp.scaling_3d_scale)
     vp.own_world_3d = true
     view.add_child(vp)
     stage = Node3D.new()
@@ -173,7 +185,8 @@ func _scene() -> void:
     camera.far = 250.0
     scene_light = DirectionalLight3D.new()
     stage.add_child(scene_light)
-    scene_light.shadow_enabled = true
+    scene_light.shadow_enabled = page!=0
+    scene_light.directional_shadow_max_distance = 55.0 if page>=2 else 32.0
     var world_env := WorldEnvironment.new()
     scene_environment = Environment.new()
     world_env.environment = scene_environment
@@ -185,20 +198,26 @@ func _scene() -> void:
     if Story.VFX.volumetric():
         scene_environment.volumetric_fog_enabled = true
         scene_environment.volumetric_fog_density = 0.0 if page<=1 else 0.012
-        scene_environment.volumetric_fog_length = 48.0 if page<=1 else 110.0
+        scene_environment.volumetric_fog_length = 32.0 if page<=1 else 72.0
         scene_environment.volumetric_fog_detail_spread = 1.6
         scene_environment.volumetric_fog_anisotropy = 0.35
-        scene_environment.volumetric_fog_ambient_inject = 0.32
+        scene_environment.volumetric_fog_ambient_inject = 0.20
+        scene_environment.volumetric_fog_gi_inject = 0.0
         scene_environment.volumetric_fog_temporal_reprojection_enabled = true
-        scene_environment.volumetric_fog_temporal_reprojection_amount = 0.72
+        scene_environment.volumetric_fog_temporal_reprojection_amount = 0.55 if page<=1 else 0.72
         scene_environment.glow_enabled = true
         scene_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
-        scene_environment.volumetric_fog_sky_affect = 0.0 if page==0 or page==3 else 1.0
-        scene_environment.ssao_enabled = page>=2
-        scene_environment.ssao_intensity = 1.4
-        scene_environment.ssr_enabled = page==2 or page==5
-        scene_environment.ssr_max_steps = 64
-        scene_environment.ssil_enabled = OS.get_environment("RAGNAROK_INTRO_QUALITY")=="ultra" and page>=2
+        # FogVolume must be composited over the black sky, not masked out by it.
+        scene_environment.volumetric_fog_sky_affect = 1.0
+        var quality := Story.VFX.quality()
+        scene_environment.ssao_enabled = page>=2 and quality in ["high","ultra"]
+        scene_environment.ssao_intensity = 1.0
+        scene_environment.ssr_enabled = page==2 and quality in ["high","ultra"]
+        scene_environment.ssr_max_steps = 32
+        scene_environment.ssil_enabled = false
+        scene_environment.glow_intensity = 0.45
+        if page==0:
+            scene_environment.reflected_light_source = Environment.REFLECTED_SOURCE_DISABLED
     stage.add_child(world_env)
     _update_camera()
     _sync_review()
@@ -241,7 +260,7 @@ func _load_shot(index: int) -> void:
         scene_environment.ambient_light_energy = 0.32
         if Story.VFX.volumetric():
             scene_environment.volumetric_fog_density = 0.0 if index==0 else 0.008
-            scene_environment.volumetric_fog_length = 135.0
+            scene_environment.volumetric_fog_length = 88.0
     elif page == 4:
         scene_light.rotation_degrees = Vector3(-32,38,0)
         scene_light.light_color = Color("#a6c4df")
@@ -270,9 +289,13 @@ func _update_camera() -> void:
     final_title.modulate.a = clampf((elapsed-17.0)/1.2,0,1) if final_title.visible else 0.0
     var sky_mat := intro_sky.sky_material as ShaderMaterial
     var daylight := clampf((elapsed-15.0)/5.0,0.0,1.0) if page==2 else (1.0 if page==3 and index!=0 else 0.0)
-    sky_mat.set_shader_parameter("daylight",daylight)
-    sky_mat.set_shader_parameter("cosmic",1.0 if page==0 or (page==3 and index==0) else 0.0)
-    sky_mat.set_shader_parameter("divine",1.0 if page==3 else 0.0)
+    # Do not invalidate the sky/radiance cubemap every frame on unchanged shots.
+    var sky_day := roundf(daylight*16.0)/16.0
+    var cosmic := 1.0 if page==0 or (page==3 and index==0) else 0.0
+    var divine := 1.0 if page==3 else 0.0
+    for entry in [["daylight",sky_day],["cosmic",cosmic],["divine",divine]]:
+        if not is_equal_approx(float(sky_mat.get_shader_parameter(entry[0])),float(entry[1])):
+            sky_mat.set_shader_parameter(entry[0],entry[1])
     if page==2:
         if Story.VFX.volumetric():
             scene_environment.volumetric_fog_density = lerpf(0.016,0.005,daylight)

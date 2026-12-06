@@ -2,6 +2,11 @@ extends RefCounted
 ## Original intro particles, using Godot 4.5 built-ins only.
 ## GPU only; no CPU particle fallback. Compatibility baseline with optional lower budget.
 static var soft: Texture2D
+const CLOUD_NOISE = preload("res://assets/packs/default/intro/intro_cloud_noise.tres")
+
+static func quality() -> String:
+    var requested := OS.get_environment("RAGNAROK_INTRO_QUALITY").to_lower()
+    return requested if requested in ["vega","balanced","high","ultra"] else "vega"
 
 static func texture() -> Texture2D:
     if soft != null:
@@ -21,7 +26,7 @@ static func budget() -> float:
     if DisplayServer.get_name()=="headless" or requested=="off" or "llvmpipe" in name or "softpipe" in name or "swiftshader" in name or name.strip_edges().is_empty():
         return 0.0
     if requested=="high":
-        return 1.0
+        return 1.0 if quality() in ["high","ultra"] else 0.45
     if requested!="low" and ("intel" in name and "arc" in name):
         return 0.7
     if requested=="low" or "intel" in name or "vega" in name or "radeon graphics" in name or "radeon(tm) graphics" in name or "gtx" in name:
@@ -113,7 +118,7 @@ static func vortex(parent: Node3D, label: String, pos: Vector3, hot: bool) -> No
 
 # A thin emissive 3D channel plus a bounded participating-media halo.
 # Geometry is deterministic; variants change at each discharge, not every frame.
-static func channel_segment(parent: Node3D, a: Vector3, b: Vector3, radius: float, material: Material) -> void:
+static func channel_segment(surface: SurfaceTool, a: Vector3, b: Vector3, radius: float) -> void:
     if a.distance_squared_to(b)<0.000001:
         return
     var mesh := CylinderMesh.new()
@@ -122,13 +127,8 @@ static func channel_segment(parent: Node3D, a: Vector3, b: Vector3, radius: floa
     mesh.height = a.distance_to(b)
     mesh.radial_segments = 5
     mesh.rings = 1
-    var node := MeshInstance3D.new()
-    node.mesh = mesh
-    node.material_override = material
-    node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-    parent.add_child(node)
-    node.position = (a+b)*0.5
-    node.quaternion = Quaternion(Vector3.UP,(b-a).normalized())
+    var transform := Transform3D(Basis(Quaternion(Vector3.UP,(b-a).normalized())),(a+b)*0.5)
+    surface.append_from(mesh,0,transform)
 
 static func bolt_geometry(parent: Node3D, a: Vector3, b: Vector3, right: Vector3, normal: Vector3, seed: int) -> void:
     var rng := RandomNumberGenerator.new()
@@ -144,20 +144,27 @@ static func bolt_geometry(parent: Node3D, a: Vector3, b: Vector3, right: Vector3
         var group := Node3D.new()
         group.name = "Variant%d"%variant
         parent.add_child(group)
+        var surface := SurfaceTool.new()
+        surface.begin(Mesh.PRIMITIVE_TRIANGLES)
         var points: Array[Vector3] = [a]
         for i in range(1,13):
             var u := float(i)/13.0
             points.append(a.lerp(b,u)+sin(u*PI)*length*(right*rng.randf_range(-0.15,0.15)+normal*rng.randf_range(-0.07,0.07)))
         points.append(b)
         for i in range(points.size()-1):
-            channel_segment(group,points[i],points[i+1],clampf(length*0.0024,0.004,0.022),mat)
+            channel_segment(surface,points[i],points[i+1],clampf(length*0.0024,0.003,0.014))
         for i in [3,6,9]:
             var origin := points[i]
             var side := -1.0 if i%2==0 else 1.0
             var end := origin+(b-a)*0.18+right*length*side*rng.randf_range(0.13,0.27)+normal*length*0.08
             var mid := origin.lerp(end,0.47)+right*length*rng.randf_range(-0.035,0.035)
-            channel_segment(group,origin,mid,clampf(length*0.0014,0.002,0.012),mat)
-            channel_segment(group,mid,end,clampf(length*0.0008,0.001,0.007),mat)
+            channel_segment(surface,origin,mid,clampf(length*0.0014,0.002,0.008))
+            channel_segment(surface,mid,end,clampf(length*0.0008,0.001,0.005))
+        var channel := MeshInstance3D.new()
+        channel.mesh = surface.commit()
+        channel.material_override = mat
+        channel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+        group.add_child(channel)
         group.visible = variant==0
 
 static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3D:
@@ -190,7 +197,7 @@ static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3
         var halo := FogVolume.new()
         halo.name = "LightningVolume"
         halo.shape = RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID
-        halo.size = Vector3(a.distance_to(b)*0.8,a.distance_to(b)*1.25,a.distance_to(b)*0.6)
+        halo.size = Vector3(a.distance_to(b)*0.44,a.distance_to(b)*1.08,a.distance_to(b)*0.28)
         var halo_mat := ShaderMaterial.new()
         halo_mat.shader = load("res://scripts/shaders/intro_lightning_volume.gdshader") as Shader
         halo.material = halo_mat
@@ -214,7 +221,8 @@ static func sample_bolt(arc: Node3D, seconds: float, visible_now: bool) -> void:
         halo_mat.set_shader_parameter("pulse",pulse)
         halo_mat.set_shader_parameter("phase",seconds)
         var lamp := arc.get_node("LightningLight") as OmniLight3D
-        lamp.light_energy = pulse*clampf(halo.size.y*0.65,0.35,5.5)
+        lamp.light_energy = pulse*clampf(halo.size.y*0.28,0.2,2.4)
+        lamp.light_volumetric_fog_energy = 0.25
         var geometry := arc.get_node("BoltGeometry") as Node3D
         var variant := int(floor(seconds*19.0))%2
         for i in range(geometry.get_child_count()):
@@ -253,9 +261,10 @@ static func fog_light(parent: Node3D, label: String, pos: Vector3, tint: Color, 
     lamp.name = label
     lamp.light_color = tint
     lamp.light_energy = power
-    lamp.light_volumetric_fog_energy = 1.6
+    lamp.light_volumetric_fog_energy = 0.85
     lamp.omni_range = reach
-    lamp.shadow_enabled = true
+    # A point shadow needs six faces; directional shadows provide the main depth.
+    lamp.shadow_enabled = quality()=="ultra" and label=="AsgardGold"
     parent.add_child(lamp)
     lamp.position = pos
     return lamp
@@ -268,6 +277,7 @@ static func genesis_fog(parent: Node3D, label: String, frost: bool, pos: Vector3
         cloud.size = Vector3(size.x,size.y,minf(size.x*0.65,10.0))
         var volume_mat := ShaderMaterial.new()
         volume_mat.shader = load("res://scripts/shaders/intro_volume.gdshader") as Shader
+        volume_mat.set_shader_parameter("noise_field",CLOUD_NOISE)
         volume_mat.set_shader_parameter("frost",frost)
         volume_mat.set_shader_parameter("opacity",alpha)
         volume_mat.set_shader_parameter("seed",seed)
@@ -305,10 +315,10 @@ static func genesis(world: Node3D, shot: int) -> void:
         world.add_child(ice)
         ice.position = Vector3(cold_x,1,-1)
         emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.65,0.86,1,0.88),440,0.025,Vector3(0,0.45,0),4.0)
-        genesis_fog(world,"IceVeil",true,Vector3(cold_x,2,-3.0),Vector2(21,13),0.25 if shot==0 else 0.82,1.7,0.10)
-        genesis_fog(world,"IceVeilFront",true,Vector3(cold_x,2.4,-0.5),Vector2(17,12),0.22 if shot==0 else 0.78,9.3,-0.12)
-        if shot!=0:
-            genesis_fog(world,"IceFlameSide",true,Vector3(cold_x-1.7,1.6,1.0),Vector2(14,10),0.58,22.0,0.38)
+        genesis_fog(world,"IceVeil",true,Vector3(cold_x,2,-3.8),Vector2(17,10),0.22 if shot==0 else 0.78,1.7,0.10)
+        genesis_fog(world,"IceVeilFront",true,Vector3(cold_x-0.8,2.4,0.0),Vector2(13,9),0.14 if shot==0 else 0.40,9.3,-0.12)
+        if shot!=0 and (not volumetric() or quality() in ["high","ultra"]):
+            genesis_fog(world,"IceFlameSide",true,Vector3(cold_x-1.7,1.6,1.0),Vector2(12,9),0.24,22.0,0.38)
     if shot >= 2:
         var hot_x := 4.5 if shot==3 else 0.0
         var flame := Node3D.new()
@@ -316,17 +326,20 @@ static func genesis(world: Node3D, shot: int) -> void:
         world.add_child(flame)
         flame.position = Vector3(hot_x,1,-1)
         emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.55,0.13,0.94),480,0.029,Vector3(0,1.5,0),3.0)
-        genesis_fog(world,"FireVeil",false,Vector3(hot_x,2.1,-1.7),Vector2(19,13),0.88,3.2,0.12)
-        genesis_fog(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(14,11),0.70,11.8,-0.38)
+        genesis_fog(world,"FireVeil",false,Vector3(hot_x,2.1,-2.0),Vector2(16,10),0.72,3.2,0.12)
+        genesis_fog(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(10,8),0.35,11.8,-0.38)
+        if volumetric():
+            for flame_name in ["FireVeil","FireVeilFront"]:
+                fog_material(world.get_node(flame_name) as Node3D).set_shader_parameter("kind",1)
     if volumetric():
         if shot!=2:
-            fog_light(world,"ColdScattering",Vector3(-5 if shot==3 else -2,5,-4),Color("#8bcaff"),3.2,21.0)
+            fog_light(world,"ColdScattering",Vector3(-5 if shot==3 else -2,5,-4),Color("#b4dbff"),2.0,16.0)
         if shot>=2:
-            fog_light(world,"HotScattering",Vector3(5 if shot==3 else 2,3,-4),Color("#ff9342"),4.5,20.0)
+            fog_light(world,"HotScattering",Vector3(5 if shot==3 else 2,3,-4),Color("#ffb26a"),2.8,16.0)
     if shot==3:
         if volumetric():
             fog_light(world,"CollisionFlash",Vector3(0,3,0),Color("#d6efff"),0.0,16.0)
-        genesis_fog(world,"CollisionSteam",true,Vector3(0,2,2.0),Vector2(12,10),0.82,17.0,0.0)
+        genesis_fog(world,"CollisionSteam",true,Vector3(0,2,2.0),Vector2(9,7),0.52,17.0,0.0)
         var steam := world.get_node("CollisionSteam") as Node3D
         var steam_mat := fog_material(steam)
         steam_mat.set_shader_parameter("neutral",true)
@@ -343,19 +356,19 @@ static func genesis_sample(world: Node3D, shot: int, t: float) -> void:
         var mat := fog_material(veil)
         mat.set_shader_parameter("phase",t*5.0)
         if volumetric():
-            mat.set_shader_parameter("flash",maxf(0.0,sin(t*TAU*3.0))*0.6 if shot==3 else 0.0)
+            mat.set_shader_parameter("flash",pow(maxf(0.0,sin(t*TAU*3.0)),10.0)*0.20 if shot==3 else 0.0)
         if shot==3:
             if label=="CollisionSteam":
                 mat.set_shader_parameter("density",smoothstep(0.20,0.92,t)*0.92)
-                veil.scale = Vector3.ONE*lerpf(0.6,1.4,t)
+                veil.scale = Vector3.ONE*lerpf(0.75,1.05,t)
             else:
                 var side := -1.0 if label.begins_with("Ice") else 1.0
                 var offset := -1.7 if label=="IceFlameSide" else (1.6 if label=="FireVeilFront" else 0.0)
-                veil.position.x = side*lerpf(4.5,0.65,t)+offset
-                veil.scale = Vector3.ONE*lerpf(0.85,1.15,t)
+                veil.position.x = side*lerpf(5.2,2.4,t)+offset
+                veil.scale = Vector3.ONE*lerpf(0.90,1.05,t)
     var flash_lamp := world.get_node_or_null("CollisionFlash") as OmniLight3D
     if flash_lamp!=null:
-        flash_lamp.light_energy = 5.0*pow(maxf(0.0,sin(t*TAU*3.0)),12.0)
+        flash_lamp.light_energy = 2.2*pow(maxf(0.0,sin(t*TAU*3.0)),16.0)
     var arc := world.get_node_or_null("CollisionBoltSecond") as Node3D
     if arc!=null:
         sample_bolt(arc,t*5.0,t>0.24 and sin(t*TAU*3.0+2.1)>0.88)
@@ -400,20 +413,21 @@ static func decorate(world: Node3D, page: int, shot: int) -> void:
             bolt(world,"BirthBolt",Vector3(-5,8,-1),Vector3(2,0,1))
         2:
             if shot>=2:
-                atmosphere(world,"ValleyMist",true,Vector3(0,0.95,-9),Vector3(48,3.8,56),0.38,34.0,0,true)
-                atmosphere(world,"RainClouds",true,Vector3(0,15,-26),Vector3(75,9,38),0.23,5.2,0,true)
+                atmosphere(world,"ValleyMist",true,Vector3(0,0.95,-9),Vector3(38,2.5,42),0.22,34.0,0,true)
+                atmosphere(world,"RainClouds",true,Vector3(0,15,-26),Vector3(48,7,30),0.13,5.2,0,true)
                 if shot==2:
                     rain(world,"RainCreation",Vector3(0,7,-4),Vector3(19,5,20),1200)
                 else:
                     atmosphere(world,"DawnLight",false,Vector3(-13,9,-28),Vector3(42,14,30),0.18,7.3,2,true)
         3:
-            atmosphere(world,"CelestialClouds",true,Vector3(0,8,-20),Vector3(75,12,43),0.28,27.0,0,true)
-            atmosphere(world,"DivineAuraVolume",false,Vector3(0,5,-12),Vector3(36,20,34),0.24,14.2,2)
+            atmosphere(world,"CelestialClouds",true,Vector3(0,8,-20),Vector3(52,9,35),0.16,27.0,0,true)
+            atmosphere(world,"DivineAuraVolume",false,Vector3(0,5,-12),Vector3(27,14,28),0.12,14.2,2)
             emit(world,"DivineAura",Vector3(0,1,-10),Vector3(24,5,21),Color(1,0.84,0.51,0.8),440,0.028,Vector3(0,0.38,0),7.0)
             if shot==0:
-                atmosphere(world,"AbyssColdCloud",true,Vector3(-27,-13,-17),Vector3(45,17,45),0.39,15.2,0)
-                atmosphere(world,"AbyssGoldCloud",false,Vector3(24,-11,-20),Vector3(42,15,40),0.31,23.1,2)
-                atmosphere(world,"AbyssDepth",true,Vector3(0,-24,-14),Vector3(68,22,55),0.48,4.0,0,true)
+                if quality() in ["high","ultra"]:
+                    atmosphere(world,"AbyssColdCloud",true,Vector3(-27,-13,-17),Vector3(36,12,34),0.22,15.2,0)
+                    atmosphere(world,"AbyssGoldCloud",false,Vector3(24,-11,-20),Vector3(33,11,30),0.16,23.1,2)
+                atmosphere(world,"AbyssDepth",true,Vector3(0,-20,-14),Vector3(52,15,42),0.30,4.0,0,true)
                 emit(world,"IslandStars",Vector3(0,10,-55),Vector3(70,35,10),Color(0.6,0.84,1,0.6),260,0.045,Vector3(0,0.01,0),12.0)
             if volumetric():
                 fog_light(world,"AsgardGold",Vector3(-12,14,-20),Color("#ffe0a2"),3.1,38.0)
@@ -441,11 +455,14 @@ static func decorate(world: Node3D, page: int, shot: int) -> void:
                 atmosphere(world,"FrostStorm",true,Vector3(2,7,-8),Vector3(32,12,27),0.52,31.0,0,true)
             elif shot==2:
                 emit(world,"FireEmbers",Vector3(0,2,-1),Vector3(12,2,9),Color(1,0.4,0.04,0.9),480,0.032,Vector3(0.35,1.8,0))
-                atmosphere(world,"HeatHaze",false,Vector3(0,3,-2),Vector3(32,9,24),0.60,17.1,1)
-                atmosphere(world,"SmokeCanopy",false,Vector3(0,10,-7),Vector3(38,13,29),0.41,19.1,0,true)
+                atmosphere(world,"HeatHaze",false,Vector3(0,3,-2),Vector3(25,6,20),0.42,17.1,1)
+                atmosphere(world,"SmokeCanopy",false,Vector3(0,10,-7),Vector3(28,9,22),0.25,19.1,0,true)
+                # Keep the large heat plume and sparks; two nearer giants get a local flame volume.
+                var local_flames := 0
                 for child in world.get_children():
-                    if child is Node3D and str(child.name).begins_with("FlameGiant"):
-                        atmosphere(child as Node3D,"BodyFlames",false,Vector3(0,1.1,0),Vector3(1.7,3.2,1.7),0.68,float(str(child.name).hash()%50),1)
+                    if child is Node3D and str(child.name).begins_with("FlameGiant") and local_flames<2:
+                        atmosphere(child as Node3D,"BodyFlames",false,Vector3(0,1.1,0),Vector3(1.2,2.8,1.2),0.45,float(str(child.name).hash()%50),1)
+                        local_flames += 1
                 if volumetric():
                     var firelight := fog_light(world,"SurturGlow",Vector3(-5,3,-1),Color("#ff9d42"),4.0,22.0)
                     firelight.shadow_enabled = false
@@ -487,7 +504,11 @@ static func sample(world: Node3D, page: int, shot: int, t: float) -> void:
     if page==4:
         var rainfall := world.get_node("RainLoki") as Node3D
         rainfall.visible = shot==3
-        fog_material(world.get_node("StormMist") as Node3D).set_shader_parameter("opacity",0.48*smoothstep(0.0,0.6,t) if shot==3 else 0.0)
+        if rainfall is GPUParticles3D:
+            (rainfall as GPUParticles3D).emitting = shot==3
+        var storm_mist := world.get_node("StormMist") as Node3D
+        storm_mist.visible = shot==3
+        fog_material(storm_mist).set_shader_parameter("opacity",0.28*smoothstep(0.0,0.6,t) if shot==3 else 0.0)
         sample_bolt(world.get_node("LokiStormBolt") as Node3D,t*8.0,shot==3 and sin(t*TAU*4.0)>0.88)
         var loki := world.get_node("SeatedLoki") as Node3D
         for suffix in ["L","R"]:
@@ -524,5 +545,6 @@ void sky() {
     var mat := ShaderMaterial.new()
     mat.shader = shader
     var sky := Sky.new()
+    sky.radiance_size = Sky.RADIANCE_SIZE_64
     sky.sky_material = mat
     return sky

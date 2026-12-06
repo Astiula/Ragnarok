@@ -42,6 +42,8 @@ func _run() -> void:
             assert(intro.shot_root.find_children("*","CPUParticles3D",true,false).is_empty())
             if page==0:
                 assert(intro.scene_environment.volumetric_fog_enabled == Story.VFX.volumetric())
+                if Story.VFX.volumetric():
+                    assert(is_equal_approx(intro.scene_environment.volumetric_fog_sky_affect,1.0))
                 assert(not intro.shot_root.has_node("Ice") and not intro.shot_root.has_node("Fire"))
                 assert(intro.shot_root.has_node("IceVortex") if shot!=2 else intro.shot_root.has_node("FireVortex"))
                 assert(intro.shot_root.has_node("IceVeil") == (shot!=2))
@@ -76,6 +78,8 @@ func _run() -> void:
                 assert(intro.shot_root.has_node("Ymir"))
             if page==3 and shot==3:
                 assert(intro.shot_root.has_node("WorldTree/BroadleafCanopy"))
+                assert(intro.shot_root.has_node("WorldTree/FlutedTrunk"))
+                assert(intro.shot_root.has_node("WorldTree/BatchedBranches"))
                 assert((intro.shot_root.get_node("WorldTree/BroadleafCanopy") as MeshInstance3D).mesh.get_surface_count()==1)
             if page==3 and shot==0:
                 assert(intro.scene_environment.background_mode==Environment.BG_SKY)

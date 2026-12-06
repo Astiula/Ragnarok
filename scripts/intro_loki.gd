@@ -145,8 +145,10 @@ static func _terrain_prop(parent: Node3D, packed: PackedScene, pos: Vector3, fac
         prop.set_meta("intro_terrain_fallback",false)
         var high := OS.get_environment("RAGNAROK_INTRO_TREES")=="high"
         var low := OS.get_environment("RAGNAROK_INTRO_TREES")=="low"
-        var near_end := (14.0 if low else (26.0 if high else 18.0))*factor if tree else 12.0
-        var far_begin := (28.0 if low else (52.0 if high else 38.0))*factor if tree else 24.0
+        var profile := OS.get_environment("RAGNAROK_INTRO_QUALITY")
+        var premium := high and profile in ["high","ultra"]
+        var near_end := (10.0 if low else (20.0 if premium else 13.0))*clampf(factor,0.85,1.6) if tree else 12.0
+        var far_begin := (22.0 if low else (40.0 if premium else 28.0))*clampf(factor,0.85,1.6) if tree else 24.0
         near.visibility_range_begin = 0.0
         near.visibility_range_end = near_end
         mid.visibility_range_begin = near_end
@@ -154,8 +156,11 @@ static func _terrain_prop(parent: Node3D, packed: PackedScene, pos: Vector3, fac
         far.visibility_range_begin = far_begin
         far.visibility_range_end = 0.0
         if tree:
-            for mesh_node in [near,mid,far]:
-                _tree_shader(mesh_node)
+            _tree_shader(near)
+            if premium:
+                _tree_shader(mid)
+            # Original alpha-cutout materials are cheaper for mid/far instances.
+            far.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     parent.add_child(prop)
     prop.position = pos
     prop.rotation.y = yaw

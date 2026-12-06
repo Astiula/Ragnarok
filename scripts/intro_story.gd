@@ -132,17 +132,67 @@ static func _ground_actor(model: Node3D, surface: float = 0.0) -> void:
     if is_finite(lowest):
         model.position.y += surface-lowest
 
+static var _surface_materials: Dictionary = {}
+
+static func _surface_material(color: Color, stone: bool) -> ShaderMaterial:
+    var key := color.to_html()+str(stone)
+    var mat := _surface_materials.get(key) as ShaderMaterial
+    if mat==null:
+        mat = ShaderMaterial.new()
+        mat.shader = preload("res://scripts/shaders/intro_ground.gdshader")
+        mat.set_shader_parameter("base_tint",color)
+        mat.set_shader_parameter("stone",stone)
+        _surface_materials[key] = mat
+    return mat
+
 static func _floor(parent: Node3D, color: Color, size: float = 36.0) -> void:
-    F.box(parent,Vector3(0,-0.25,0),Vector3(size,0.5,size),color)
+    var ground := F.box(parent,Vector3(0,-0.25,0),Vector3(size,0.5,size),color)
+    ground.material_override = _surface_material(color,false)
 
 static func _peak(parent: Node3D, pos: Vector3, width: float, height: float, tint: Color, turn: float = 0.0) -> MeshInstance3D:
-    var mesh := CylinderMesh.new()
-    mesh.radial_segments = 5
-    mesh.rings = 1
-    mesh.top_radius = width * 0.09
-    mesh.bottom_radius = width
-    mesh.height = height
+    var mesh: Mesh
+    if width<0.7:
+        var small := CylinderMesh.new()
+        small.radial_segments = 8
+        small.top_radius = width*0.09
+        small.bottom_radius = width
+        small.height = height
+        mesh = small
+    else:
+        # Irregular ridges instead of identical five-sided cones.
+        var rings: Array[PackedVector3Array] = []
+        var rng := RandomNumberGenerator.new()
+        rng.seed = int(absf(turn)*10000.0+width*713.0+height*97.0)
+        var sides := 12
+        for level in range(5):
+            var ring := PackedVector3Array()
+            var u := float(level)/4.0
+            var radius := width*lerpf(1.0,0.08,pow(u,0.72))
+            for j in range(sides):
+                var a := float(j)*TAU/float(sides)
+                var rr := radius*rng.randf_range(0.73,1.22)
+                var h := height*(u-0.5)
+                if level>0:
+                    h += height*rng.randf_range(-0.035,0.035)
+                ring.append(Vector3(cos(a)*rr+u*width*0.18,h,sin(a)*rr))
+            rings.append(ring)
+        var surface := SurfaceTool.new()
+        surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+        surface.set_smooth_group(-1)
+        for level in range(4):
+            for j in range(sides):
+                var k := (j+1)%sides
+                for v in [rings[level][j],rings[level][k],rings[level+1][k],rings[level][j],rings[level+1][k],rings[level+1][j]]:
+                    surface.add_vertex(v)
+        for j in range(sides):
+            surface.add_vertex(rings[4][j])
+            surface.add_vertex(rings[4][(j+1)%sides])
+            surface.add_vertex(Vector3(width*0.18,height*0.51,0))
+        surface.generate_normals()
+        mesh = surface.commit()
     var peak := F.part(parent,mesh,pos + Vector3(0,height * 0.5,0),tint)
+    if width>=0.7:
+        peak.material_override = _surface_material(tint,true)
     peak.rotation.y = turn
     return peak
 
@@ -296,6 +346,35 @@ static func _hall(parent: Node3D, pos: Vector3, size: Vector3) -> void:
     for side in [-1.0,1.0]:
         F.cylinder(hall,Vector3(side*size.x*0.39,size.y*0.5,size.z*0.56),0.19,size.y,Color("#e2cd9e"))
 
+static func _world_trunk(parent: Node3D, material: Material) -> void:
+    var surface := SurfaceTool.new()
+    surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+    var centers: Array[Vector3] = [Vector3(0,0,0),Vector3(-0.28,2.5,0.16),Vector3(0.18,5.0,0.35),Vector3(0.46,8.0,-0.2),Vector3(-0.18,11.0,0.12),Vector3(0.32,14.0,0.1),Vector3(0.8,17.0,-0.4),Vector3(0.9,19.5,-0.5)]
+    var radii := [2.9,2.45,2.0,1.58,1.23,0.85,0.48,0.18]
+    var rings: Array[PackedVector3Array] = []
+    var sides := 28
+    for level in range(centers.size()):
+        var ring := PackedVector3Array()
+        for j in range(sides+1):
+            var angle := float(j%sides)*TAU/float(sides)
+            var rr: float = float(radii[level])*(1.0+0.11*sin(angle*7.0+float(level)*0.28)+0.06*cos(angle*11.0-float(level)*0.31))
+            ring.append(centers[level]+Vector3(cos(angle)*rr,0,sin(angle)*rr))
+        rings.append(ring)
+    for level in range(rings.size()-1):
+        for j in range(sides):
+            var corners := [Vector2i(level,j),Vector2i(level,j+1),Vector2i(level+1,j+1),Vector2i(level+1,j),Vector2i(level,j),Vector2i(level+1,j+1)]
+            for corner in corners:
+                var pos: Vector3 = rings[corner.x][corner.y]
+                surface.set_uv(Vector2(float(corner.y)/float(sides),pos.y/19.5))
+                surface.add_vertex(pos)
+    surface.generate_normals()
+    surface.generate_tangents()
+    var trunk := MeshInstance3D.new()
+    trunk.name = "FlutedTrunk"
+    trunk.mesh = surface.commit()
+    trunk.material_override = material
+    parent.add_child(trunk)
+
 static func _asgard(parent: Node3D, shot: int) -> void:
     if shot==0:
         var island := CylinderMesh.new()
@@ -305,6 +384,7 @@ static func _asgard(parent: Node3D, shot: int) -> void:
         island.radial_segments = 48
         var land := F.part(parent,island,Vector3(0,-7.5,-12),Color("#37433a"))
         land.name = "FloatingIslandCore"
+        land.material_override = _surface_material(Color("#4b4d45"),true)
         var cliff_rock := L._load_scene(L.ROCK)
         for i in range(26):
             var angle := float(i)*TAU/26.0
@@ -314,6 +394,7 @@ static func _asgard(parent: Node3D, shot: int) -> void:
         land.scale.z = 0.82
         var lawn := F.cylinder(parent,Vector3(0,0.05,-12),27.0,0.2,Color("#5a8247"))
         lawn.scale.z = 0.82
+        lawn.material_override = _surface_material(Color("#516b38"),false)
     else:
         _floor(parent,Color("#617953"),64.0)
     F.box(parent,Vector3(0,0.25,-12),Vector3(35,0.5,34),Color("#918c79"))
@@ -351,8 +432,7 @@ static func _asgard(parent: Node3D, shot: int) -> void:
         foliage.begin(Mesh.PRIMITIVE_TRIANGLES)
         var rng := RandomNumberGenerator.new()
         rng.seed = 8468
-        F.sphere(tree,Vector3(0,6.0,0),Vector3(5.0,13.0,5.2),bark)
-        F.cylinder(tree,Vector3(0,11,0),2.1,12.0,bark)
+        _world_trunk(tree,bark_material)
         for root_index in range(12):
             var angle := float(root_index)*TAU/12.0
             var direction := Vector3(cos(angle),0,sin(angle))
@@ -394,8 +474,23 @@ static func _asgard(parent: Node3D, shot: int) -> void:
                             foliage.set_normal(normal)
                             foliage.set_color(green)
                             foliage.add_vertex(vertex)
-        for branch_mesh in tree.find_children("*","MeshInstance3D",true,false):
-            (branch_mesh as MeshInstance3D).material_override = bark_material
+        # Merge the many same-material limb primitives into one draw surface.
+        var limbs := SurfaceTool.new()
+        limbs.begin(Mesh.PRIMITIVE_TRIANGLES)
+        var merged_count := 0
+        for child in tree.get_children():
+            var branch_mesh := child as MeshInstance3D
+            if branch_mesh!=null and branch_mesh.mesh is CylinderMesh:
+                limbs.append_from(branch_mesh.mesh,0,branch_mesh.transform)
+                tree.remove_child(branch_mesh)
+                branch_mesh.queue_free()
+                merged_count += 1
+        if merged_count>0:
+            var branches := MeshInstance3D.new()
+            branches.name = "BatchedBranches"
+            branches.mesh = limbs.commit()
+            branches.material_override = bark_material
+            tree.add_child(branches)
         var canopy := MeshInstance3D.new()
         canopy.name = "BroadleafCanopy"
         canopy.mesh = foliage.commit()

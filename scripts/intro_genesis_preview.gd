@@ -48,7 +48,20 @@ func _capture(intro, output: String) -> void:
         for i in range(12):
             await RenderingServer.frame_post_draw
         await RenderingServer.frame_post_draw
-        var image: Image = intro.stage.get_viewport().get_texture().get_image()
+        # Wall-clock frame times in this held composition, not GPU-only timings.
+        var samples: Array[float] = []
+        var previous := Time.get_ticks_usec()
+        for frame in range(30):
+            await RenderingServer.frame_post_draw
+            var now := Time.get_ticks_usec()
+            samples.append(float(now-previous)/1000.0)
+            previous = now
+        samples.sort()
+        var median := samples[15]
+        var p95 := samples[28]
+        var viewport: Viewport = intro.stage.get_viewport()
+        print("INTRO_FRAME ",str(entry[2])," median_ms=",median," p95_ms=",p95," fps_median=",1000.0/maxf(0.01,median)," viewport=",viewport.get_visible_rect().size," scale=",viewport.scaling_3d_scale)
+        var image: Image = viewport.get_texture().get_image()
         if image==null or image.is_empty():
             push_error("Empty viewport capture")
             get_tree().quit(1)
