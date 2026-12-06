@@ -2,6 +2,8 @@ extends RefCounted
 ## Original intro particles, using Godot 4.5 built-ins only.
 ## GPU only; no CPU particle fallback. Compatibility baseline with optional lower budget.
 static var soft: Texture2D
+static var spark_hot: Texture2D
+static var spark_cold: Texture2D
 const CLOUD_NOISE = preload("res://assets/packs/default/intro/intro_cloud_noise.tres")
 
 static func quality() -> String:
@@ -19,6 +21,28 @@ static func texture() -> Texture2D:
             image.set_pixel(x,y,Color(1,1,1,a))
     soft = ImageTexture.create_from_image(image)
     return soft
+
+# Tiny tapered emissive marks, not soft circular cloud sprites.
+static func spark_texture(hot: bool) -> Texture2D:
+    var cached := spark_hot if hot else spark_cold
+    if cached!=null:
+        return cached
+    var image := Image.create_empty(16,32,false,Image.FORMAT_RGBA8)
+    for y in range(32):
+        for x in range(16):
+            var u := (float(x)+0.5)/8.0-1.0
+            var v := (float(y)+0.5)/16.0-1.0
+            var shape := maxf(absf(u)*1.6+absf(v)*0.85,absf(v))
+            var alpha := pow(clampf(1.0-shape,0.0,1.0),0.85)
+            var core := clampf(1.0-absf(v+0.35)*1.8,0.0,1.0)
+            var tint := Color(1.0,0.74+0.26*core,0.31+0.69*core,alpha) if hot else Color(0.61+0.39*core,0.82+0.18*core,1.0,alpha)
+            image.set_pixel(x,y,tint)
+    var tex := ImageTexture.create_from_image(image)
+    if hot:
+        spark_hot = tex
+    else:
+        spark_cold = tex
+    return tex
 
 static func budget() -> float:
     var name := (RenderingServer.get_video_adapter_name()+" "+RenderingServer.get_video_adapter_vendor()).to_lower()
@@ -42,15 +66,14 @@ static func emit(parent: Node3D, label: String, pos: Vector3, extent: Vector3, t
     var mat := StandardMaterial3D.new()
     mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-    mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-    mat.albedo_texture = texture()
+    mat.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES if spark else BaseMaterial3D.BILLBOARD_ENABLED
+    mat.albedo_texture = spark_texture(tint.r>tint.b) if spark else texture()
     mat.albedo_color = tint
     mat.disable_fog = false
     mat.vertex_color_use_as_albedo = true
     if spark:
-        mat.emission_enabled = true
-        mat.emission = Color(tint.r,tint.g,tint.b)
-        mat.emission_energy_multiplier = 1.15
+        # Unshaded, alpha-masked core; no flat emissive quad or large bloom halo.
+        mat.emission_enabled = false
     mesh.material = mat
     if ratio<=0.0:
         # A small fixed set of soft quads, no per-particle simulation.
@@ -81,15 +104,19 @@ static func emit(parent: Node3D, label: String, pos: Vector3, extent: Vector3, t
     process.gravity = Vector3.ZERO
     process.initial_velocity_min = velocity.length()*(0.78 if rain else 0.35)
     process.initial_velocity_max = velocity.length()
-    process.scale_min = 0.75 if rain else 0.55
-    process.scale_max = 1.15 if spark or rain else 1.4
+    process.scale_min = 0.75 if rain else (0.42 if spark else 0.55)
+    process.scale_max = 1.05 if spark else (1.15 if rain else 1.4)
     if spark:
         process.angle_min = -180.0
         process.angle_max = 180.0
         process.angular_velocity_min = -25.0
         process.angular_velocity_max = 25.0
-        process.radial_accel_min = -0.15
-        process.radial_accel_max = 0.1
+        process.radial_accel_min = -0.22
+        process.radial_accel_max = 0.05
+        if label=="Embers" or label=="FireEmbers":
+            process.gravity = Vector3(0,-0.30,0)
+        elif label=="IceCrystals":
+            process.gravity = Vector3(0,-0.10,0)
         var fade := Gradient.new()
         fade.set_color(0,Color(1,1,1,1))
         fade.set_color(1,Color(1,1,1,0))
@@ -205,7 +232,7 @@ static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3
         halo.transform = Transform3D(Basis(right,direction,normal),(a+b)*0.5)
         var lamp := fog_light(group,"LightningLight",(a+b)*0.5,Color("#b9dcff"),0.0,clampf(a.distance_to(b)*2.8,1.0,22.0))
         lamp.shadow_enabled = false
-    emit(group,"ArcSparks",b,Vector3(0.3,0.3,0.3),Color(0.7,0.9,1,1),80,0.022,Vector3(0,0.4,0),0.7)
+    emit(group,"ArcSparks",b,Vector3(0.3,0.3,0.3),Color(0.7,0.9,1,1),80,0.012,Vector3(0,0.4,0),0.7)
     return group
 
 static func sample_bolt(arc: Node3D, seconds: float, visible_now: bool) -> void:
@@ -306,7 +333,7 @@ static func genesis_fog(parent: Node3D, label: String, frost: bool, pos: Vector3
     node.rotation.z = tilt
 
 static func genesis(world: Node3D, shot: int) -> void:
-    emit(world,"CosmicDust",Vector3(0,6,-18),Vector3(26,12,6),Color(0.65,0.83,1,0.48),160,0.027,Vector3(0.08,0.03,0),12.0)
+    # Pure black sky; only element-borne sparks, no luminous cosmic dust.
     if shot != 2:
         var cold_x := -4.5 if shot==3 else 0.0
         # Keep the established group name for review; small flakes, no round cloud sprites.
@@ -314,7 +341,7 @@ static func genesis(world: Node3D, shot: int) -> void:
         ice.name = "IceVortex"
         world.add_child(ice)
         ice.position = Vector3(cold_x,1,-1)
-        emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.65,0.86,1,0.88),440,0.025,Vector3(0,0.45,0),4.0)
+        emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.79,0.93,1,0.94),480,0.014,Vector3(0.24,0.48,0.10),3.2)
         genesis_fog(world,"IceVeil",true,Vector3(cold_x,2,-3.8),Vector2(17,10),0.22 if shot==0 else 0.78,1.7,0.10)
         genesis_fog(world,"IceVeilFront",true,Vector3(cold_x-0.8,2.4,0.0),Vector2(13,9),0.14 if shot==0 else 0.40,9.3,-0.12)
         if shot!=0 and (not volumetric() or quality() in ["high","ultra"]):
@@ -325,7 +352,7 @@ static func genesis(world: Node3D, shot: int) -> void:
         flame.name = "FireVortex"
         world.add_child(flame)
         flame.position = Vector3(hot_x,1,-1)
-        emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.55,0.13,0.94),480,0.029,Vector3(0,1.5,0),3.0)
+        emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.78,0.35,0.96),480,0.016,Vector3(-0.2,1.7,0.12),2.6)
         genesis_fog(world,"FireVeil",false,Vector3(hot_x,2.1,-2.0),Vector2(16,10),0.72,3.2,0.12)
         genesis_fog(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(10,8),0.35,11.8,-0.38)
         if volumetric():
@@ -344,7 +371,7 @@ static func genesis(world: Node3D, shot: int) -> void:
         var steam_mat := fog_material(steam)
         steam_mat.set_shader_parameter("neutral",true)
         steam_mat.set_shader_parameter("density",0.0)
-        emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.8,0.35,0.9),400,0.032,Vector3(0,1.4,0),2.5)
+        emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.81,0.38,0.9),400,0.017,Vector3(0,1.4,0),2.5)
         bolt(world,"CollisionBolt",Vector3(-3,4,0),Vector3(3,1,0))
         bolt(world,"CollisionBoltSecond",Vector3(-2.6,1,0.6),Vector3(2.4,4,0.6))
 

@@ -41,6 +41,9 @@ func _run() -> void:
             assert(intro.modulate.a==1.0)
             assert(intro.shot_root.find_children("*","CPUParticles3D",true,false).is_empty())
             if page==0:
+                assert(intro.scene_environment.background_mode==Environment.BG_COLOR)
+                assert(intro.scene_environment.background_color==Color.BLACK)
+                assert(not intro.shot_root.has_node("CosmicDust"))
                 assert(intro.scene_environment.volumetric_fog_enabled == Story.VFX.volumetric())
                 if Story.VFX.volumetric():
                     assert(is_equal_approx(intro.scene_environment.volumetric_fog_sky_affect,1.0))

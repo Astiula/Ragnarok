@@ -11,6 +11,7 @@ uniform bool has_rough = false;
 uniform int rough_channel = 0;
 uniform float base_roughness = 0.84;
 uniform float cutoff = 0.5;
+uniform float normal_strength = 1.0;
 uniform float wind_strength = 0.045;
 uniform float tree_height = 3.6;
 varying vec3 local_pos;
@@ -33,14 +34,17 @@ void fragment(){
     float detail=0.5+0.5*sin(local_pos.y*14.0+sin(local_pos.x*24.0+local_pos.z*17.0));
     vec3 tint=foliage?mix(vec3(0.85,0.93,0.83),vec3(1.04,1.02,0.89),variation):mix(vec3(0.92),vec3(1.03,0.98,0.90),variation);
     ALBEDO=tex.rgb*tint*mix(0.94,1.04,detail);
-    if(has_normal){NORMAL_MAP=texture(normal_tex,UV).rgb;}
-    vec4 rm=texture(rough_tex,UV);
-    float r=rough_channel==1?rm.g:(rough_channel==2?rm.b:(rough_channel==3?rm.a:(rough_channel==4?dot(rm.rgb,vec3(0.3333)):rm.r)));
-    ROUGHNESS=clamp(base_roughness*(has_rough?r:1.0),0.49,1.0);
+    if(has_normal){NORMAL_MAP=texture(normal_tex,UV).rgb; NORMAL_MAP_DEPTH=normal_strength;}
+    float r=1.0;
+    if(has_rough){
+        vec4 rm=texture(rough_tex,UV);
+        r=rough_channel==1?rm.g:(rough_channel==2?rm.b:(rough_channel==3?rm.a:(rough_channel==4?dot(rm.rgb,vec3(0.3333)):rm.r)));
+    }
+    ROUGHNESS=clamp(base_roughness*r,0.49,1.0);
     METALLIC=0.0;
     SPECULAR=foliage?0.40:0.26;
     if(foliage){ROUGHNESS=clamp(ROUGHNESS*(0.87+0.13*detail),0.48,1.0);}
-    RIM=foliage?0.18:0.0;
-    RIM_TINT=0.65;
-    BACKLIGHT=foliage?ALBEDO*0.32:vec3(0.0);
+    RIM=foliage?0.07:0.0;
+    RIM_TINT=0.55;
+    BACKLIGHT=foliage?ALBEDO*0.18:vec3(0.0);
 }

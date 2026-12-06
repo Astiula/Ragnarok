@@ -102,6 +102,7 @@ static func _tree_shader(mesh_node: MeshInstance3D) -> void:
             if source.normal_enabled and source.normal_texture!=null:
                 mat.set_shader_parameter("has_normal",true)
                 mat.set_shader_parameter("normal_tex",source.normal_texture)
+                mat.set_shader_parameter("normal_strength",source.normal_scale)
             if source.roughness_texture!=null:
                 mat.set_shader_parameter("has_rough",true)
                 mat.set_shader_parameter("rough_tex",source.roughness_texture)

@@ -192,7 +192,10 @@ func _scene() -> void:
     world_env.environment = scene_environment
     intro_sky = Story.VFX.make_sky()
     scene_environment.sky = intro_sky
-    scene_environment.background_mode = Environment.BG_SKY if page in [0,2,3] else Environment.BG_COLOR
+    scene_environment.background_mode = Environment.BG_SKY if page in [2,3] else Environment.BG_COLOR
+    if page==0:
+        scene_environment.background_color = Color.BLACK
+        scene_environment.background_energy_multiplier = 1.0
     scene_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     scene_environment.fog_enabled = not Story.VFX.volumetric()
     if Story.VFX.volumetric():
@@ -218,6 +221,7 @@ func _scene() -> void:
         scene_environment.glow_intensity = 0.45
         if page==0:
             scene_environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
+            scene_environment.glow_intensity = 0.22
     stage.add_child(world_env)
     _update_camera()
     _sync_review()
@@ -248,8 +252,10 @@ func _load_shot(index: int) -> void:
     scene_environment.fog_density = 0.022
     if page == 0:
         scene_light.light_color = Color("#ffd097") if index==2 else Color("#9ecdeb")
-        scene_light.light_energy = 1.0
-        scene_environment.fog_density = 0.04
+        scene_light.light_energy = 0.0
+        scene_environment.ambient_light_color = Color.BLACK
+        scene_environment.ambient_light_energy = 0.0
+        scene_environment.fog_density = 0.0
     elif page == 1 and index==0:
         scene_environment.fog_density = 0.075
     elif page == 3:
