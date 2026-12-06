@@ -23,6 +23,7 @@ var review_controls: HBoxContainer
 var review_status: Label
 var review_toggle: Button
 var loki_set: Node3D
+var caption_backdrop: ColorRect
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     mouse_filter = Control.MOUSE_FILTER_STOP
@@ -39,6 +40,7 @@ func _ready() -> void:
     narration = AudioStreamPlayer.new()
     add_child(narration)
     var overlay := ColorRect.new()
+    caption_backdrop = overlay
     add_child(overlay)
     overlay.color = Color(0.02,0.03,0.06,0.8)
     overlay.set_anchors_and_offsets_preset(Control.PRESET_BOTTOM_WIDE)
@@ -83,6 +85,8 @@ func _scene() -> void:
     sparks.clear()
     loki_set = null
     elapsed = 0.0
+    caption_backdrop.offset_top = -155 if page == 4 else -220
+    caption.offset_top = -140 if page == 4 else -200
     heading.text = HEADINGS[page]
     caption.text = PAGES[page]
     narration.stop()

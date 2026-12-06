@@ -6,19 +6,19 @@ const TREE := "res://assets/packs/default/terrain/trees/trees.glb"
 const BENCH_TOP := 0.94
 
 static func build(stage: Node3D, prison_path: String) -> Node3D:
-    var set := Node3D.new()
-    set.name = "LokiIntroSet"
-    stage.add_child(set)
+    var set_root := Node3D.new()
+    set_root.name = "LokiIntroSet"
+    stage.add_child(set_root)
     if ResourceLoader.exists(prison_path, "PackedScene"):
         var prison := load(prison_path) as PackedScene
         if prison != null:
-            set.add_child(prison.instantiate())
-    if set.get_child_count() == 0:
-        F.box(set, Vector3(0, 0.23, 0.15), Vector3(7.4, 0.46, 5.3), Color("#484b49"))
-        F.box(set, Vector3(0, 1.8, -2.05), Vector3(4.6, 2.7, 1.1), Color("#494650"))
+            set_root.add_child(prison.instantiate())
+    if set_root.get_child_count() == 0:
+        F.box(set_root, Vector3(0, 0.23, 0.15), Vector3(7.4, 0.46, 5.3), Color("#484b49"))
+        F.box(set_root, Vector3(0, 1.8, -2.05), Vector3(4.6, 2.7, 1.1), Color("#494650"))
     var bench := Node3D.new()
     bench.name = "Bench"
-    set.add_child(bench)
+    set_root.add_child(bench)
     bench.position = Vector3(0, 0, 0.78)
     var wood := Color("#4b392b")
     for i in range(3):
@@ -27,16 +27,16 @@ static func build(stage: Node3D, prison_path: String) -> Node3D:
         F.box(bench, Vector3(x, 0.65, 0), Vector3(0.18, 0.38, 0.49), wood.darkened(0.22))
     F.box(bench, Vector3(0, 0.65, 0), Vector3(1.36, 0.14, 0.14), wood.darkened(0.1))
     var loki := _seated_loki()
-    set.add_child(loki)
+    set_root.add_child(loki)
     loki.position = Vector3(0, BENCH_TOP, 0.78)
     # Character factory's face convention is -Z; turn it toward the prison entrance (+Z).
     loki.rotation.y = PI
     var rocks := Node3D.new()
     rocks.name = "RockEnclosure"
-    set.add_child(rocks)
+    set_root.add_child(rocks)
     var trees := Node3D.new()
     trees.name = "ForestEnclosure"
-    set.add_child(trees)
+    set_root.add_child(trees)
     var rock_scene := _load_scene(ROCK)
     var tree_scene := _load_scene(TREE)
     var rocks_at: Array[Vector3] = [Vector3(-4.2,0,-1.7), Vector3(4.4,0,-2.0), Vector3(-3.9,0,2.7), Vector3(4.1,0,2.7), Vector3(-5.3,0,-4), Vector3(5.1,0,-4)]
@@ -44,7 +44,7 @@ static func build(stage: Node3D, prison_path: String) -> Node3D:
         _terrain_prop(rocks, rock_scene, rocks_at[i], 1.2 + 0.12 * (i % 3), i * 1.1, false)
     for i in range(18):
         var side := -1.0 if i % 2 == 0 else 1.0
-        var row := i / 2
+        var row := floori(float(i) / 2.0)
         var position := Vector3(side * (5.0 + 0.8 * (i % 3)), 0, -6.5 + float(row) * 1.35)
         _terrain_prop(trees, tree_scene, position, 1.15 + 0.12 * (i % 4), i * 2.399963, true)
     var warm := OmniLight3D.new()
@@ -52,8 +52,8 @@ static func build(stage: Node3D, prison_path: String) -> Node3D:
     warm.light_color = Color("#c78954")
     warm.light_energy = 1.2
     warm.omni_range = 5.0
-    set.add_child(warm)
-    return set
+    set_root.add_child(warm)
+    return set_root
 
 static func _load_scene(path: String) -> PackedScene:
     if ResourceLoader.exists(path, "PackedScene"):

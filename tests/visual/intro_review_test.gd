@@ -16,7 +16,7 @@ func _run() -> void:
         intro._review_page(1)
         await process_frame
         assert(intro.page == i)
-        assert(intro.heading.text == intro.HEADINGS[i])
+        assert(intro.heading.text == Intro.HEADINGS[i])
         if i == 4:
             assert(intro.stage.has_node("LokiIntroSet/Bench"))
             assert(intro.stage.has_node("LokiIntroSet/SeatedLoki"))
