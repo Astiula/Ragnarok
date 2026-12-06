@@ -1,0 +1,4 @@
+# Migracja mechaniki R2.1 — porządkowanie zasobów
+Ta gałąź usuwa nieużywane historyczne zestawienia jednostek i walki, stary moduł tabeli walki oraz jego nieaktualne testy. Walka używa istniejącego kodu R2 (ATK, OBR, PŻ, K6). Dwie funkcje ograniczeń terenu przeniesiono bez zmiany zachowania, aby nie zmieniać balansu ruchu w ramach porządkowania. To nie jest audyt pochodzenia ani ustalenie praw do wszystkich istniejących reguł i zasobów.
+Usunięto też nieaktualną dokumentację wcześniejszego prototypu. Dokumentacja R2 i R2.1 pozostaje.
+Gałąź oparta na feature/r2-1-abilities, nie na najnowszym main produkcji zasobów. Przed scaleniem konieczna integracja z aktualnym main, bez nadpisywania nowszych zasobów. Testy Godot nie zostały uruchomione. Historia Git i pozostałe gałęzie pozostają niezmienione; ta operacja usuwa wskazane pliki tylko z aktualnego drzewa tej gałęzi.

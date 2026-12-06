@@ -48,3 +48,18 @@ static func recover(p: Dictionary, amount: int, battle: bool) -> int:
         p.battle_healed = int(p.battle_healed)+gained
     p.hp = int(p.hp)+gained
     return gained
+
+# Existing movement behavior retained while removing the obsolete combat module.
+# These compatibility rules are not a new rights or originality determination.
+static func terrain_stops(name: String, terrain: String, advanced: bool) -> bool:
+    if advanced:
+        if name == "Walkirie":
+            return false
+        if terrain == "las" and name in ["Vidar","Surtur","Plomienny gigant"]:
+            return false
+        if terrain == "lodowiec" and name in ["Thyrm","Lodowy gigant"]:
+            return false
+    return terrain in ["las","lodowiec"]
+
+static func river_limits(name: String, advanced: bool) -> bool:
+    return not (advanced and name in ["Walkirie","Thyrm","Lodowy gigant"])

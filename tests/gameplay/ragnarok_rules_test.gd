@@ -1,7 +1,7 @@
 extends SceneTree
 var failures := 0
 var game
-const Rules = preload("res://scripts/encore_rules.gd")
+const R2 = preload("res://scripts/r2_combat.gd")
 
 func _initialize() -> void:
     call_deferred("_run")
@@ -144,19 +144,10 @@ func _run() -> void:
     game.bridge_remaining = 2
     game._collapse_bridge(Vector2i(13,9))
     check(game.game_over and game.winner == 0,"Loki on collapsing hex loses immediately")
-    var expected := [
-        "AU AU DRAW DRAW BU BU BP BP BP BP BP",
-        "AP AU AU DRAW DRAW BU BU BP BP BP BP",
-        "AP AP AU AU DRAW DRAW BU BU BP BP BP",
-        "AP AP AP AU AU DRAW DRAW BU BU BP BP",
-        "AP AP AP AP AU AU DRAW DRAW BU BU BP",
-        "AP AP AP AP AP AU AU DRAW DRAW BU BU"]
-    for row in range(6):
-        for col in range(11):
-            check(Rules.outcome(col-5,row+1,"Thor",false) == expected[row].split(" ")[col],"Combat table")
-    check(Rules.outcome(5,6,"Sif",true) == "DRAW","Legacy helper unchanged")
-    check(Rules.outcome(0,1,"Yggdrasill",true) == "DRAW","Tree advanced retreat")
-    check(Rules.attack_power("Thor",5,"Jormungandr","las",true,true,[]) == 5,"Nonstacking terrain and matchup")
+    check(R2.resolve(0).a == 2 and R2.resolve(0).retreat == "a","R2 low score")
+    check(R2.resolve(4).a == 1 and R2.resolve(4).d == 1,"R2 mutual damage")
+    check(R2.resolve(7).d == 2 and R2.resolve(7).retreat == "d","R2 defender retreat")
+    check(R2.resolve(11).d == 4,"R2 high score")
     game.free()
     if failures == 0:
         print("PASS Ragnarok rules")

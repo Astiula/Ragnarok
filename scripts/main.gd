@@ -37,7 +37,6 @@ var hela_manual: CheckButton
 var hela_choices: HBoxContainer
 var hela_minus: Button
 var hela_plus: Button
-const Rules = preload("res://scripts/encore_rules.gd")
 var mode_picker: OptionButton
 var rule_picker: OptionButton
 var chosen := -1
@@ -451,10 +450,10 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
             var cost: int = int(costs[pos]) + 1
             if cost > limit:
                 continue
-            var river := _crosses_river(pos,nxt) and Rules.river_limits(str(p.label),advanced)
+            var river := _crosses_river(pos,nxt) and R2.river_limits(str(p.label),advanced)
             if river and cost != 1:
                 continue
-            var stops := river or _enemy_near(nxt,current_side) or Rules.terrain_stops(str(p.label),_terrain(nxt),advanced) or _hela_lethal(nxt,str(p.label))
+            var stops := river or _enemy_near(nxt,current_side) or R2.terrain_stops(str(p.label),_terrain(nxt),advanced) or _hela_lethal(nxt,str(p.label))
             if occupant < 0 and nxt not in result:
                 result.append(nxt)
             if not stops and cost < limit and (not costs.has(nxt) or cost < int(costs[nxt])):
