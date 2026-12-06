@@ -1,0 +1,34 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+WARNING: XOpenIM failed
+     at: DisplayServerX11 (platform/linuxbsd/x11/display_server_x11.cpp:6973)
+WARNING: XCreateIC couldn't create wd.xic
+     at: _create_window (platform/linuxbsd/x11/display_server_x11.cpp:6568)
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+GEOMETRY counts=[6728, 2070, 528] errors=0
+ADAPTER llvmpipe (LLVM 20.1.2, 256 bits) driver=opengl3 cap=0
+candidate_front actual=(960, 720) p50_ms=22.015 p95_ms=25.265 draws=4 triangles=6728 texture_memory=52088406
+candidate_side actual=(960, 720) p50_ms=21.493 p95_ms=23.343 draws=4 triangles=6728 texture_memory=52088406
+candidate_top actual=(960, 720) p50_ms=32.81 p95_ms=33.91 draws=4 triangles=6728 texture_memory=52088406
+candidate_isometric actual=(960, 720) p50_ms=21.227 p95_ms=22.803 draws=4 triangles=6728 texture_memory=52088406
+candidate_TreeNear actual=(960, 720) p50_ms=20.521 p95_ms=21.176 draws=4 triangles=6728 texture_memory=52088406
+candidate_TreeMid actual=(960, 720) p50_ms=16.641 p95_ms=17.489 draws=4 triangles=2070 texture_memory=52088406
+candidate_TreeFar actual=(960, 720) p50_ms=13.349 p95_ms=13.663 draws=4 triangles=528 texture_memory=52088406
+candidate_fpp actual=(960, 720) p50_ms=115.348 p95_ms=123.547 draws=125 triangles=53836 texture_memory=52088406
+candidate_strategic actual=(960, 720) p50_ms=32.399 p95_ms=35.047 draws=98 triangles=12684 texture_memory=52088406
+accepted_front actual=(960, 720) p50_ms=27.038 p95_ms=35.111 draws=10 triangles=7370 texture_memory=52088406
+accepted_side actual=(960, 720) p50_ms=26.957 p95_ms=29.744 draws=10 triangles=7370 texture_memory=52088406
+accepted_top actual=(960, 720) p50_ms=18.865 p95_ms=20.441 draws=10 triangles=7370 texture_memory=52088406
+accepted_isometric actual=(960, 720) p50_ms=27.661 p95_ms=31.158 draws=10 triangles=7370 texture_memory=52088406
+accepted_TreeNear actual=(960, 720) p50_ms=26.93 p95_ms=27.802 draws=10 triangles=7370 texture_memory=52088406
+accepted_TreeMid actual=(960, 720) p50_ms=24.012 p95_ms=25.871 draws=10 triangles=1998 texture_memory=52088406
+accepted_TreeFar actual=(960, 720) p50_ms=20.218 p95_ms=20.924 draws=10 triangles=298 texture_memory=52088406
+accepted_fpp actual=(960, 720) p50_ms=107.152 p95_ms=115.075 draws=300 triangles=51602 texture_memory=52088406
+accepted_strategic actual=(960, 720) p50_ms=27.836 p95_ms=30.105 draws=242 triangles=7164 texture_memory=52088406
+candidate_battle_fpp actual=(960, 720) p50_ms=160.461 p95_ms=173.33 draws=399 triangles=138292 texture_memory=170866131
+candidate_battle_strategic actual=(960, 720) p50_ms=163.807 p95_ms=198.743 draws=683 triangles=170910 texture_memory=170866131
+accepted_battle_fpp actual=(960, 720) p50_ms=143.462 p95_ms=155.544 draws=544 triangles=141784 texture_memory=170866131
+accepted_battle_strategic actual=(960, 720) p50_ms=149.078 p95_ms=172.215 draws=1030 triangles=161338 texture_memory=170866131
+VISUAL errors=0

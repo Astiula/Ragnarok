@@ -1,0 +1,53 @@
+{
+  "bark": {
+    "bark_source": "/home/kondar/Viking-Production/rebuild/textures/bark",
+    "provenance": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1994,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material"
+    },
+    "size_px": [
+      1024,
+      1024
+    ],
+    "maps": {
+      "basecolor": {
+        "sha256": "4af6178b6a645e523bab83fc6028da5b900fd65135646b7083263e3f4f5934f1",
+        "color_space": "sRGB"
+      },
+      "normal": {
+        "sha256": "8cf8e93b9d6ea98e63bbd960c9b0113cada259261c8b0cab6c8250969e609c3c",
+        "color_space": "linear, OpenGL +Y"
+      },
+      "roughness": {
+        "sha256": "7c74e46f9c1358b9cc817ac7665298ad4934824a42fae459daf18dd541030a9c",
+        "color_space": "linear"
+      }
+    },
+    "reuse": "Original base color, OpenGL +Y normal and packed roughness G texels are identical in the baseline and repaired GLBs before engine compression. Bark surface name retained.",
+    "license": "Original Viking Gods in-house production material"
+  },
+  "needle_atlas": {
+    "file": "maps/needles.png",
+    "sha256": "f09af1102710e2b1157ae4477aadbf7b9288bab5a708c7687114b35674028947",
+    "generator": "needle_atlas.py with Pillow",
+    "seeds": [
+      19940,
+      19941,
+      19942,
+      19943
+    ],
+    "resolution": [
+      2048,
+      2048
+    ],
+    "source": "Four original procedurally drawn spruce sprays with age-dependent green tones and antialiased alpha",
+    "license": "Original Viking Gods in-house production material",
+    "channels": "sRGB color, linear alpha coverage",
+    "alpha_cutoff": 0.32,
+    "roughness": 0.83,
+    "metallic": 0,
+    "runtime": "Single shared mipmapped VRAM-compressed atlas used by all three LODs and all 24 instances"
+  }
+}

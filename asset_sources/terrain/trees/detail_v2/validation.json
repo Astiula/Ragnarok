@@ -1,0 +1,163 @@
+{
+  "method": "Fresh isolated Blender repair of the accepted GLB. Preserved rooted LOD trunks and existing bark texels, replaced solid foliage with asymmetrical boughs, twigs and alpha-scissor needle sprays. All geometry is original to this repair or retained from the verified original trees.",
+  "original_source": "asset_sources/terrain/trees/.cx/completion.json",
+  "original_seal": "edd9e6569a11f9fa1b61bd578a135fd85f48ddbfec8d9b72f7cd6b7fc3fc1c84",
+  "verified_original_artifacts": 157,
+  "accepted_glb_sha256": "a5462ff1ffdc99a3f0bccc1f86ba39b0b402d14f2b978ec07b0bce712f2ebad4",
+  "candidate_glb_sha256": "3a6103f6198f85e5ce0bbf120202fb2d47d18b0331fa195644cf0094a67e68ea",
+  "geometry": {
+    "status": "passed",
+    "candidate_triangles": [
+      6728,
+      2070,
+      528
+    ],
+    "accepted_triangles": [
+      7370,
+      1998,
+      298
+    ],
+    "ceilings": [
+      24000,
+      6000,
+      600
+    ],
+    "lod_order": [
+      "TreeNear",
+      "TreeMid",
+      "TreeFar"
+    ],
+    "height_m": 3.6,
+    "near_width_m": 1.809,
+    "lod_ranges_m": [
+      8,
+      15
+    ],
+    "blender_reimport": "passed",
+    "production_glb_validator": "passed",
+    "rig_animation": "not applicable to static terrain"
+  },
+  "materials": {
+    "status": "passed",
+    "bark_size_px": [
+      1024,
+      1024
+    ],
+    "needle_atlas_size_px": [
+      2048,
+      2048
+    ],
+    "bark": "Retained identical decoded PBR texels and original grain; added branches share bark.",
+    "runtime": "Four shared VRAM-compressed mipmapped textures with normal-map import. glTF extraction uses these textures in the runtime scene. Embedded maps keep the archived Blender workflow and GLB self-contained.",
+    "details": "maps/provenance.json and logs/materials.log"
+  },
+  "comparison": {
+    "status": "passed",
+    "observations": "The crown has a distinct leader, clear lower trunk, layered asymmetric boughs and fine needle edges. The top silhouette is irregular and trunks remain grounded. The far crown reads thinner at the 15 m transition and has less contrast at strategic distance. Fine needle silhouettes retain some aliasing at distance.",
+    "previews": "previews/comparison_geometry.png, previews/comparison_forest.png, previews/comparison_battle.png"
+  },
+  "hardware_performance": {
+    "status": "pending",
+    "reason": "physical GPU unavailable in worker",
+    "test_plan": "On reference Radeon Vega 6, use host-benchmark.sh with an isolated Godot 4.5.1 project containing exact runtime.sha256 bytes, comparison/accepted.glb and comparison/tree_check.gd. Use the original accepted import options for the baseline. Verify settled viewport and battle SubViewport pixel dimensions at 1280 \u00d7 720 and 1920 \u00d7 1080. Collect three 120-frame samples after 60-frame warm-ups at cap 0 and 60, repeat in representative full release scenes, and record frame-time percentiles, draw calls, adapter, driver and memory pressure.",
+    "worker_diagnostic": {
+      "adapter": "Mesa llvmpipe LLVM 20.1.2",
+      "renderer": "OpenGL compatibility, Mesa 25.2.8",
+      "actual_pixels": [
+        960,
+        720
+      ],
+      "sample_frames": 10,
+      "warmup_frames": 4,
+      "cap": 0,
+      "vsync": "Disable requested; driver reported mode changes unsupported.",
+      "metrics": {
+        "candidate_fpp": {
+          "p50_ms": 115.348,
+          "p95_ms": 123.547,
+          "draw_calls": 125,
+          "triangles": 53836,
+          "process_texture_bytes": 52088406
+        },
+        "candidate_strategic": {
+          "p50_ms": 32.399,
+          "p95_ms": 35.047,
+          "draw_calls": 98,
+          "triangles": 12684,
+          "process_texture_bytes": 52088406
+        },
+        "accepted_fpp": {
+          "p50_ms": 107.152,
+          "p95_ms": 115.075,
+          "draw_calls": 300,
+          "triangles": 51602,
+          "process_texture_bytes": 52088406
+        },
+        "accepted_strategic": {
+          "p50_ms": 27.836,
+          "p95_ms": 30.105,
+          "draw_calls": 242,
+          "triangles": 7164,
+          "process_texture_bytes": 52088406
+        },
+        "candidate_battle_fpp": {
+          "p50_ms": 160.461,
+          "p95_ms": 173.33,
+          "draw_calls": 399,
+          "triangles": 138292,
+          "process_texture_bytes": 170866131
+        },
+        "candidate_battle_strategic": {
+          "p50_ms": 163.807,
+          "p95_ms": 198.743,
+          "draw_calls": 683,
+          "triangles": 170910,
+          "process_texture_bytes": 170866131
+        },
+        "accepted_battle_fpp": {
+          "p50_ms": 143.462,
+          "p95_ms": 155.544,
+          "draw_calls": 544,
+          "triangles": 141784,
+          "process_texture_bytes": 170866131
+        },
+        "accepted_battle_strategic": {
+          "p50_ms": 149.078,
+          "p95_ms": 172.215,
+          "draw_calls": 1030,
+          "triangles": 161338,
+          "process_texture_bytes": 170866131
+        }
+      },
+      "observations": "Some candidate views cost more on the software adapter despite fewer draw calls. Texture counters include both variants resident in the same process."
+    }
+  },
+  "previous_rocks_evidence": {
+    "review": "tmp/job.mQymaqJj/logs/rocks-evidence-review.md",
+    "verified": "Exact saved candidate, baseline, final script, all four host logs and 56 captures matched saved evidence and the published candidate.",
+    "actual_pixels_by_requested_mode": {
+      "1280x720": [
+        1152,
+        720
+      ],
+      "1920x1080": [
+        1564,
+        978
+      ]
+    },
+    "exact_resolution_release_validation": "pending"
+  },
+  "windows_export_and_size": {
+    "status": "pending final release",
+    "target_bytes": 12000000000,
+    "hard_limit_bytes": 14000000000
+  },
+  "godot": {
+    "status": "passed",
+    "version": "4.5.1",
+    "import": "isolated headless import passed; editor TCP listeners were blocked by sandbox",
+    "runtime": "Main scene smoke, all 24 tree cylinders raycast, integrated battle forest population, correct texture sizes/mips and missing-GLB fallback passed.",
+    "visual": "Xvfb X11 real rendering in OpenGL compatibility passed, including matched geometry, rendered LODs, first-person and strategic forest and game battle captures.",
+    "main_scene_warning": "Godot reported an ObjectDB exit warning during the timed smoke check."
+  }
+}

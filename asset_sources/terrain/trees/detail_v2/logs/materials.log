@@ -1,0 +1,9 @@
+basecolor identical decoded texels f244e5fa858b27a40c159f7c269f53a44e56eac361f4493e51c9faa7164daec7
+normal identical decoded texels 2972e522aea7ed47de180063012c95cfdd1d120bac9fdc46055727afd590db9f
+packed roughness identical decoded texels 28e0b8a2346addbdbd115313a881aab3a44f56103de4d5561ae6297b90ff908d
+alpha coverage 2048 0.223
+alpha coverage 1024 0.232
+alpha coverage 512 0.243
+alpha coverage 256 0.265
+alpha coverage 128 0.29
+alpha coverage 64 0.314
