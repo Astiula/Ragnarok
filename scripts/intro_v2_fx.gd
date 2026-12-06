@@ -118,18 +118,64 @@ static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3
     emit(group,"ArcSparks",b,Vector3(0.3,0.3,0.3),Color(0.7,0.9,1,1),50,0.09,Vector3(0,0.4,0),0.7)
     return group
 
+# GPU-rendered, bounded cloud sheet. No CPU particle simulation or external art.
+static func genesis_veil(parent: Node3D, label: String, hot: bool, pos: Vector3, size: Vector2, density: float, seed: float) -> void:
+    var node := MeshInstance3D.new()
+    node.name = label
+    var quad := QuadMesh.new()
+    quad.size = size
+    var mat := ShaderMaterial.new()
+    mat.shader = preload("res://scripts/shaders/intro_genesis.gdshader")
+    mat.set_shader_parameter("hot",hot)
+    mat.set_shader_parameter("density",density)
+    mat.set_shader_parameter("seed",seed)
+    node.mesh = quad
+    node.material_override = mat
+    node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(node)
+    node.position = pos
+
+static func genesis(world: Node3D, shot: int) -> void:
+    emit(world,"CosmicDust",Vector3(0,6,-18),Vector3(26,12,6),Color(0.65,0.83,1,0.8),240,0.11,Vector3(0.08,0.03,0),12.0)
+    if shot != 2:
+        var cold_x := -5.0 if shot==3 else 0.0
+        vortex(world,"IceVortex",Vector3(cold_x,1,-1),false)
+        genesis_veil(world,"IceVeil",false,Vector3(cold_x,2,-1.7),Vector2(15,10),0.32 if shot==0 else 0.84,1.7)
+        genesis_veil(world,"IceVeilFront",false,Vector3(cold_x,2,1.5),Vector2(12,9),0.19 if shot==0 else 0.48,9.3)
+    if shot >= 2:
+        var hot_x := 5.0 if shot==3 else 0.0
+        vortex(world,"FireVortex",Vector3(hot_x,1,-1),true)
+        genesis_veil(world,"FireVeil",true,Vector3(hot_x,2,-1.5),Vector2(14,11),0.86,3.2)
+        genesis_veil(world,"FireVeilFront",true,Vector3(hot_x,2,1.1),Vector2(12,9),0.55,11.8)
+    if shot==3:
+        genesis_veil(world,"CollisionSteam",false,Vector3(0,2,2.0),Vector2(8,7),0.0,17.0)
+        emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.8,0.35,0.9),200,0.13,Vector3(0,1.4,0),2.5)
+        bolt(world,"CollisionBolt",Vector3(-3,4,0),Vector3(3,1,0))
+        bolt(world,"CollisionBoltSecond",Vector3(-2.6,1,0.6),Vector3(2.4,4,0.6))
+
+static func genesis_sample(world: Node3D, shot: int, t: float) -> void:
+    for label in ["IceVeil","IceVeilFront","FireVeil","FireVeilFront","CollisionSteam"]:
+        var veil := world.get_node_or_null(label) as MeshInstance3D
+        if veil==null:
+            continue
+        var mat := veil.material_override as ShaderMaterial
+        mat.set_shader_parameter("phase",t)
+        if shot==3:
+            if label=="CollisionSteam":
+                mat.set_shader_parameter("density",smoothstep(0.32,0.95,t)*0.82)
+                veil.scale = Vector3.ONE*lerpf(0.6,1.4,t)
+            else:
+                var side := -1.0 if label.begins_with("Ice") else 1.0
+                veil.position.x = side*lerpf(5.0,0.5,t)
+                veil.scale = Vector3.ONE*lerpf(0.85,1.15,t)
+    var arc := world.get_node_or_null("CollisionBoltSecond") as Node3D
+    if arc!=null:
+        arc.visible = t>0.24 and sin(t*TAU*3.0+2.1)>0.88
+
 static func decorate(world: Node3D, page: int, shot: int) -> void:
     match page:
         0:
-            emit(world,"CosmicDust",Vector3(0,8,-20),Vector3(30,18,8),Color(0.65,0.83,1,0.75),300,0.13,Vector3(0.08,0.03,0),12.0)
-            emit(world,"Nebula",Vector3(0,6,-18),Vector3(20,8,7),Color(0.37,0.27,0.75,0.12),65,4.0,Vector3(0.06,0.02,0),12.0)
-            if shot!=2:
-                vortex(world,"IceVortex",Vector3(-5 if shot==3 else 0,1,-1),false)
-            if shot>=2:
-                vortex(world,"FireVortex",Vector3(5 if shot==3 else 0,1,-1),true)
-            if shot==3:
-                emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.8,0.35,0.9),200,0.13,Vector3(0,1.4,0),2.5)
-                bolt(world,"CollisionBolt",Vector3(-3,4,0),Vector3(3,1,0))
+            genesis(world,shot)
         1:
             var mist := vortex(world,"IceVortex",Vector3(0,1,2),false)
             if shot==3:
@@ -164,6 +210,8 @@ static func decorate(world: Node3D, page: int, shot: int) -> void:
                 emit(world,"BattleDust",Vector3(0,0.3,0),Vector3(18,0.3,12),Color(0.7,0.72,0.65,0.15),70,1.5,Vector3(0.55,0.04,0))
 
 static func sample(world: Node3D, page: int, shot: int, t: float) -> void:
+    if page==0:
+        genesis_sample(world,shot,t)
     for label in ["IceVortex","FireVortex"]:
         var node := world.get_node_or_null(label) as Node3D
         if node!=null:

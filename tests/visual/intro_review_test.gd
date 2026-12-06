@@ -43,6 +43,16 @@ func _run() -> void:
             if page==0:
                 assert(not intro.shot_root.has_node("Ice") and not intro.shot_root.has_node("Fire"))
                 assert(intro.shot_root.has_node("IceVortex") if shot!=2 else intro.shot_root.has_node("FireVortex"))
+                assert(intro.shot_root.has_node("IceVeil") == (shot!=2))
+                assert(intro.shot_root.has_node("FireVeil") == (shot>=2))
+                if shot==3:
+                    var steam := intro.shot_root.get_node("CollisionSteam") as MeshInstance3D
+                    var mat := steam.material_override as ShaderMaterial
+                    intro._seek_shot(3,0.1)
+                    var early := float(mat.get_shader_parameter("density"))
+                    intro._seek_shot(3,0.9)
+                    assert(float(mat.get_shader_parameter("density"))>early)
+                    assert(intro.shot_root.has_node("CollisionBoltSecond"))
             if page==1:
                 assert(intro.shot_root.has_node("Ymir"))
             if page==3 and shot==0:
