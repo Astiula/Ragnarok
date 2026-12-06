@@ -30,21 +30,23 @@ func _run() -> void:
             assert(is_instance_valid(intro.shot_root))
             assert(intro.camera.position.is_finite())
             assert(intro.camera.fov>20 and intro.camera.fov<=120.0)
+            assert(intro.modulate.a==1.0)
+            assert(intro.shot_root.find_children("*","CPUParticles3D",true,false).is_empty())
             if page==4:
                 assert(intro.shot_root.has_node("StoneSeat") and not intro.shot_root.has_node("Bench"))
                 var loki := intro.shot_root.get_node("SeatedLoki") as Node3D
                 assert(loki.position.y>=1.135 and loki.position.y<=1.481)
                 assert(intro.camera.position.z>loki.position.z)
+                assert((intro.shot_root.get_node("Portents") as Node3D).visible)
                 if shot==3:
                     intro._seek_shot(3,0.95)
-                    assert((intro.shot_root.get_node("Portents") as Node3D).visible)
-                assert(intro.shot_root.get_node("RockEnclosure").get_child_count()==6)
-                assert(intro.shot_root.get_node("ForestEnclosure").get_child_count()==18)
+                assert(intro.shot_root.get_node("RockEnclosure").get_child_count()==18)
+                assert(intro.shot_root.get_node("ForestEnclosure").get_child_count()==40)
             print("INTRO_SHOT ",Story.code(page,shot)," ready")
         if page==5:
             intro._seek_shot(3,0.0)
             assert(absf(intro.camera.fov-70.0)<0.01)
-            assert(absf(intro.camera.position.distance_to(Vector3(0,1,0))-15.0)<0.01)
+            assert(absf(intro.camera.position.distance_to(Vector3(0,1,0))-5.0)<0.01)
             intro.elapsed=20.0
             intro._update_camera()
             assert(absf(intro.camera.fov-120.0)<0.01)

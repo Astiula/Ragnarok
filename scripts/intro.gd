@@ -29,9 +29,18 @@ var sfx: AudioStreamPlayer
 var final_title: TextureRect
 var intro_sky: Sky
 var caption_backdrop: ColorRect
+const SHOT_CAPTIONS = [
+    ["Ginnungagap. W kosmicznej pustce wiruje lodowa mgła.", "Z Niflheimu napływają gęste kłęby lodowej mgły.", "Z Muspellheimu nadciąga płomienny wir.", "Wiry lodu i ognia przenikają się. Iskry i pioruny zwiastują narodziny życia."],
+    ["Z mgły i błyskawic wyłaniają się Ymir i jego żywicielka Audumla.", "Ymir staje na zamarzniętej ziemi.", "Pioruny rozświetlają lodową mgłę wokół olbrzyma i Audumli.", "Mgła opada, błyskawice cichną."],
+]
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     mouse_filter = Control.MOUSE_FILTER_STOP
+    var cover := ColorRect.new()
+    cover.color = Color.BLACK
+    add_child(cover)
+    cover.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    cover.mouse_filter = Control.MOUSE_FILTER_IGNORE
     var view := SubViewportContainer.new()
     add_child(view)
     view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -132,8 +141,8 @@ func _scene() -> void:
     stage.add_child(world_env)
     _update_camera()
     _sync_review()
-    modulate.a = 0.0
-    create_tween().tween_property(self,"modulate:a",1.0,0.45)
+    # Keep the entire intro opaque across cuts; never reveal the gameplay board.
+    modulate.a = 1.0
 
 func _load_shot(index: int) -> void:
     if shot_root != null and is_instance_valid(shot_root):
@@ -143,11 +152,12 @@ func _load_shot(index: int) -> void:
             shot_root.queue_free()
             shot_root = null
     active_shot = index
+    caption.text = SHOT_CAPTIONS[page][index] if page<2 else PAGES[page]
     if shot_root == null:
         shot_root = Story.build(stage,page,index)
         if page == 4:
             loki_set = shot_root
-            Factory.box(shot_root,Vector3(0,-0.35,0),Vector3(24,0.7,20),Color("#39463a"))
+            Factory.box(shot_root,Vector3(0,-0.35,0),Vector3(64,0.7,64),Color("#39463a"))
     scene_light.rotation_degrees = Vector3(-35,-35,0)
     scene_light.light_color = Color("#d7e4f2")
     scene_light.light_energy = 1.4
@@ -192,9 +202,9 @@ func _update_camera() -> void:
     final_title.visible = page==5 and index==3 and elapsed>=17.0
     final_title.modulate.a = clampf((elapsed-17.0)/1.2,0,1) if final_title.visible else 0.0
     var sky_mat := intro_sky.sky_material as ShaderMaterial
-    var daylight := clampf((elapsed-4.0)/15.0,0.0,1.0) if page==2 else (1.0 if page==3 else 0.0)
+    var daylight := clampf((elapsed-15.0)/5.0,0.0,1.0) if page==2 else (1.0 if page==3 and index!=0 else 0.0)
     sky_mat.set_shader_parameter("daylight",daylight)
-    sky_mat.set_shader_parameter("cosmic",1.0 if page==0 else 0.0)
+    sky_mat.set_shader_parameter("cosmic",1.0 if page==0 or (page==3 and index==0) else 0.0)
     sky_mat.set_shader_parameter("divine",1.0 if page==3 else 0.0)
     if page==2:
         scene_light.light_energy = lerpf(0.28,1.65,daylight)
@@ -203,10 +213,14 @@ func _update_camera() -> void:
         scene_environment.fog_light_color = Color("#222b47").lerp(Color("#a8c7d9"),daylight)
     if final_title.visible:
         (final_title.material as ShaderMaterial).set_shader_parameter("phase",elapsed-17.0)
-    if page == 0 and index == 3:
-        scene_environment.fog_density = lerpf(0.025,0.15,Story.fraction(page,index,elapsed))
-    elif page == 1 and index == 0:
-        scene_environment.fog_density = lerpf(0.075,0.025,Story.fraction(page,index,elapsed))
+    if page==0:
+        scene_environment.fog_density = 0.012
+    elif page==1:
+        scene_environment.fog_density = lerpf(0.085,0.018,Story.fraction(page,index,elapsed)) if index==3 else 0.060
+        if index!=3 or Story.fraction(page,index,elapsed)<0.35:
+            scene_light.light_energy = 1.1+1.6*maxf(0.0,sin(Story.fraction(page,index,elapsed)*TAU*3.0-0.2))
+    elif page==3 and index==0:
+        scene_environment.fog_density = 0.004
 
 func _process(delta: float) -> void:
     if review_mode and review_paused:

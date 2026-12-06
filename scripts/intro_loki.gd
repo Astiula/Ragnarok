@@ -37,15 +37,15 @@ static func build(stage: Node3D, prison_path: String) -> Node3D:
     set_root.add_child(beasts)
     var wolf := F.make_character("Fenris",1)
     beasts.add_child(wolf)
-    wolf.position = Vector3(-5.0,0,5.3)
+    wolf.position = Vector3(-7.3,0,5.5)
     wolf.scale = Vector3.ONE*2.15
     wolf.rotation.y = PI*0.85
     var serpent := F.make_character("Jormungandr",1)
     beasts.add_child(serpent)
-    serpent.position = Vector3(5.2,0,3.8)
+    serpent.position = Vector3(7.5,0,4.8)
     serpent.scale = Vector3.ONE*2.9
-    serpent.rotation.y = PI*0.8
-    beasts.hide()
+    # Procedural serpent head is at +Z, unlike the humanoid convention.
+    serpent.rotation.y = -0.25
     var rocks := Node3D.new()
     rocks.name = "RockEnclosure"
     set_root.add_child(rocks)
@@ -54,13 +54,15 @@ static func build(stage: Node3D, prison_path: String) -> Node3D:
     set_root.add_child(trees)
     var rock_scene := _load_scene(ROCK)
     var tree_scene := _load_scene(TREE)
-    var rocks_at: Array[Vector3] = [Vector3(-4.2,0,-1.7), Vector3(4.4,0,-2.0), Vector3(-3.9,0,2.7), Vector3(4.1,0,2.7), Vector3(-5.3,0,-4), Vector3(5.1,0,-4)]
+    var rocks_at: Array[Vector3] = [Vector3(-4.2,0,-1.7), Vector3(4.4,0,-2.0), Vector3(-4.4,0,-5.7), Vector3(4.6,0,-5.7), Vector3(-5.3,0,-4), Vector3(5.1,0,-4)]
     for i in range(rocks_at.size()):
         _terrain_prop(rocks, rock_scene, rocks_at[i], 1.2 + 0.12 * (i % 3), i * 1.1, false)
-    for i in range(18):
+    for i in range(12):
+        _terrain_prop(rocks,rock_scene,Vector3(float(i-6)*2.5,0,-9.0-float(i%2)*2.3),1.1,i*1.1,false)
+    for i in range(40):
         var side := -1.0 if i % 2 == 0 else 1.0
-        var row := floori(float(i) / 2.0)
-        var position := Vector3(side * (5.0 + 0.8 * (i % 3)), 0, -6.5 + float(row) * 1.35)
+        var row := floori(float(i) / 8.0)
+        var position := Vector3(side * (5.0 + 1.8 * float(i % 4)), 0, -15.0 + float(row) * 2.2)
         _terrain_prop(trees, tree_scene, position, 1.15 + 0.12 * (i % 4), i * 2.399963, true)
     var warm := OmniLight3D.new()
     warm.position = Vector3(-1.7, 2.0, 2.3)
@@ -194,20 +196,22 @@ static func _pose(root: Node3D, rise: float, spread: float, broken: float) -> vo
         (root.get_node("Boot"+suffix) as Node3D).position = ankle+Vector3(0,-0.015,-0.10)
         var shoulder := Vector3(side*0.36,0.65,0)
         var elbow := Vector3(side*lerpf(0.43,0.72,spread),lerpf(0.31,0.68,spread),-0.02)
-        var wrist := Vector3(side*lerpf(0.45,1.06,spread),lerpf(0.08,0.66,spread),-0.03)
+        var wrist := Vector3(side*lerpf(0.45,1.06,spread),lerpf(0.16,0.66,spread),-0.03)
         _segment(root,"Upper"+suffix,shoulder,elbow)
         _segment(root,"Fore"+suffix,elbow,wrist)
         (root.get_node("Hand"+suffix) as Node3D).position = wrist
         var cuff := root.get_node("Cuff"+suffix) as Node3D
         cuff.position = wrist.lerp(elbow,0.15)
         cuff.quaternion = Quaternion(Vector3.UP,(elbow-wrist).normalized())
-        var anchor_world := Vector3(-0.26-side*0.47,1.15,-0.45)
-        var anchor := root.to_local(anchor_world) if root.is_inside_tree() else Vector3(side*0.47,0.014,0.32)
+        var anchor_world := Vector3(-0.26-side*0.47,1.26,-0.45)
+        var anchor := root.to_local(anchor_world) if root.is_inside_tree() else Vector3(side*0.47,0.124,0.32)
         for i in range(8):
             var link := root.get_node("Link"+suffix+str(i)) as Node3D
             var f := float(i)/7.0
             var pos := cuff.position.lerp(anchor,f)
-            pos.y -= sin(f*PI)*0.08*(1.0-spread)
+            pos.y -= sin(f*PI)*0.02*(1.0-spread)
+            if broken<=0.0:
+                pos.y = maxf(pos.y,1.24-root.position.y)
             if broken>0.0:
                 pos += Vector3(side*broken*0.12,-broken*(0.2+0.55*f),-broken*0.14)
             link.position = pos
@@ -222,13 +226,13 @@ static func sample(world: Node3D, shot: int, t: float) -> void:
     _pose(root,rise,spread,broken)
     var head := root.get_node("Head") as Node3D
     head.rotation.x = lerpf(-0.20,0.03,t) if shot==2 else (-0.20 if shot<2 else 0.03)
-    (world.get_node("Portents") as Node3D).visible = shot==3 and t>=0.58
+    (world.get_node("Portents") as Node3D).visible = true
 
 static func frame_camera(camera: Camera3D, seconds: float) -> void:
     var starts: Array[float] = [0.0,4.0,8.0,12.0]
     var lengths: Array[float] = [4.0,4.0,4.0,8.0]
     var positions: Array[Vector3] = [Vector3(1.5,2.0,4.0),Vector3(0.9,1.55,2.0),Vector3(0.65,2.3,2.15),Vector3(-1.6,2.2,4.6)]
-    var ends: Array[Vector3] = [Vector3(1.2,1.85,3.5),Vector3(0.7,1.52,1.75),Vector3(0.5,2.25,1.9),Vector3(-2.8,3.4,12.0)]
+    var ends: Array[Vector3] = [Vector3(1.2,1.85,3.5),Vector3(0.7,1.52,1.75),Vector3(0.5,2.25,1.9),Vector3(-1.0,4.0,18.0)]
     var targets: Array[Vector3] = [Vector3(-0.26,1.65,0.45),Vector3(-0.26,1.24,0.45),Vector3(-0.26,2.15,0.45),Vector3(-0.26,1.95,0.8)]
     var index := 0
     for i in range(starts.size()):

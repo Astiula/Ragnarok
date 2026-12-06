@@ -13,8 +13,8 @@ const STARTS = [
 ]
 const LENGTHS = [20.0, 16.0, 20.0, 24.0, 20.0, 20.0]
 const NAMES = [
-    ["Otchłań", "Niflheim", "Muspellheim", "Zderzenie żywiołów"],
-    ["Zarys olbrzyma", "Ymir powstaje", "Twarz Ymira", "Ymir i Audhumla"],
+    ["Kosmiczna otchłań", "Lodowe kłęby Niflheimu", "Płomienny wir Muspellheimu", "Przenikanie wirów"],
+    ["Ymir i Audumla w mgle", "Ymir na ziemi", "Błyskawice w lodowej mgle", "Mgła ustępuje"],
     ["Trzej bracia", "Wyrastają góry", "Rzeki i życie", "Pierwszy świt"],
     ["Asgard ponad chmurami", "Przelot przez Bifrost", "Brama bogów", "Yggdrasill"],
     ["Loki na skale", "Kajdany i kamień", "Twarz Lokiego", "Zerwanie kajdan i potomstwo"],
@@ -29,26 +29,26 @@ const CUES = [
     ["horn", "rumble", "chain", "impact"],
 ]
 const CAM = [
-    [[Vector3(0,5,16),Vector3(0,4,12),Vector3(0,-2,-2),68.0],
-     [Vector3(-3.2,1.8,9),Vector3(-5.4,1.6,4),Vector3(-8,2,-3),58.0],
-     [Vector3(3.0,2.0,9),Vector3(5.2,2.2,4.0),Vector3(8,2,-3),62.0],
+    [[Vector3(0,3.8,16),Vector3(0,3,12),Vector3(0,1,-2),68.0],
+     [Vector3(-3.2,2.8,12),Vector3(-2,2.6,9),Vector3(0,2,-1),65.0],
+     [Vector3(3,3,12),Vector3(2,2.8,9),Vector3(0,2,-1),65.0],
      [Vector3(0,3.8,10),Vector3(0,3,7),Vector3(0,1.6,-1),64.0]],
     [[Vector3(0,2.4,13),Vector3(0,2.0,9),Vector3(0,3,0),58.0],
      [Vector3(3.0,1.3,9),Vector3(2.0,1.6,6),Vector3(0,4,0),58.0],
      [Vector3(0.55,5.15,3.4),Vector3(0.3,5.3,2.8),Vector3(0,5.45,0),36.0],
      [Vector3(9,4,14),Vector3(10,4.4,16),Vector3(2,2.8,0),63.0]],
-    [[Vector3(0,2.1,10),Vector3(0,2.4,8.5),Vector3(0,1.8,-2.5),62.0],
+    [[Vector3(0,2.6,16),Vector3(0,2.6,13),Vector3(0,1.6,-4),65.0],
      [Vector3(0,1.6,17),Vector3(0,2.4,15),Vector3(0,3.8,-7),70.0],
      [Vector3(-8,1.6,17),Vector3(1,1.9,12),Vector3(0,1.0,-8),70.0],
      [Vector3(2,1.8,20),Vector3(2,2.8,27),Vector3(0,1.5,-11),72.0]],
-    [[Vector3(32,16,42),Vector3(26,12,34),Vector3(0,5,-12),70.0],
+    [[Vector3(35,12,42),Vector3(30,9,38),Vector3(0,0,-12),70.0],
      [Vector3(0,2.5,32),Vector3(0,2.3,5),Vector3(0,3,-7),65.0],
      [Vector3(-2,1.9,6),Vector3(1.5,2.1,1.5),Vector3(0,2.7,-8),61.0],
      [Vector3(0,2,-15),Vector3(0,8,-11.8),Vector3(0,15,-27),76.0]],
     [],
     [[Vector3(-8,2.0,13),Vector3(-4,1.7,10),Vector3(-4,1.5,-1),60.0],
-     [Vector3(5,1.8,14),Vector3(3,2,10),Vector3(3,3,0),62.0],
-     [Vector3(1.0,2.0,13),Vector3(0.5,2.2,9),Vector3(0,2.5,-1),58.0],
+     [Vector3(1,2.4,17),Vector3(1,2.5,15),Vector3(1,2.4,-3),65.0],
+     [Vector3(0,2.4,17),Vector3(0,2.5,15),Vector3(0,2.4,-3),65.0],
      [Vector3(0,9,18),Vector3(0,10,20),Vector3(0,1,0),68.0]],
 ]
 const SKY = [Color("#111824"),Color("#536879"),Color("#849aa8"),Color("#a3b8cd"),Color("#101b20"),Color("#272c3e")]
@@ -79,7 +79,7 @@ static func frame_camera(camera: Camera3D, page: int, shot: int, elapsed: float)
     if page == 5 and shot == 3:
         var target := Vector3(0,1.0,0)
         var height := lerpf(1.6,8.0,t)
-        var distance := lerpf(15.0,40.0,t)
+        var distance := lerpf(5.0,40.0,t)
         camera.fov = lerpf(70.0,120.0,t)
         camera.position = Vector3(0,height,sqrt(distance*distance-pow(height-target.y,2)))
         camera.look_at(target)
@@ -112,14 +112,17 @@ static func _actor(parent: Node3D, label: String, team: int, pos: Vector3, facto
         for child in model.get_children():
             if child is MeshInstance3D:
                 child.hide()
+    _ground_actor(model,pos.y)
     return model
 
-static func _ground_actor(model: Node3D) -> void:
+static func _ground_actor(model: Node3D, surface: float = 0.0) -> void:
     # Compute actual lowest visible geometry in parent coordinates, not model origin.
     var lowest := INF
-    for child in model.find_children("*","MeshInstance3D",true,false):
+    var body := model.get_node_or_null("Body") as Node3D
+    var support := body if body!=null else model
+    for child in support.find_children("*","MeshInstance3D",true,false):
         var mesh := child as MeshInstance3D
-        if mesh.mesh == null or not mesh.is_visible_in_tree():
+        if mesh.mesh == null or not mesh.is_visible_in_tree() or "/Weapon/" in str(mesh.get_path()):
             continue
         var bounds := mesh.get_aabb()
         for i in range(8):
@@ -127,7 +130,7 @@ static func _ground_actor(model: Node3D) -> void:
             var p := model.get_parent_node_3d().to_local(mesh.to_global(corner))
             lowest = minf(lowest,p.y)
     if is_finite(lowest):
-        model.position.y -= lowest
+        model.position.y += surface-lowest
 
 static func _floor(parent: Node3D, color: Color, size: float = 36.0) -> void:
     F.box(parent,Vector3(0,-0.25,0),Vector3(size,0.5,size),color)
@@ -207,6 +210,7 @@ static func _cow(parent: Node3D, pos: Vector3) -> void:
             parent.add_child(model)
             model.position = pos
             model.rotation.y = PI - 0.55
+            _ground_actor(model,pos.y)
             return
     var cow := _group(parent,"AudhumlaPrototype",pos)
     cow.rotation.y = PI - 0.55
@@ -221,24 +225,25 @@ static func _cow(parent: Node3D, pos: Vector3) -> void:
         horn.rotation.z = -signf(x)*0.55
 
 static func _landscape(parent: Node3D, living: bool) -> void:
-    _floor(parent,Color("#516344") if living else Color("#605d59"),48.0)
+    _floor(parent,Color("#516344") if living else Color("#605d59"),180.0)
     var peaks := _group(parent,"Peaks")
-    for i in range(13):
-        var x := float(i-6)*2.8
+    for i in range(41):
+        var x := float(i-20)*3.3
         var height := 2.6 + float((i*5)%7)*0.45 + float(i%4)*1.3
-        _peak(peaks,Vector3(x,0,-7.0-float(i%3)*1.4),2.6,height,Color("#727b79"),i*0.51)
+        _peak(peaks,Vector3(x,0,-22.0-float(i%3)*4.0),4.4,height*2.0,Color("#727b79"),i*0.51)
         if i%3==0:
-            _peak(peaks,Vector3(x,0,-12),2.1,height+2.0,Color("#9ba7ac"),i*0.31)
+            _peak(peaks,Vector3(x,0,-33),4.0,height*2.5+2.0,Color("#9ba7ac"),i*0.31)
     if living:
         var river := _group(parent,"River")
-        for i in range(12):
-            var z := float(i)*1.9-10.0
+        for i in range(22):
+            var z := float(i)*1.9-21.0
             var tile := F.box(river,Vector3(sin(z*0.27)*3,0.035,z),Vector3(3.6,0.045,2.15),Color("#558da8"))
             tile.rotation.y = cos(z*0.27)*0.35
         var tree := L._load_scene(L.TREE)
-        for i in range(14):
+        for i in range(64):
             var side := -1.0 if i%2==0 else 1.0
-            L._terrain_prop(parent,tree,Vector3(side*(4.5+float(i%4)*1.8),0,-7+float(i)*1.2),0.68+float(i%3)*0.17,i*2.39,true)
+            var row := floorf(float(i)/8.0)
+            L._terrain_prop(parent,tree,Vector3(side*(6.5+float(i%8)*3.1),0,-19+row*4.7),0.68+float(i%3)*0.17,i*2.39,true)
 
 static func _hall(parent: Node3D, pos: Vector3, size: Vector3) -> void:
     var hall := _group(parent,"Hall",pos)
@@ -277,8 +282,19 @@ static func _hall(parent: Node3D, pos: Vector3, size: Vector3) -> void:
         F.cylinder(hall,Vector3(side*size.x*0.39,size.y*0.5,size.z*0.56),0.19,size.y,Color("#e2cd9e"))
 
 static func _asgard(parent: Node3D, shot: int) -> void:
-    _floor(parent,Color("#777973"),64.0)
-    F.box(parent,Vector3(0,0.25,-12),Vector3(40,0.5,34),Color("#918c79"))
+    if shot==0:
+        var island := CylinderMesh.new()
+        island.top_radius = 27.0
+        island.bottom_radius = 3.0
+        island.height = 15.0
+        island.radial_segments = 16
+        var land := F.part(parent,island,Vector3(0,-7.5,-12),Color("#37433a"))
+        land.scale.z = 0.82
+        var lawn := F.cylinder(parent,Vector3(0,0.05,-12),27.0,0.2,Color("#5a8247"))
+        lawn.scale.z = 0.82
+    else:
+        _floor(parent,Color("#617953"),64.0)
+    F.box(parent,Vector3(0,0.25,-12),Vector3(35,0.5,34),Color("#918c79"))
     for i in range(24):
         var side := -1.0 if i%2==0 else 1.0
         var row := floori(float(i)/6.0)
@@ -293,27 +309,37 @@ static func _asgard(parent: Node3D, shot: int) -> void:
             F.cylinder(parent,Vector3(side*2.05,0.75,float(i)*3.0-1),0.14,1.5,Color("#bcaa87"))
     if shot == 2:
         for i in range(4):
-            _actor(parent,"Einheriar",0,Vector3(-3.1 if i%2==0 else 3.1,0.2,-2.0-float(i)*1.5),0.75,PI)
+            _actor(parent,"Einheriar",0,Vector3(-1.35 if i%2==0 else 1.35,0.5,-1.0-floorf(float(i)/2.0)*2.5),0.75,PI)
     if shot == 3:
         var tree := _group(parent,"WorldTree",Vector3(0,0,-27))
-        F.cylinder(tree,Vector3(0,10.5,0),1.65,21.0,Color("#554936"))
-        for i in range(14):
-            var a := float(i)*TAU/14.0
-            var start := Vector3(0,9.0+float(i%4)*2.1,0)
-            var tip := Vector3(cos(a)*8.5,20.0+float(i%3)*2.1,sin(a)*8.5)
-            L._limb(tree,start,tip,0.54,Color("#554936"))
+        var bark := Color("#554936")
+        F.sphere(tree,Vector3(0,6.0,0),Vector3(5.0,13.0,5.2),bark)
+        F.cylinder(tree,Vector3(0,11,0),2.1,12.0,bark)
+        for i in range(18):
+            var a := float(i)*TAU/18.0
+            var start := Vector3(0,8.0+float(i%4)*1.2,0)
+            var bend := Vector3(cos(a+0.28)*4.0,14.0+float(i%3)*1.1,sin(a+0.28)*4.0)
+            var tip := Vector3(cos(a)*9.0,20.0+float(i%4)*1.4,sin(a)*9.0)
+            L._limb(tree,start,bend,0.75,bark)
+            L._limb(tree,bend,tip,0.48,bark)
             for j in range(4):
-                var direction := a+(float(j)-1.5)*0.42
-                var end := tip+Vector3(cos(direction)*3.2,2.4+float(j%2)*1.4,sin(direction)*3.2)
-                L._limb(tree,tip,end,0.18,Color("#554936"))
-                F.sphere(tree,end,Vector3(4.5,2.8,4.5),Color("#4e704c"))
+                var direction := a+(float(j)-1.5)*0.48
+                var mid := tip+Vector3(cos(direction+0.3)*1.8,1.8,sin(direction+0.3)*1.8)
+                var end := tip+Vector3(cos(direction)*4.2,3.0+float(j%2)*2.1,sin(direction)*4.2)
+                L._limb(tree,tip,mid,0.23,bark)
+                L._limb(tree,mid,end,0.15,bark)
+                var leaf := SphereMesh.new()
+                leaf.radial_segments = 12
+                leaf.rings = 6
+                var crown := F.part(tree,leaf,end,Color("#436b44"))
+                crown.scale = Vector3(4.2,2.3,4.2)
 
 static func _army(parent: Node3D, team: int, side: float, count: int, frontal: bool = false) -> void:
     var army := _group(parent,"Gods" if team==0 else "Giants")
     for i in range(count):
         var x := side*(3.0+float(i%3)*1.5)
         var z := (floorf(float(i)/3.0)-1.0)*2.2
-        _actor(army,"Einheriar" if team==0 else "Lodowy gigant",team,Vector3(x,0,z),0.74 if team==0 else 0.9, PI if frontal else -side*PI*0.5)
+        _actor(army,"Einheriar" if team==0 else "Lodowy gigant",team,Vector3(x,0,z),0.74 if team==0 else 0.9, PI if frontal else side*PI*0.5)
     var banner := _group(army,"Banner",Vector3(side*3.1,0,-2))
     F.cylinder(banner,Vector3(0,1.9,0),0.04,3.8,Color("#5a4637"))
     F.box(banner,Vector3(0.47,3.18,0),Vector3(0.95,0.9,0.05),Color("#374f72") if team==0 else Color("#813c30"))
@@ -326,34 +352,21 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
     var world := _group(stage,"Shot_" + code(page,shot))
     match page:
         0:
-            if shot == 0:
-                for i in range(18):
-                    var a := float(i)*TAU/18.0
-                    _peak(world,Vector3(cos(a)*10,-5,sin(a)*10),2.7,2.2+float(i%5)*1.1,Color("#29343d"),a)
-                _steam(world,14,6)
-            elif shot == 1:
-                _element(world,true,Vector3(-8,0,-2))
-            elif shot == 2:
-                _element(world,false,Vector3(8,0,-2))
-            else:
-                _element(world,true,Vector3(-6,0,-2))
-                _element(world,false,Vector3(6,0,-2))
-                _steam(world,16,3.5)
+            # No foreground geometry: only the cosmic sky and layered GPU vortices.
+            pass
         1:
             _floor(world,Color("#9db2be"))
             for i in range(8):
                 _peak(world,Vector3(float(i-4)*3.5,0,-6),2.2,3.5+float(i%4),Color("#8ab6ca"),i*0.9)
             var ymir := _actor(world,"Ymir",1,Vector3.ZERO,1.55,PI,"Ymir")
             _ground_actor(ymir)
-            if shot < 2:
-                _steam(world,12,4)
-            if shot == 3:
-                _cow(world,Vector3(4,0,1.3))
+            _cow(world,Vector3(4,0,1.3))
         2:
             if shot == 0:
                 _floor(world,Color("#66696b"))
-                var giant := _actor(world,"Ymir",1,Vector3(-3.8,1.1,-3.8),2.2,PI,"ProneYmir")
+                var giant := _actor(world,"Ymir",1,Vector3(-3.8,0,-4.8),3.0,PI,"ProneYmir")
                 giant.rotation.z = -PI*0.5
+                _ground_actor(giant)
                 _actor(world,"Odin",0,Vector3(-2,0,1),1.0,PI)
                 _actor(world,"Wili",0,Vector3(0,0,1),1.0,PI)
                 _actor(world,"We",0,Vector3(2,0,1),1.0,PI)
@@ -373,15 +386,15 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
                     _actor(world,"Thor",0,Vector3(-4.3,0,-2.2),1.15,PI)
                 1:
                     F.box(world,Vector3(3,0.018,-2),Vector3(32,0.034,29),Color("#8fb5cc"))
-                    _actor(world,"Thrym",1,Vector3(3,0,-1),1.8,PI)
+                    _actor(world,"Thrym",1,Vector3(6.6,0.035,-0.5),1.8,PI)
                     for i in range(6):
-                        _actor(world,"Lodowy gigant",1,Vector3(float(i%3)*3.0-1.0,0,-4.5-floorf(float(i)/3.0)*3.2),1.05,PI)
+                        _actor(world,"Lodowy gigant",1,Vector3(float(i%3)*3.2-5.0,0.035,-2.5-floorf(float(i)/3.0)*3.5),1.05,PI)
                     for i in range(12):
                         _peak(world,Vector3(float(i%6-3)*4.0,0,-9.0-floorf(float(i)/6.0)*5.0),2.3,4.5+float(i%4),Color("#7faecc"),i*0.8)
                 2:
-                    _actor(world,"Surtur",1,Vector3(0,0,-1),1.8,PI)
+                    _actor(world,"Surtur",1,Vector3(-6.3,0,-1),1.8,PI)
                     for i in range(6):
-                        _actor(world,"Plomienny gigant",1,Vector3(float(i%3-1)*3.5,0,-4.5-floorf(float(i)/3.0)*3.2),1.0,PI,"FlameGiant%d"%i)
+                        _actor(world,"Plomienny gigant",1,Vector3(float(i%3)*3.3-0.8,0,-2.5-floorf(float(i)/3.0)*3.5),1.0,PI,"FlameGiant%d"%i)
                     for i in range(9):
                         _glow(world,Vector3(sin(float(i)*0.85)*6,0.06,float(i)*2.0-9),Vector3(2.8,0.13,1.6),Color("#f4792d"))
                     for i in range(8):
@@ -394,22 +407,18 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
                     var tree_scene := L._load_scene(L.TREE)
                     for i in range(16):
                         L._terrain_prop(world,tree_scene,Vector3(float(i%8-4)*9.0,0,-22.0-floorf(float(i)/8.0)*12.0),1.4,i*2.39,true)
-                    for i in range(12):
-                        _peak(world,Vector3(float(i-6)*11.0,0,-50.0-float(i%3)*8.0),9.0,12.0+float(i%5)*3.0,Color("#5c6269"),i*0.8)
-                    _actor(world,"Odin",0,Vector3(-2.2,0,0),1.10,PI*0.5,"OdinLeader")
-                    _actor(world,"Surtur",1,Vector3(3.2,0,0),1.25,-PI*0.5,"SurturLeader")
+                    for i in range(35):
+                        _peak(world,Vector3(float(i-17)*9.0,0,-52.0-float(i%3)*8.0),10.0,12.0+float(i%5)*3.0,Color("#5c6269"),i*0.8)
+                    _actor(world,"Odin",0,Vector3(-2.2,0,0),1.10,-PI*0.5,"OdinLeader")
+                    _actor(world,"Surtur",1,Vector3(3.2,0,0),1.25,PI*0.5,"SurturLeader")
     VFX.decorate(world,page,shot)
     return world
 
 static func sample(world: Node3D, page: int, shot: int, elapsed: float) -> void:
     var t := fraction(page,shot,elapsed)
-    if page == 0 and (shot==1 or shot==2):
-        var element := world.get_node("Ice" if shot==1 else "Fire") as Node3D
-        element.scale = Vector3.ONE*lerpf(0.72,1.0,t)
-    elif page == 0 and shot == 3:
-        (world.get_node("Ice") as Node3D).position.x = lerpf(-6,-2.1,t)
-        (world.get_node("Fire") as Node3D).position.x = lerpf(6,2.1,t)
-        (world.get_node("Steam") as Node3D).scale = Vector3.ONE*lerpf(0.3,2.8,t)
+    VFX.sample(world,page,shot,t)
+    if page == 0:
+        pass
     elif page == 1:
         var ymir := world.get_node("Ymir") as Node3D
         # Feet stay grounded; the reveal is produced by camera and mist.
@@ -419,8 +428,11 @@ static func sample(world: Node3D, page: int, shot: int, elapsed: float) -> void:
             ymir.rotation.y = PI + lerpf(-0.13,0.13,t)
     elif page == 2 and shot == 1:
         (world.get_node("Peaks") as Node3D).scale.y = lerpf(0.12,1.0,t)
-    elif page == 2 and shot == 2:
-        (world.get_node("River") as Node3D).scale.z = lerpf(0.15,1.0,t)
+    elif page == 2 and (shot==2 or shot==3):
+        var river := world.get_node("River") as Node3D
+        var progress := lerpf(0.0,0.60,t) if shot==2 else lerpf(0.60,1.0,t)
+        for i in range(river.get_child_count()):
+            (river.get_child(i) as Node3D).visible = float(i)/float(river.get_child_count())<=progress
     elif page == 4:
         L.sample(world,shot,t)
     elif page == 5 and shot == 3:
