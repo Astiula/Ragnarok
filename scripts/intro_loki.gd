@@ -127,7 +127,7 @@ static func _seated_loki() -> Node3D:
     F.sphere(head, Vector3(0, 0.14, 0.045), Vector3(0.47, 0.34, 0.44), hair)
     F.sphere(head, Vector3(0, -0.01, 0.14), Vector3(0.43, 0.48, 0.19), hair)
     for side in [-1.0, 1.0]:
-        var x := side * 0.095
+        var x: float = float(side) * 0.095
         F.sphere(head, Vector3(x, 0.045, -0.185), Vector3(0.075, 0.035, 0.025), Color("#ded5c7"))
         F.sphere(head, Vector3(x, 0.045, -0.201), Vector3(0.028, 0.028, 0.015), Color("#526965"))
         F.box(head, Vector3(x, 0.092, -0.191), Vector3(0.10, 0.022, 0.028), hair)
