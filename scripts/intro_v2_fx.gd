@@ -166,7 +166,10 @@ static func bolt_geometry(parent: Node3D, a: Vector3, b: Vector3, right: Vector3
     mat.albedo_color = Color(0.81,0.93,1.0)
     mat.emission_enabled = true
     mat.emission = Color(0.63,0.82,1.0)
-    mat.emission_energy_multiplier = 3.8
+    mat.emission_energy_multiplier = 1.8
+    # The same exact segments drive the opaque core and its fog emission.
+    var inverse := Transform3D(Basis(right,(b-a).normalized(),normal),(a+b)*0.5).affine_inverse()
+    var bounds := Vector3.ZERO
     for variant in range(2):
         var group := Node3D.new()
         group.name = "Variant%d"%variant
@@ -178,8 +181,15 @@ static func bolt_geometry(parent: Node3D, a: Vector3, b: Vector3, right: Vector3
             var u := float(i)/13.0
             points.append(a.lerp(b,u)+sin(u*PI)*length*(right*rng.randf_range(-0.15,0.15)+normal*rng.randf_range(-0.07,0.07)))
         points.append(b)
+        var starts := PackedVector4Array()
+        var ends := PackedVector4Array()
+        var radius := clampf(length*0.036,0.023,0.24)
         for i in range(points.size()-1):
             channel_segment(surface,points[i],points[i+1],clampf(length*0.0024,0.003,0.014))
+            var from := inverse*points[i]
+            var to := inverse*points[i+1]
+            starts.append(Vector4(from.x,from.y,from.z,radius))
+            ends.append(Vector4(to.x,to.y,to.z,1.0))
         for i in [3,6,9]:
             var origin := points[i]
             var side := -1.0 if i%2==0 else 1.0
@@ -187,12 +197,30 @@ static func bolt_geometry(parent: Node3D, a: Vector3, b: Vector3, right: Vector3
             var mid := origin.lerp(end,0.47)+right*length*rng.randf_range(-0.035,0.035)
             channel_segment(surface,origin,mid,clampf(length*0.0014,0.002,0.008))
             channel_segment(surface,mid,end,clampf(length*0.0008,0.001,0.005))
+            var local_origin := inverse*origin
+            var local_mid := inverse*mid
+            var local_end := inverse*end
+            starts.append(Vector4(local_origin.x,local_origin.y,local_origin.z,radius*0.72))
+            ends.append(Vector4(local_mid.x,local_mid.y,local_mid.z,0.56))
+            starts.append(Vector4(local_mid.x,local_mid.y,local_mid.z,radius*0.52))
+            ends.append(Vector4(local_end.x,local_end.y,local_end.z,0.30))
+        # 13 primary segments and six branch segments; one bounded fog box per bolt.
+        assert(starts.size()==19 and ends.size()==19)
+        for i in range(starts.size()):
+            var start: Vector4 = starts[i]
+            var finish: Vector4 = ends[i]
+            var padding := Vector3.ONE*(start.w*2.7)
+            var extent := Vector3(absf(start.x),absf(start.y),absf(start.z)).max(Vector3(absf(finish.x),absf(finish.y),absf(finish.z)))+padding
+            bounds = bounds.max(extent)
+        group.set_meta("channel_starts",starts)
+        group.set_meta("channel_ends",ends)
         var channel := MeshInstance3D.new()
         channel.mesh = surface.commit()
         channel.material_override = mat
         channel.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
         group.add_child(channel)
         group.visible = variant==0
+    parent.set_meta("volume_size",bounds*2.0)
 
 static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3D:
     var group := Node3D.new()
@@ -223,10 +251,13 @@ static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3
         bolt_geometry(channels,a,b,right,normal,absi(label.hash()))
         var halo := FogVolume.new()
         halo.name = "LightningVolume"
-        halo.shape = RenderingServer.FOG_VOLUME_SHAPE_ELLIPSOID
-        halo.size = Vector3(a.distance_to(b)*0.44,a.distance_to(b)*1.08,a.distance_to(b)*0.28)
+        halo.shape = RenderingServer.FOG_VOLUME_SHAPE_BOX
+        halo.size = channels.get_meta("volume_size")
         var halo_mat := ShaderMaterial.new()
-        halo_mat.shader = load("res://scripts/shaders/intro_lightning_volume.gdshader") as Shader
+        halo_mat.shader = preload("res://scripts/shaders/intro_lightning_volume.gdshader")
+        halo_mat.set_shader_parameter("segment_starts",channels.get_child(0).get_meta("channel_starts"))
+        halo_mat.set_shader_parameter("segment_ends",channels.get_child(0).get_meta("channel_ends"))
+        halo.set_meta("active_variant",0)
         halo.material = halo_mat
         group.add_child(halo)
         halo.transform = Transform3D(Basis(right,direction,normal),(a+b)*0.5)
@@ -243,15 +274,20 @@ static func sample_bolt(arc: Node3D, seconds: float, visible_now: bool) -> void:
     mat.set_shader_parameter("pulse",0.85+0.15*sin(seconds*37.0))
     var halo := arc.get_node_or_null("LightningVolume") as FogVolume
     if halo!=null:
-        var pulse := (0.78+0.22*sin(seconds*39.0)) if visible_now else 0.0
+        var pulse := (0.85+0.15*sin(seconds*39.0)) if visible_now else 0.0
         var halo_mat := halo.material as ShaderMaterial
         halo_mat.set_shader_parameter("pulse",pulse)
         halo_mat.set_shader_parameter("phase",seconds)
         var lamp := arc.get_node("LightningLight") as OmniLight3D
         lamp.light_energy = pulse*clampf(halo.size.y*0.28,0.2,2.4)
-        lamp.light_volumetric_fog_energy = 0.25
+        lamp.light_volumetric_fog_energy = 0.55
         var geometry := arc.get_node("BoltGeometry") as Node3D
         var variant := int(floor(seconds*19.0))%2
+        if int(halo.get_meta("active_variant",0))!=variant:
+            var selected := geometry.get_child(variant)
+            halo_mat.set_shader_parameter("segment_starts",selected.get_meta("channel_starts"))
+            halo_mat.set_shader_parameter("segment_ends",selected.get_meta("channel_ends"))
+            halo.set_meta("active_variant",variant)
         for i in range(geometry.get_child_count()):
             (geometry.get_child(i) as Node3D).visible = i==variant
 

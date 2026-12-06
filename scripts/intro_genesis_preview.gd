@@ -10,7 +10,10 @@ func _ready() -> void:
     var capture_dir := OS.get_environment("RAGNAROK_CAPTURE_DIR")
     if OS.get_environment("RAGNAROK_PLAY_INTRO")!="1" or not capture_dir.is_empty():
         intro._toggle_review()
-        intro._seek_shot(0,0.0)
+        if OS.get_environment("RAGNAROK_LIGHTNING_PREVIEW")=="1":
+            intro._seek_shot(3,0.75)
+        else:
+            intro._seek_shot(0,0.0)
     print("INTRO_RENDERER ",RenderingServer.get_current_rendering_method()," ",RenderingServer.get_video_adapter_name())
     if not capture_dir.is_empty():
         call_deferred("_capture",intro,capture_dir)
@@ -33,6 +36,8 @@ func _capture(intro, output: String) -> void:
     var shots := [[0,0,"1A"],[0,1,"1B"],[0,2,"1C"],[0,3,"1D-lightning"],[1,2,"2C-birth"],[2,2,"3C-water-rain"],[2,3,"3D-forest"],[3,0,"4A-Asgard-abyss"],[3,1,"4B-Bifrost"],[3,3,"4D-Yggdrasill"],[4,0,"5A-forest"],[4,3,"5D-storm"],[5,1,"6B-frost"],[5,2,"6C-fire"],[5,3,"6D-battle-rain"]]
     var selection := OS.get_environment("RAGNAROK_CAPTURE_SET")
     for entry in shots:
+        if selection=="lightning" and str(entry[2]) not in ["1D-lightning","2C-birth","5D-storm","6D-battle-rain"]:
+            continue
         if selection=="genesis" and int(entry[0])!=0:
             continue
         if selection=="genesis_trees" and int(entry[0])!=0 and str(entry[2]) not in ["3D-forest","4D-Yggdrasill","5A-forest"]:

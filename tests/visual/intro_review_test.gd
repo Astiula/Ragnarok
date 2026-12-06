@@ -75,6 +75,11 @@ func _run() -> void:
                     if Story.VFX.volumetric():
                         assert(intro.shot_root.has_node("CollisionBolt/BoltGeometry"))
                         assert(intro.shot_root.has_node("CollisionBolt/LightningVolume"))
+                        var bolt_volume := intro.shot_root.get_node("CollisionBolt/LightningVolume") as FogVolume
+                        assert(bolt_volume.shape==RenderingServer.FOG_VOLUME_SHAPE_BOX)
+                        var lightning_mat := bolt_volume.material as ShaderMaterial
+                        assert(lightning_mat.get_shader_parameter("segment_starts").size()==19)
+                        assert(lightning_mat.get_shader_parameter("segment_ends").size()==19)
             if page==2 and shot>=2:
                 var river := intro.shot_root.get_node("River")
                 assert(river.get_child_count()==22)
