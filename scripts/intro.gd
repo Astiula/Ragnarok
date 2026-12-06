@@ -4,7 +4,6 @@ const HEADINGS = ["GINNUNGAGAP","NARODZINY YMIRA","STWORZENIE ŚWIATA","ASGARD",
 const LOKI_PRISON := "res://assets/packs/default/landmarks/loki_prison/loki_prison.tscn"
 const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
 const Factory = preload("res://scripts/character_factory.gd")
-const FX = preload("res://scripts/cinematic_fx.gd")
 const LokiScene = preload("res://scripts/intro_loki.gd")
 const Story = preload("res://scripts/intro_story.gd")
 const Sound = preload("res://scripts/intro_sound.gd")
@@ -16,8 +15,6 @@ var stage: Node3D
 var camera: Camera3D
 var caption: Label
 var heading: Label
-var actors: Array[Node3D] = []
-var sparks: Array[Node3D] = []
 var review_mode := false
 var review_paused := false
 var review_controls: HBoxContainer

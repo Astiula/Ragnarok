@@ -34,3 +34,5 @@ Test: godot --headless --path . --script res://tests/visual/intro_review_test.gd
 Rzeczywiste 24 kadry + 2 dodatkowe przebitki:
 INTRO_PREVIEWS=/absolutna/sciezka/podglady godot --path . --rendering-method gl_compatibility --audio-driver Dummy --script res://tests/visual/capture_intro_review.gd
 Skrypty testowe dodano, lecz nie uruchomiono silnika w środowisku autora. Przeprowadzić import i test w odizolowanym checkout, poza aktywną ciężką produkcją. Późniejsze scalenie z aktualnym main oraz gałęzią VFX/graphics wymaga zachowania nowszych zasobów i uzgodnienia konfliktów. 
+
+Dodatkowo w prototypie siedzącego Lokiego umieszczono wizualny łańcuch między nadgarstkami; w przebitce 6C zastępują go rozdzielane grupy ogniw. W finale dowódcy również przesuwają się ku środkowi. Nadal wymagane jest wizualne dopasowanie i animacja fizyczna docelowych modeli.

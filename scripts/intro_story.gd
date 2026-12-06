@@ -143,7 +143,7 @@ static func _element(parent: Node3D, ice: bool, pos: Vector3) -> Node3D:
     var cluster := _group(parent, "Ice" if ice else "Fire", pos)
     for i in range(9):
         var x := float(i % 3 - 1) * 2.1
-        var z := float(i / 3) * -2.0
+        var z := floorf(float(i) / 3.0) * -2.0
         var h := 2.4 + float((i * 7) % 5) * 0.95
         var color := Color("#6aadc8") if ice else Color("#392c30")
         var p := _peak(cluster, Vector3(x,0,z), 1.4, h, color, float(i)*0.7)
@@ -204,7 +204,7 @@ static func _landscape(parent: Node3D, living: bool) -> void:
     var peaks := _group(parent,"Peaks")
     for i in range(13):
         var x := float(i-6)*2.8
-        var height := 2.6 + float((i*7)%7) + float(i%4)*1.3
+        var height := 2.6 + float((i*5)%7)*0.45 + float(i%4)*1.3
         _peak(peaks,Vector3(x,0,-7.0-float(i%3)*1.4),2.6,height,Color("#727b79"),i*0.51)
         if i%3==0:
             _peak(peaks,Vector3(x,0,-12),2.1,height+2.0,Color("#9ba7ac"),i*0.31)
@@ -263,7 +263,7 @@ static func _army(parent: Node3D, team: int, side: float, count: int) -> void:
     var army := _group(parent,"Gods" if team==0 else "Giants")
     for i in range(count):
         var x := side*(3.0+float(i%3)*1.5)
-        var z := (float(i/3)-1.0)*2.2
+        var z := (floorf(float(i)/3.0)-1.0)*2.2
         _actor(army,"Einheriar" if team==0 else "Lodowy gigant",team,Vector3(x,0,z),0.74 if team==0 else 0.9, -side*PI*0.5)
     var banner := _group(army,"Banner",Vector3(side*3.1,0,-2))
     F.cylinder(banner,Vector3(0,1.9,0),0.04,3.8,Color("#5a4637"))
@@ -334,6 +334,7 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
                     cutaway.add_child(loki)
                     loki.position = Vector3(0,0.94,0.78)
                     loki.rotation.y = PI
+                    (loki.get_node("WristChain") as Node3D).hide()
                     F.box(cutaway,Vector3(0,0.86,0.78),Vector3(1.7,0.15,0.6),Color("#4b392b"))
                     var metal := Color("#79818a")
                     for side in [-1.0,1.0]:
@@ -348,8 +349,8 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
                 3:
                     _army(world,0,-1.0,8)
                     _army(world,1,1.0,8)
-                    _actor(world,"Odin",0,Vector3(-2.2,0,0),1.10,PI*0.5)
-                    _actor(world,"Surtur",1,Vector3(3.2,0,0),1.25,-PI*0.5)
+                    _actor(world,"Odin",0,Vector3(-2.2,0,0),1.10,PI*0.5,"OdinLeader")
+                    _actor(world,"Surtur",1,Vector3(3.2,0,0),1.25,-PI*0.5,"SurturLeader")
     return world
 
 static func sample(world: Node3D, page: int, shot: int, elapsed: float) -> void:
@@ -381,3 +382,5 @@ static func sample(world: Node3D, page: int, shot: int, elapsed: float) -> void:
     elif page == 5 and shot == 3:
         (world.get_node("Gods") as Node3D).position.x = t*1.4
         (world.get_node("Giants") as Node3D).position.x = -t*1.4
+        (world.get_node("OdinLeader") as Node3D).position.x = lerpf(-2.2,-0.75,t)
+        (world.get_node("SurturLeader") as Node3D).position.x = lerpf(3.2,0.75,t)

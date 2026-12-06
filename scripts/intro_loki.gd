@@ -155,6 +155,16 @@ static func _seated_loki() -> Node3D:
     F.sphere(head, Vector3(0, -0.005, -0.21), Vector3(0.075, 0.105, 0.085), skin)
     F.box(head, Vector3(0, -0.078, -0.182), Vector3(0.105, 0.016, 0.023), Color("#754c42"))
     F.box(root, Vector3(0, 0.36, 0.245), Vector3(0.69, 0.68, 0.065), Color("#24232c"))
+    # Intro-only visual links between the two cuffs; no physics or gameplay changes.
+    var wrist_chain := Node3D.new()
+    wrist_chain.name = "WristChain"
+    root.add_child(wrist_chain)
+    for i in range(7):
+        var ring := TorusMesh.new()
+        ring.inner_radius = 0.024
+        ring.outer_radius = 0.046
+        var piece := F.part(wrist_chain, ring, Vector3(-0.19 + i * 0.063, 0.085 - sin(float(i) * PI / 6.0) * 0.055, -0.455), Color("#737a80"), 0.75)
+        piece.rotation.z = PI / 2.0 if i % 2 == 0 else 0.0
     return root
 
 static func frame_camera(camera: Camera3D, seconds: float) -> void:
