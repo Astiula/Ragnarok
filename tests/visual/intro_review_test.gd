@@ -6,13 +6,20 @@ func _initialize() -> void:
     call_deferred("_run")
 
 func _run() -> void:
+    assert(Intro.SHOT_CAPTIONS.size()==6)
+    var seen := {}
     var total := 0.0
     for page in range(6):
         assert(Story.STARTS[page].size()==4 and Story.STARTS[page][0]==0.0)
+        assert(Intro.SHOT_CAPTIONS[page].size()==4)
         for shot in range(4):
             assert(Story.shot_end(page,shot)>Story.STARTS[page][shot])
+            var line: String = Intro.SHOT_CAPTIONS[page][shot]
+            assert(not line.strip_edges().is_empty() and line.length()<=110)
+            assert(not seen.has(line))
+            seen[line] = true
         total += Story.LENGTHS[page]
-    assert(total==120.0)
+    assert(total==120.0 and seen.size()==24)
     var intro := Intro.new()
     root.add_child(intro)
     await process_frame
@@ -27,6 +34,7 @@ func _run() -> void:
             await process_frame
             assert(intro.page==page and intro._shot_index()==shot)
             assert(intro.active_shot==shot)
+            assert(intro.caption.text==Intro.SHOT_CAPTIONS[page][shot])
             assert(is_instance_valid(intro.shot_root))
             assert(intro.camera.position.is_finite())
             assert(intro.camera.fov>20 and intro.camera.fov<=120.0)

@@ -1,5 +1,5 @@
 extends Control
-const PAGES = ["W zaczątkach świata za czasów Ymira\nNi piasku, ni morza, ni chłodnych bałwanów,\nNie było ziemi i nie było niebios,\nNi traw nie było — lecz czeluść otchłani.","Na północy panował lodowy Niflheim, na południu płonął Muspellheim. Z topniejącego lodu narodził się Ymir, ojciec lodowych gigantów, oraz krowa Aundumla.","Odyn, Wili i We stworzyli świat z ciała Ymira. Z jego kości powstały góry, z krwi morza, a z czaszki niebo.","Bogowie wznieśli Asgard i połączyli go z ziemią Tęczowym Mostem. Nad światem rozpostarł konary Yggdrasil, Drzewo Życia.","Loki, przykuty do skały, czekał na nadejście ostatniej bitwy. Gdy nadszedł czas Ragnaröku, zerwał więzy. Fenrir i Jörmungandr przyłączyli się do niego, zwiastując zagładę świata.","Nadszedł Ragnarök. Thrym prowadzi zastępy lodowych gigantów, a Surtur przybywa z armią płomieni. Bogowie Asgardu stają naprzeciw sił Chaosu. Rozpoczyna się bitwa o los dziewięciu światów."]
+
 const HEADINGS = ["GINNUNGAGAP","NARODZINY YMIRA","STWORZENIE ŚWIATA","ASGARD","LOKI","RAGNARÖK"]
 const LOKI_PRISON := "res://assets/packs/default/landmarks/loki_prison/loki_prison.tscn"
 const TIMES = [20.0,16.0,20.0,24.0,20.0,20.0]
@@ -30,8 +30,42 @@ var final_title: TextureRect
 var intro_sky: Sky
 var caption_backdrop: ColorRect
 const SHOT_CAPTIONS = [
-    ["Ginnungagap. W kosmicznej pustce wiruje lodowa mgła.", "Z Niflheimu napływają gęste kłęby lodowej mgły.", "Z Muspellheimu nadciąga płomienny wir.", "Wiry lodu i ognia przenikają się. Iskry i pioruny zwiastują narodziny życia."],
-    ["Z mgły i błyskawic wyłaniają się Ymir i jego żywicielka Audumla.", "Ymir staje na zamarzniętej ziemi.", "Pioruny rozświetlają lodową mgłę wokół olbrzyma i Audumli.", "Mgła opada, błyskawice cichną."],
+    [
+        "Przed narodzinami świata istniała otchłań Ginnungagap.",
+        "Z Niflheimu ku otchłani płynęły lodowate wody Élivágar.",
+        "Z Muspelheimu nadciągał żar zdolny roztopić pradawny lód.",
+        "Gdy spotkały się mróz i żar, w topniejącym lodzie przebudziło się życie.",
+    ],
+    [
+        "Z odwilży wyłonił się Ymir, najdawniejszy z olbrzymów.",
+        "Od Ymira wywodził się ród olbrzymów mrozu.",
+        "Mleko pierwotnej krowy Audhumli podtrzymywało życie Ymira.",
+        "Liżąc słony lód, Audhumla odsłoniła Búriego, przodka bogów.",
+    ],
+    [
+        "Wnukowie Búriego — Odyn, Wili i We — położyli kres życiu Ymira.",
+        "Kości pokonanego olbrzyma dały początek górom.",
+        "Z ciała Ymira bogowie ukształtowali ziemię.",
+        "Krew dała początek wodom, a czaszka stała się sklepieniem nieba.",
+    ],
+    [
+        "Asowie obrali Asgard za swoją siedzibę.",
+        "Bifröst otworzył drogę między światem ludzi a siedzibą bogów.",
+        "W Walhalli Einherjar przygotowywali się na ostatnią bitwę.",
+        "Yggdrasil, drzewo świata, rozpościerał konary nad dziewięcioma krainami.",
+    ],
+    [
+        "Po śmierci Baldra bogowie uwięzili Lokiego.",
+        "Skrępowany Loki nie mógł uciec przed swym losem.",
+        "W pradawnej opowieści Sigyn chroniła go przed jadem węża.",
+        "Więzy pękają. Fenrir i Jörmungandr, potomstwo Lokiego, zwiastują zagładę.",
+    ],
+    [
+        "Brzmi Gjallarhorn Heimdalla. Wojownicy Odyna stają do walki.",
+        "W naszej sadze Thrym wiedzie olbrzymów mrozu ku bitwie.",
+        "Surtr niesie z Muspelheimu ogień, który strawi dawny świat.",
+        "Nadchodzi Ragnarök. Bogowie stają do walki z losem, a za kresem świata czeka nowy początek.",
+    ],
 ]
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -114,7 +148,7 @@ func _scene() -> void:
     caption_backdrop.offset_top = -155 if page == 4 else -220
     caption.offset_top = -140 if page == 4 else -200
     heading.text = HEADINGS[page]
-    caption.text = PAGES[page]
+    caption.text = SHOT_CAPTIONS[page][0]
     narration.stop()
     narration.stream = null
     var base := "res://assets/packs/default/intro/scene_%02d" % (page+1)
@@ -152,7 +186,7 @@ func _load_shot(index: int) -> void:
             shot_root.queue_free()
             shot_root = null
     active_shot = index
-    caption.text = SHOT_CAPTIONS[page][index] if page<2 else PAGES[page]
+    caption.text = SHOT_CAPTIONS[page][index]
     if shot_root == null:
         shot_root = Story.build(stage,page,index)
         if page == 4:
@@ -235,7 +269,7 @@ func _process(delta: float) -> void:
             _set_review_paused(true)
             return
         page += 1
-        if page >= PAGES.size():
+        if page >= SHOT_CAPTIONS.size():
             set_process(false)
             queue_free()
         else:
@@ -306,7 +340,7 @@ func _update_review_status() -> void:
 func _review_page(direction: int) -> void:
     if not review_mode:
         return
-    page = clampi(page + direction, 0, PAGES.size() - 1)
+    page = clampi(page + direction, 0, SHOT_CAPTIONS.size() - 1)
     review_paused = true
     _scene()
 
@@ -317,7 +351,7 @@ func _review_shot(direction: int) -> void:
     if index < 0 and page > 0:
         _review_page(-1)
         index = 3
-    elif index > 3 and page < PAGES.size()-1:
+    elif index > 3 and page < SHOT_CAPTIONS.size()-1:
         _review_page(1)
         index = 0
     index = clampi(index,0,3)
