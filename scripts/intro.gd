@@ -167,6 +167,7 @@ func _scene() -> void:
     active_shot = -1
     elapsed = 0.0
     final_title.hide()
+    caption_backdrop.color = Color(0,0,0,0.82) if page==0 else Color(0.02,0.03,0.06,0.8)
     caption_backdrop.offset_top = -155 if page == 4 else -220
     caption.offset_top = -140 if page == 4 else -200
     heading.text = HEADINGS[page]
@@ -191,7 +192,9 @@ func _scene() -> void:
     scene_environment = Environment.new()
     world_env.environment = scene_environment
     intro_sky = Story.VFX.make_sky()
-    scene_environment.sky = intro_sky
+    # No sky resource participates in primordial-space lighting.
+    if page!=0:
+        scene_environment.sky = intro_sky
     scene_environment.background_mode = Environment.BG_SKY if page in [2,3] else Environment.BG_COLOR
     if page==0:
         scene_environment.background_color = Color.BLACK
@@ -221,7 +224,11 @@ func _scene() -> void:
         scene_environment.glow_intensity = 0.45
         if page==0:
             scene_environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
-            scene_environment.glow_intensity = 0.22
+            scene_environment.glow_enabled = false
+            scene_environment.tonemap_mode = Environment.TONE_MAPPER_LINEAR
+            scene_environment.volumetric_fog_ambient_inject = 0.0
+            scene_environment.volumetric_fog_emission = Color.BLACK
+            scene_environment.volumetric_fog_temporal_reprojection_enabled = false
     stage.add_child(world_env)
     _update_camera()
     _sync_review()
@@ -253,6 +260,8 @@ func _load_shot(index: int) -> void:
     if page == 0:
         scene_light.light_color = Color("#ffd097") if index==2 else Color("#9ecdeb")
         scene_light.light_energy = 0.0
+        scene_environment.fog_enabled = false
+        scene_environment.background_color = Color.BLACK
         scene_environment.ambient_light_color = Color.BLACK
         scene_environment.ambient_light_energy = 0.0
         scene_environment.fog_density = 0.0

@@ -43,6 +43,9 @@ func _run() -> void:
             if page==0:
                 assert(intro.scene_environment.background_mode==Environment.BG_COLOR)
                 assert(intro.scene_environment.background_color==Color.BLACK)
+                assert(intro.scene_environment.sky==null)
+                assert(not intro.scene_environment.fog_enabled)
+                assert(not intro.scene_environment.glow_enabled)
                 assert(not intro.shot_root.has_node("CosmicDust"))
                 assert(intro.scene_environment.volumetric_fog_enabled == Story.VFX.volumetric())
                 if Story.VFX.volumetric():

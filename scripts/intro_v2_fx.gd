@@ -342,10 +342,10 @@ static func genesis(world: Node3D, shot: int) -> void:
         world.add_child(ice)
         ice.position = Vector3(cold_x,1,-1)
         emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.79,0.93,1,0.94),480,0.014,Vector3(0.24,0.48,0.10),3.2)
-        genesis_fog(world,"IceVeil",true,Vector3(cold_x,2,-3.8),Vector2(17,10),0.22 if shot==0 else 0.78,1.7,0.10)
-        genesis_fog(world,"IceVeilFront",true,Vector3(cold_x-0.8,2.4,0.0),Vector2(13,9),0.14 if shot==0 else 0.40,9.3,-0.12)
+        genesis_fog(world,"IceVeil",true,Vector3(cold_x,2,-3.8),Vector2(13.5,7.5),0.22 if shot==0 else 0.78,1.7,0.10)
+        genesis_fog(world,"IceVeilFront",true,Vector3(cold_x-0.8,2.4,0.0),Vector2(10.0,6.0),0.14 if shot==0 else 0.40,9.3,-0.12)
         if shot!=0 and (not volumetric() or quality() in ["high","ultra"]):
-            genesis_fog(world,"IceFlameSide",true,Vector3(cold_x-1.7,1.6,1.0),Vector2(12,9),0.24,22.0,0.38)
+            genesis_fog(world,"IceFlameSide",true,Vector3(cold_x-1.7,1.6,1.0),Vector2(9,6.2),0.24,22.0,0.38)
     if shot >= 2:
         var hot_x := 4.5 if shot==3 else 0.0
         var flame := Node3D.new()
@@ -353,8 +353,8 @@ static func genesis(world: Node3D, shot: int) -> void:
         world.add_child(flame)
         flame.position = Vector3(hot_x,1,-1)
         emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.78,0.35,0.96),480,0.016,Vector3(-0.2,1.7,0.12),2.6)
-        genesis_fog(world,"FireVeil",false,Vector3(hot_x,2.1,-2.0),Vector2(16,10),0.72,3.2,0.12)
-        genesis_fog(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(10,8),0.35,11.8,-0.38)
+        genesis_fog(world,"FireVeil",false,Vector3(hot_x,2.1,-2.0),Vector2(13.2,7.5),0.72,3.2,0.12)
+        genesis_fog(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(8.0,5.5),0.35,11.8,-0.38)
         if volumetric():
             for flame_name in ["FireVeil","FireVeilFront"]:
                 fog_material(world.get_node(flame_name) as Node3D).set_shader_parameter("kind",1)
@@ -366,7 +366,7 @@ static func genesis(world: Node3D, shot: int) -> void:
     if shot==3:
         if volumetric():
             fog_light(world,"CollisionFlash",Vector3(0,3,0),Color("#d6efff"),0.0,16.0)
-        genesis_fog(world,"CollisionSteam",true,Vector3(0,2,2.0),Vector2(9,7),0.52,17.0,0.0)
+        genesis_fog(world,"CollisionSteam",true,Vector3(0,2,2.0),Vector2(6.5,4.7),0.52,17.0,0.0)
         var steam := world.get_node("CollisionSteam") as Node3D
         var steam_mat := fog_material(steam)
         steam_mat.set_shader_parameter("neutral",true)
@@ -383,6 +383,7 @@ static func genesis_sample(world: Node3D, shot: int, t: float) -> void:
         var mat := fog_material(veil)
         mat.set_shader_parameter("phase",t*5.0)
         if volumetric():
+            mat.set_shader_parameter("cosmic_edge",true)
             mat.set_shader_parameter("flash",pow(maxf(0.0,sin(t*TAU*3.0)),10.0)*0.20 if shot==3 else 0.0)
         if shot==3:
             if label=="CollisionSteam":

@@ -11,6 +11,7 @@ uniform float opacity : hint_range(0.0,1.0) = 0.8;
 uniform float flash = 0.0;
 uniform float scroll_speed = 0.2;
 uniform int kind = 0;
+uniform bool cosmic_edge = false;
 void fog(){
     vec3 p=(UVW-vec3(0.5))*2.0;
     float radial=length(p);
@@ -26,6 +27,8 @@ void fog(){
     float fine=texture(noise_field,w*2.7+vec3(0.19,0.31,0.47)).r;
     float cloud=0.76*n+0.24*fine;
     float envelope=1.0-smoothstep(0.33,1.0,radial+(warp-0.5)*0.36);
+    // Compact support: density and emission both reach zero well before the volume edge.
+    if(cosmic_edge){envelope*=1.0-smoothstep(0.57,0.88,radial);}
     float body=smoothstep(0.37,0.70,cloud);
     float wisps=smoothstep(0.48,0.80,fine)*body;
     DENSITY=max(0.0,density*opacity*envelope*body*(0.62+0.46*wisps));

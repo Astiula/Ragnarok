@@ -33,6 +33,8 @@ func _capture(intro, output: String) -> void:
     var shots := [[0,0,"1A"],[0,1,"1B"],[0,2,"1C"],[0,3,"1D-lightning"],[1,2,"2C-birth"],[2,2,"3C-water-rain"],[2,3,"3D-forest"],[3,0,"4A-Asgard-abyss"],[3,1,"4B-Bifrost"],[3,3,"4D-Yggdrasill"],[4,0,"5A-forest"],[4,3,"5D-storm"],[5,1,"6B-frost"],[5,2,"6C-fire"],[5,3,"6D-battle-rain"]]
     var selection := OS.get_environment("RAGNAROK_CAPTURE_SET")
     for entry in shots:
+        if selection=="genesis" and int(entry[0])!=0:
+            continue
         if selection=="genesis_trees" and int(entry[0])!=0 and str(entry[2]) not in ["3D-forest","4D-Yggdrasill","5A-forest"]:
             continue
         while intro.page<int(entry[0]):
@@ -69,6 +71,14 @@ func _capture(intro, output: String) -> void:
             push_error("Empty viewport capture")
             get_tree().quit(1)
             return
+        if int(entry[0])==0:
+            var w := image.get_width()
+            var h := image.get_height()
+            var corners := [Vector2i(3,3),Vector2i(w-4,3),Vector2i(3,h-4),Vector2i(w-4,h-4)]
+            var rgb: Array[String] = []
+            for corner in corners:
+                rgb.append(image.get_pixelv(corner).to_html(false))
+            print("INTRO_BLACK_CORNERS ",str(entry[2])," ",rgb)
         var path := output.path_join(str(entry[2])+".png")
         if image.save_png(path)!=OK:
             push_error("Cannot save "+path)
