@@ -22,6 +22,8 @@ static func budget() -> float:
         return 0.0
     if requested=="high":
         return 1.0
+    if requested!="low" and ("intel" in name and "arc" in name):
+        return 0.7
     if requested=="low" or "intel" in name or "vega" in name or "radeon graphics" in name or "radeon(tm) graphics" in name or "gtx" in name:
         return 0.35
     return 0.7

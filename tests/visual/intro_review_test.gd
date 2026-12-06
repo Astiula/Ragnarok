@@ -32,6 +32,13 @@ func _run() -> void:
             assert(intro.camera.fov>20 and intro.camera.fov<=120.0)
             assert(intro.modulate.a==1.0)
             assert(intro.shot_root.find_children("*","CPUParticles3D",true,false).is_empty())
+            if page==0:
+                assert(not intro.shot_root.has_node("Ice") and not intro.shot_root.has_node("Fire"))
+                assert(intro.shot_root.has_node("IceVortex") if shot!=2 else intro.shot_root.has_node("FireVortex"))
+            if page==1:
+                assert(intro.shot_root.has_node("Ymir"))
+            if page==3 and shot==0:
+                assert(intro.scene_environment.background_mode==Environment.BG_SKY)
             if page==4:
                 assert(intro.shot_root.has_node("StoneSeat") and not intro.shot_root.has_node("Bench"))
                 var loki := intro.shot_root.get_node("SeatedLoki") as Node3D

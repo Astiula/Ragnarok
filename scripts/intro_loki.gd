@@ -62,7 +62,8 @@ static func build(stage: Node3D, prison_path: String) -> Node3D:
     for i in range(40):
         var side := -1.0 if i % 2 == 0 else 1.0
         var row := floori(float(i) / 8.0)
-        var position := Vector3(side * (5.0 + 1.8 * float(i % 4)), 0, -15.0 + float(row) * 2.2)
+        var column := floori(float(i % 8) / 2.0)
+        var position := Vector3(side * (5.0 + 2.0 * float(column)), 0, -15.0 + float(row) * 2.2)
         _terrain_prop(trees, tree_scene, position, 1.15 + 0.12 * (i % 4), i * 2.399963, true)
     var warm := OmniLight3D.new()
     warm.position = Vector3(-1.7, 2.0, 2.3)

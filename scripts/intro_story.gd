@@ -396,7 +396,7 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
                     for i in range(6):
                         _actor(world,"Plomienny gigant",1,Vector3(float(i%3)*3.3-0.8,0,-2.5-floorf(float(i)/3.0)*3.5),1.0,PI,"FlameGiant%d"%i)
                     for i in range(9):
-                        _glow(world,Vector3(sin(float(i)*0.85)*6,0.06,float(i)*2.0-9),Vector3(2.8,0.13,1.6),Color("#f4792d"))
+                        _glow(world,Vector3(10.0+sin(float(i)*0.85)*2.0,0.06,float(i)*2.0-9),Vector3(2.8,0.13,1.6),Color("#f4792d"))
                     for i in range(8):
                         _peak(world,Vector3(float(i-4)*4,0,-13),2.5,3.5+float(i%3)*1.6,Color("#392d30"),i*0.55)
                 3:
