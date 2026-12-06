@@ -67,7 +67,7 @@ func _setup_controls() -> void:
     stack.add_theme_constant_override("separation", 13)
     panel.add_child(stack)
     var title := Label.new()
-    title.text = "VIKING GODS"
+    title.text = "RAGNARÖK"
     title.add_theme_font_size_override("font_size", 25)
     stack.add_child(title)
     var subtitle := Label.new()
@@ -92,8 +92,8 @@ func _setup_controls() -> void:
     disengage_picker.add_item("Oryginalna blokada ruchu")
     stack.add_child(disengage_picker)
     rule_picker = OptionButton.new()
-    rule_picker.add_item("Encore rozszerzone")
-    rule_picker.add_item("Encore podstawowe")
+    rule_picker.add_item("Zasady rozszerzone")
+    rule_picker.add_item("Zasady podstawowe")
     stack.add_child(rule_picker)
     button_end = _new_button(stack, "Koniec fazy")
     button_end.pressed.connect(end_turn)
@@ -104,11 +104,11 @@ func _setup_controls() -> void:
     button_load = _new_button(stack, "Wczytaj gre")
     button_load.pressed.connect(load_game)
     var combat_help := _new_button(stack, "Tabela walki")
-    combat_help.tooltip_text = "Encore: K6 i roznica sil. BP/AP: pokonany, BU/AU: ucieczka, DRAW: remis."
+    combat_help.tooltip_text = "K6 i różnica sił. BP/AP: pokonany, BU/AU: ucieczka, DRAW: remis."
     var terrain_help := _new_button(stack, "Legenda")
     terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: most\nNiebieskie zetony: Odin\nZlote zetony: Loki"
     var note := Label.new()
-    note.text = "KLIKNIJ ZETON, POTEM HEKS.\nZielony = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nEncore: czesciowa implementacja."
+    note.text = "KLIKNIJ ZETON, POTEM HEKS.\nZielony = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nMechanika prototypowa — w rozwoju."
     note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(note)
 
@@ -508,8 +508,8 @@ func load_game() -> void:
 
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
-    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
-    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — zasady Encore w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
+    draw_string(ThemeDB.fallback_font, Vector2(45, 54), "RAGNARÖK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
+    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — mechanika w rozwoju", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
         for col in range(COLS):
             var cell := Vector2i(col, row)
