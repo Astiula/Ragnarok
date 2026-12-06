@@ -140,19 +140,19 @@ static func genesis_veil(parent: Node3D, label: String, hot: bool, pos: Vector3,
     node.position = pos
 
 # The two palettes share exactly the same licensed fire algorithm.
-static func genesis_flame(parent: Node3D, label: String, frost: bool, pos: Vector3, size: Vector2, alpha: float, seed: float, tilt: float) -> void:
+static func genesis_fog(parent: Node3D, label: String, frost: bool, pos: Vector3, size: Vector2, alpha: float, seed: float, tilt: float) -> void:
     var node := MeshInstance3D.new()
     node.name = label
     var quad := QuadMesh.new()
     quad.size = size
     node.mesh = quad
     var mat := ShaderMaterial.new()
-    mat.shader = preload("res://scripts/shaders/intro_fire_mit.gdshader")
+    mat.shader = preload("res://scripts/shaders/intro_mist_mit.gdshader")
     mat.set_shader_parameter("frost",frost)
     mat.set_shader_parameter("opacity",alpha)
     mat.set_shader_parameter("seed",seed)
     mat.set_shader_parameter("octaves",4 if budget()<0.7 else 5)
-    mat.set_shader_parameter("scroll_speed",0.65 if frost else 0.95)
+    mat.set_shader_parameter("scroll_speed",0.20 if frost else 0.28)
     node.material_override = mat
     node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     parent.add_child(node)
@@ -169,10 +169,10 @@ static func genesis(world: Node3D, shot: int) -> void:
         world.add_child(ice)
         ice.position = Vector3(cold_x,1,-1)
         emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.65,0.86,1,0.8),140,0.10,Vector3(0,0.45,0),4.0)
-        genesis_veil(world,"IceVeil",false,Vector3(cold_x,2,-2.0),Vector2(15,10),0.40 if shot==0 else 0.45,1.7)
-        genesis_flame(world,"IceVeilFront",true,Vector3(cold_x,2.4,-0.5),Vector2(13,10),0.32 if shot==0 else 0.94,9.3,-0.12)
+        genesis_fog(world,"IceVeil",true,Vector3(cold_x,2,-3.0),Vector2(21,13),0.25 if shot==0 else 0.82,1.7,0.10)
+        genesis_fog(world,"IceVeilFront",true,Vector3(cold_x,2.4,-0.5),Vector2(17,12),0.22 if shot==0 else 0.78,9.3,-0.12)
         if shot!=0:
-            genesis_flame(world,"IceFlameSide",true,Vector3(cold_x-1.7,1.6,1.0),Vector2(9,8),0.68,22.0,0.38)
+            genesis_fog(world,"IceFlameSide",true,Vector3(cold_x-1.7,1.6,1.0),Vector2(14,10),0.58,22.0,0.38)
     if shot >= 2:
         var hot_x := 4.5 if shot==3 else 0.0
         var flame := Node3D.new()
@@ -180,10 +180,14 @@ static func genesis(world: Node3D, shot: int) -> void:
         world.add_child(flame)
         flame.position = Vector3(hot_x,1,-1)
         emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.55,0.13,0.94),200,0.11,Vector3(0,1.5,0),3.0)
-        genesis_flame(world,"FireVeil",false,Vector3(hot_x,2.1,-1.7),Vector2(15,11),0.96,3.2,0.12)
-        genesis_flame(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(10,9),0.80,11.8,-0.38)
+        genesis_fog(world,"FireVeil",false,Vector3(hot_x,2.1,-1.7),Vector2(19,13),0.88,3.2,0.12)
+        genesis_fog(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(14,11),0.70,11.8,-0.38)
     if shot==3:
-        genesis_veil(world,"CollisionSteam",false,Vector3(0,2,2.0),Vector2(8,7),0.0,17.0)
+        genesis_fog(world,"CollisionSteam",true,Vector3(0,2,2.0),Vector2(12,10),0.82,17.0,0.0)
+        var steam := world.get_node("CollisionSteam") as MeshInstance3D
+        var steam_mat := steam.material_override as ShaderMaterial
+        steam_mat.set_shader_parameter("neutral",true)
+        steam_mat.set_shader_parameter("density",0.0)
         emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.8,0.35,0.9),200,0.13,Vector3(0,1.4,0),2.5)
         bolt(world,"CollisionBolt",Vector3(-3,4,0),Vector3(3,1,0))
         bolt(world,"CollisionBoltSecond",Vector3(-2.6,1,0.6),Vector3(2.4,4,0.6))
@@ -194,10 +198,10 @@ static func genesis_sample(world: Node3D, shot: int, t: float) -> void:
         if veil==null:
             continue
         var mat := veil.material_override as ShaderMaterial
-        mat.set_shader_parameter("phase",t*5.0 if label!="IceVeil" and label!="CollisionSteam" else t)
+        mat.set_shader_parameter("phase",t*5.0)
         if shot==3:
             if label=="CollisionSteam":
-                mat.set_shader_parameter("density",smoothstep(0.32,0.95,t)*0.72)
+                mat.set_shader_parameter("density",smoothstep(0.20,0.92,t)*0.92)
                 veil.scale = Vector3.ONE*lerpf(0.6,1.4,t)
             else:
                 var side := -1.0 if label.begins_with("Ice") else 1.0
@@ -213,9 +217,12 @@ static func decorate(world: Node3D, page: int, shot: int) -> void:
         0:
             genesis(world,shot)
         1:
-            var mist := vortex(world,"IceVortex",Vector3(0,1,2),false)
-            if shot==3:
-                mist.scale = Vector3(1.3,0.35,1.3)
+            var mist := Node3D.new()
+            mist.name = "IceVortex"
+            world.add_child(mist)
+            mist.position = Vector3(0,2,3.0)
+            genesis_fog(mist,"BirthMistBack",true,Vector3(-1,0,-1.5),Vector2(18,9),0.65,5.2,0.05)
+            genesis_fog(mist,"BirthMistFront",true,Vector3(1,0.8,1.5),Vector2(15,8),0.54,12.7,-0.12)
             bolt(world,"BirthBolt",Vector3(-5,8,-1),Vector3(2,0,1))
         2:
             if shot==3:
@@ -251,12 +258,20 @@ static func sample(world: Node3D, page: int, shot: int, t: float) -> void:
     for label in ["IceVortex","FireVortex"]:
         var node := world.get_node_or_null(label) as Node3D
         if node!=null:
-            node.rotation.y = t*2.7*(1.0 if label=="IceVortex" else -1.0)
+            if page==0:
+                node.rotation.y = t*2.7*(1.0 if label=="IceVortex" else -1.0)
             if page==0 and shot==3:
                 node.position.x = lerpf(-5.0 if label=="IceVortex" else 5.0,0.0,t)
                 node.scale = Vector3.ONE*lerpf(0.8,1.35,t)
-            elif page==1 and shot==3:
-                node.scale = Vector3(1.3,lerpf(0.35,0.12,t),1.3)
+            elif page==1:
+                for layer in node.get_children():
+                    if layer is MeshInstance3D:
+                        var mat := (layer as MeshInstance3D).material_override as ShaderMaterial
+                        mat.set_shader_parameter("phase",(float(shot)+t)*4.0)
+                        mat.set_shader_parameter("density",lerpf(0.80,0.08,t) if shot==3 else 0.85)
+                if shot==3:
+                    node.position.y = lerpf(2.0,0.6,t)
+                    node.scale = Vector3(1.3,lerpf(1.0,0.35,t),1.3)
     for label in ["BirthBolt","CollisionBolt"]:
         var arc := world.get_node_or_null(label) as Node3D
         if arc!=null:

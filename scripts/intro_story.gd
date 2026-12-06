@@ -313,6 +313,10 @@ static func _asgard(parent: Node3D, shot: int) -> void:
     if shot == 3:
         var tree := _group(parent,"WorldTree",Vector3(0,0,-27))
         var bark := Color("#554936")
+        var foliage := SurfaceTool.new()
+        foliage.begin(Mesh.PRIMITIVE_TRIANGLES)
+        var rng := RandomNumberGenerator.new()
+        rng.seed = 8468
         F.sphere(tree,Vector3(0,6.0,0),Vector3(5.0,13.0,5.2),bark)
         F.cylinder(tree,Vector3(0,11,0),2.1,12.0,bark)
         for i in range(18):
@@ -328,11 +332,38 @@ static func _asgard(parent: Node3D, shot: int) -> void:
                 var end := tip+Vector3(cos(direction)*4.2,3.0+float(j%2)*2.1,sin(direction)*4.2)
                 L._limb(tree,tip,mid,0.23,bark)
                 L._limb(tree,mid,end,0.15,bark)
-                var leaf := SphereMesh.new()
-                leaf.radial_segments = 12
-                leaf.rings = 6
-                var crown := F.part(tree,leaf,end,Color("#436b44"))
-                crown.scale = Vector3(4.2,2.3,4.2)
+                # Individual broad leaves instead of opaque spherical crowns.
+                for k in range(86):
+                    var offset := Vector3(rng.randf_range(-2.2,2.2),rng.randf_range(-1.15,1.15),rng.randf_range(-2.2,2.2))
+                    if (offset/Vector3(2.2,1.15,2.2)).length_squared()>1.0:
+                        continue
+                    var center := end+offset
+                    var angle := rng.randf_range(0.0,TAU)
+                    var axis := Vector3(cos(angle),rng.randf_range(-0.55,0.55),sin(angle)).normalized()
+                    var cross_axis := axis.cross(Vector3.UP).normalized()
+                    var leaf_length := rng.randf_range(0.28,0.64)
+                    var leaf_width := leaf_length*rng.randf_range(0.38,0.60)
+                    var tip_a := center+axis*leaf_length
+                    var tip_b := center-axis*leaf_length*0.72
+                    var edge_a := center+cross_axis*leaf_width
+                    var edge_b := center-cross_axis*leaf_width
+                    var raised := center+Vector3.UP*leaf_width*0.20
+                    var green := Color("#29472c").lerp(Color("#87a85b"),rng.randf_range(0.15,0.90))
+                    for tri in [[tip_a,edge_a,raised],[edge_a,tip_b,raised],[tip_b,edge_b,raised],[edge_b,tip_a,raised]]:
+                        var normal: Vector3 = (tri[2]-tri[0]).cross(tri[1]-tri[0]).normalized()
+                        for vertex in tri:
+                            foliage.set_normal(normal)
+                            foliage.set_color(green)
+                            foliage.add_vertex(vertex)
+        var canopy := MeshInstance3D.new()
+        canopy.name = "BroadleafCanopy"
+        canopy.mesh = foliage.commit()
+        var leaf_mat := StandardMaterial3D.new()
+        leaf_mat.vertex_color_use_as_albedo = true
+        leaf_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+        leaf_mat.roughness = 0.88
+        canopy.material_override = leaf_mat
+        tree.add_child(canopy)
 
 static func _army(parent: Node3D, team: int, side: float, count: int, frontal: bool = false) -> void:
     var army := _group(parent,"Gods" if team==0 else "Giants")

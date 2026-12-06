@@ -87,12 +87,19 @@ static func _terrain_prop(parent: Node3D, packed: PackedScene, pos: Vector3, fac
         else:
             instance.free()
     var prefix := "Tree" if tree else "Rock"
+    var near: MeshInstance3D
+    var mid: MeshInstance3D
+    var far: MeshInstance3D
     if prop != null:
-        if prop.get_node_or_null(prefix + "Near") == null or prop.get_node_or_null(prefix + "Mid") == null or prop.get_node_or_null(prefix + "Far") == null:
+        near = prop.find_child(prefix+"Near",true,false) as MeshInstance3D
+        mid = prop.find_child(prefix+"Mid",true,false) as MeshInstance3D
+        far = prop.find_child(prefix+"Far",true,false) as MeshInstance3D
+        if near==null or mid==null or far==null:
             prop.free()
             prop = null
     if prop == null:
         prop = Node3D.new()
+        prop.set_meta("intro_terrain_fallback",true)
         if tree:
             F.cylinder(prop, Vector3(0, 1.7, 0), 0.13, 3.4, Color("#473b2f"))
             for j in range(3):
@@ -104,13 +111,17 @@ static func _terrain_prop(parent: Node3D, packed: PackedScene, pos: Vector3, fac
         else:
             F.sphere(prop, Vector3(0, 0.55, 0), Vector3(2.5, 1.1, 1.8), Color("#555b57"))
     else:
-        var near := prop.get_node(prefix + "Near") as MeshInstance3D
-        var mid := prop.get_node(prefix + "Mid") as MeshInstance3D
-        var far := prop.get_node(prefix + "Far") as MeshInstance3D
-        near.visibility_range_end = 8.0 if tree else 12.0
-        mid.visibility_range_begin = near.visibility_range_end
-        mid.visibility_range_end = 15.0 if tree else 24.0
-        far.visibility_range_begin = mid.visibility_range_end
+        prop.set_meta("intro_terrain_fallback",false)
+        var high := OS.get_environment("RAGNAROK_INTRO_TREES")=="high"
+        var low := OS.get_environment("RAGNAROK_INTRO_TREES")=="low"
+        var near_end := (14.0 if low else (26.0 if high else 18.0))*factor if tree else 12.0
+        var far_begin := (28.0 if low else (52.0 if high else 38.0))*factor if tree else 24.0
+        near.visibility_range_begin = 0.0
+        near.visibility_range_end = near_end
+        mid.visibility_range_begin = near_end
+        mid.visibility_range_end = far_begin
+        far.visibility_range_begin = far_begin
+        far.visibility_range_end = 0.0
     parent.add_child(prop)
     prop.position = pos
     prop.rotation.y = yaw

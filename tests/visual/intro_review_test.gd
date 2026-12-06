@@ -48,12 +48,12 @@ func _run() -> void:
                 if shot!=2:
                     var cold := intro.shot_root.get_node("IceVeilFront") as MeshInstance3D
                     var cold_mat := cold.material_override as ShaderMaterial
-                    assert(cold_mat.shader.resource_path.ends_with("intro_fire_mit.gdshader"))
+                    assert(cold_mat.shader.resource_path.ends_with("intro_mist_mit.gdshader"))
                     assert(bool(cold_mat.get_shader_parameter("frost")))
                 if shot>=2:
                     var fire := intro.shot_root.get_node("FireVeil") as MeshInstance3D
                     var fire_mat := fire.material_override as ShaderMaterial
-                    assert(fire_mat.shader.resource_path.ends_with("intro_fire_mit.gdshader"))
+                    assert(fire_mat.shader.resource_path.ends_with("intro_mist_mit.gdshader"))
                     assert(not bool(fire_mat.get_shader_parameter("frost")))
                 if shot==3:
                     var steam := intro.shot_root.get_node("CollisionSteam") as MeshInstance3D
@@ -65,6 +65,9 @@ func _run() -> void:
                     assert(intro.shot_root.has_node("CollisionBoltSecond/LightningShader"))
             if page==1:
                 assert(intro.shot_root.has_node("Ymir"))
+            if page==3 and shot==3:
+                assert(intro.shot_root.has_node("WorldTree/BroadleafCanopy"))
+                assert((intro.shot_root.get_node("WorldTree/BroadleafCanopy") as MeshInstance3D).mesh.get_surface_count()==1)
             if page==3 and shot==0:
                 assert(intro.scene_environment.background_mode==Environment.BG_SKY)
             if page==4:
@@ -77,6 +80,10 @@ func _run() -> void:
                     intro._seek_shot(3,0.95)
                 assert(intro.shot_root.get_node("RockEnclosure").get_child_count()==18)
                 assert(intro.shot_root.get_node("ForestEnclosure").get_child_count()==40)
+                for spruce in intro.shot_root.get_node("ForestEnclosure").get_children():
+                    assert(not bool(spruce.get_meta("intro_terrain_fallback",true)))
+                    var near_mesh := spruce.find_child("TreeNear",true,false) as MeshInstance3D
+                    assert(near_mesh!=null and near_mesh.visibility_range_end>8.0)
             print("INTRO_SHOT ",Story.code(page,shot)," ready")
         if page==5:
             intro._seek_shot(3,0.0)
