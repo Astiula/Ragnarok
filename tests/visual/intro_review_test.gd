@@ -41,23 +41,24 @@ func _run() -> void:
             assert(intro.modulate.a==1.0)
             assert(intro.shot_root.find_children("*","CPUParticles3D",true,false).is_empty())
             if page==0:
+                assert(intro.scene_environment.volumetric_fog_enabled == Story.VFX.volumetric())
                 assert(not intro.shot_root.has_node("Ice") and not intro.shot_root.has_node("Fire"))
                 assert(intro.shot_root.has_node("IceVortex") if shot!=2 else intro.shot_root.has_node("FireVortex"))
                 assert(intro.shot_root.has_node("IceVeil") == (shot!=2))
                 assert(intro.shot_root.has_node("FireVeil") == (shot>=2))
                 if shot!=2:
-                    var cold := intro.shot_root.get_node("IceVeilFront") as MeshInstance3D
-                    var cold_mat := cold.material_override as ShaderMaterial
-                    assert(cold_mat.shader.resource_path.ends_with("intro_mist_mit.gdshader"))
+                    var cold := intro.shot_root.get_node("IceVeilFront") as Node3D
+                    var cold_mat := Story.VFX.fog_material(cold)
+                    assert(cold_mat.shader.resource_path.ends_with("intro_volume.gdshader" if Story.VFX.volumetric() else "intro_mist_mit.gdshader"))
                     assert(bool(cold_mat.get_shader_parameter("frost")))
                 if shot>=2:
-                    var fire := intro.shot_root.get_node("FireVeil") as MeshInstance3D
-                    var fire_mat := fire.material_override as ShaderMaterial
-                    assert(fire_mat.shader.resource_path.ends_with("intro_mist_mit.gdshader"))
+                    var fire := intro.shot_root.get_node("FireVeil") as Node3D
+                    var fire_mat := Story.VFX.fog_material(fire)
+                    assert(fire_mat.shader.resource_path.ends_with("intro_volume.gdshader" if Story.VFX.volumetric() else "intro_mist_mit.gdshader"))
                     assert(not bool(fire_mat.get_shader_parameter("frost")))
                 if shot==3:
-                    var steam := intro.shot_root.get_node("CollisionSteam") as MeshInstance3D
-                    var mat := steam.material_override as ShaderMaterial
+                    var steam := intro.shot_root.get_node("CollisionSteam") as Node3D
+                    var mat := Story.VFX.fog_material(steam)
                     intro._seek_shot(3,0.1)
                     var early := float(mat.get_shader_parameter("density"))
                     intro._seek_shot(3,0.9)

@@ -16,4 +16,6 @@ window/stretch/mode="canvas_items"
 [rendering]
 renderer/rendering_method="gl_compatibility"
 renderer/rendering_method.mobile="gl_compatibility"
+environment/volumetric_fog/volume_size=192
+environment/volumetric_fog/volume_depth=96
 textures/default_filters/use_nearest_mipmap_filter=false

@@ -171,7 +171,17 @@ func _scene() -> void:
     scene_environment.sky = intro_sky
     scene_environment.background_mode = Environment.BG_SKY if page in [0,2,3] else Environment.BG_COLOR
     scene_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    scene_environment.fog_enabled = true
+    scene_environment.fog_enabled = not Story.VFX.volumetric()
+    if Story.VFX.volumetric():
+        scene_environment.volumetric_fog_enabled = true
+        scene_environment.volumetric_fog_density = 0.0 if page<=1 else 0.012
+        scene_environment.volumetric_fog_length = 48.0 if page<=1 else 110.0
+        scene_environment.volumetric_fog_detail_spread = 1.6
+        scene_environment.volumetric_fog_anisotropy = 0.35
+        scene_environment.volumetric_fog_ambient_inject = 0.32
+        scene_environment.volumetric_fog_temporal_reprojection_enabled = true
+        scene_environment.volumetric_fog_temporal_reprojection_amount = 0.72
+        scene_environment.glow_enabled = true
     stage.add_child(world_env)
     _update_camera()
     _sync_review()
