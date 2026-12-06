@@ -92,31 +92,35 @@ static func vortex(parent: Node3D, label: String, pos: Vector3, hot: bool) -> No
     return group
 
 static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3D:
-    # Thin jagged geometry for a legible arc, plus GPU sparks.
     var group := Node3D.new()
     group.name = label
     parent.add_child(group)
-    var previous := a
-    var mat := StandardMaterial3D.new()
-    mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-    mat.albedo_color = Color("#d5faff")
-    for i in range(1,9):
-        var f := float(i)/8.0
-        var next := a.lerp(b,f)+Vector3(sin(float(i)*8.1),cos(float(i)*5.3),sin(float(i)*4.7))*sin(f*PI)*0.25
-        var mesh := CylinderMesh.new()
-        mesh.top_radius = 0.023
-        mesh.bottom_radius = 0.023
-        mesh.radial_segments = 5
-        mesh.height = previous.distance_to(next)
-        var line := MeshInstance3D.new()
-        line.mesh = mesh
-        line.material_override = mat
-        group.add_child(line)
-        line.position = (previous+next)*0.5
-        line.quaternion = Quaternion(Vector3.UP,(next-previous).normalized())
-        previous = next
+    var direction := (b-a).normalized()
+    var right := direction.cross(Vector3.BACK).normalized()
+    if right.length_squared()<0.01:
+        right = direction.cross(Vector3.RIGHT).normalized()
+    var normal := right.cross(direction).normalized()
+    var line := MeshInstance3D.new()
+    line.name = "LightningShader"
+    var mesh := QuadMesh.new()
+    mesh.size = Vector2(maxf(0.12,a.distance_to(b)*0.44),a.distance_to(b))
+    line.mesh = mesh
+    var mat := ShaderMaterial.new()
+    mat.shader = preload("res://scripts/shaders/intro_lightning_cc0.gdshader")
+    mat.set_shader_parameter("seed",float(label.hash()%97)*0.13)
+    line.material_override = mat
+    line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    group.add_child(line)
+    line.transform = Transform3D(Basis(right,direction,normal),(a+b)*0.5)
     emit(group,"ArcSparks",b,Vector3(0.3,0.3,0.3),Color(0.7,0.9,1,1),50,0.09,Vector3(0,0.4,0),0.7)
     return group
+
+static func sample_bolt(arc: Node3D, seconds: float, visible_now: bool) -> void:
+    arc.visible = visible_now
+    var plane := arc.get_node("LightningShader") as MeshInstance3D
+    var mat := plane.material_override as ShaderMaterial
+    mat.set_shader_parameter("phase",seconds)
+    mat.set_shader_parameter("pulse",0.85+0.15*sin(seconds*37.0))
 
 # GPU-rendered, bounded cloud sheet. No CPU particle simulation or external art.
 static func genesis_veil(parent: Node3D, label: String, hot: bool, pos: Vector3, size: Vector2, density: float, seed: float) -> void:
@@ -135,18 +139,49 @@ static func genesis_veil(parent: Node3D, label: String, hot: bool, pos: Vector3,
     parent.add_child(node)
     node.position = pos
 
+# The two palettes share exactly the same licensed fire algorithm.
+static func genesis_flame(parent: Node3D, label: String, frost: bool, pos: Vector3, size: Vector2, alpha: float, seed: float, tilt: float) -> void:
+    var node := MeshInstance3D.new()
+    node.name = label
+    var quad := QuadMesh.new()
+    quad.size = size
+    node.mesh = quad
+    var mat := ShaderMaterial.new()
+    mat.shader = preload("res://scripts/shaders/intro_fire_mit.gdshader")
+    mat.set_shader_parameter("frost",frost)
+    mat.set_shader_parameter("opacity",alpha)
+    mat.set_shader_parameter("seed",seed)
+    mat.set_shader_parameter("octaves",4 if budget()<0.7 else 5)
+    mat.set_shader_parameter("scroll_speed",0.65 if frost else 0.95)
+    node.material_override = mat
+    node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+    parent.add_child(node)
+    node.position = pos
+    node.rotation.z = tilt
+
 static func genesis(world: Node3D, shot: int) -> void:
     emit(world,"CosmicDust",Vector3(0,6,-18),Vector3(26,12,6),Color(0.65,0.83,1,0.8),240,0.11,Vector3(0.08,0.03,0),12.0)
     if shot != 2:
-        var cold_x := -5.0 if shot==3 else 0.0
-        vortex(world,"IceVortex",Vector3(cold_x,1,-1),false)
-        genesis_veil(world,"IceVeil",false,Vector3(cold_x,2,-1.7),Vector2(15,10),0.32 if shot==0 else 0.84,1.7)
-        genesis_veil(world,"IceVeilFront",false,Vector3(cold_x,2,1.5),Vector2(12,9),0.19 if shot==0 else 0.48,9.3)
+        var cold_x := -4.5 if shot==3 else 0.0
+        # Keep the established group name for review; small flakes, no round cloud sprites.
+        var ice := Node3D.new()
+        ice.name = "IceVortex"
+        world.add_child(ice)
+        ice.position = Vector3(cold_x,1,-1)
+        emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.65,0.86,1,0.8),140,0.10,Vector3(0,0.45,0),4.0)
+        genesis_veil(world,"IceVeil",false,Vector3(cold_x,2,-2.0),Vector2(15,10),0.40 if shot==0 else 0.45,1.7)
+        genesis_flame(world,"IceVeilFront",true,Vector3(cold_x,2.4,-0.5),Vector2(13,10),0.32 if shot==0 else 0.94,9.3,-0.12)
+        if shot!=0:
+            genesis_flame(world,"IceFlameSide",true,Vector3(cold_x-1.7,1.6,1.0),Vector2(9,8),0.68,22.0,0.38)
     if shot >= 2:
-        var hot_x := 5.0 if shot==3 else 0.0
-        vortex(world,"FireVortex",Vector3(hot_x,1,-1),true)
-        genesis_veil(world,"FireVeil",true,Vector3(hot_x,2,-1.5),Vector2(14,11),0.86,3.2)
-        genesis_veil(world,"FireVeilFront",true,Vector3(hot_x,2,1.1),Vector2(12,9),0.55,11.8)
+        var hot_x := 4.5 if shot==3 else 0.0
+        var flame := Node3D.new()
+        flame.name = "FireVortex"
+        world.add_child(flame)
+        flame.position = Vector3(hot_x,1,-1)
+        emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.55,0.13,0.94),200,0.11,Vector3(0,1.5,0),3.0)
+        genesis_flame(world,"FireVeil",false,Vector3(hot_x,2.1,-1.7),Vector2(15,11),0.96,3.2,0.12)
+        genesis_flame(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(10,9),0.80,11.8,-0.38)
     if shot==3:
         genesis_veil(world,"CollisionSteam",false,Vector3(0,2,2.0),Vector2(8,7),0.0,17.0)
         emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.8,0.35,0.9),200,0.13,Vector3(0,1.4,0),2.5)
@@ -154,23 +189,24 @@ static func genesis(world: Node3D, shot: int) -> void:
         bolt(world,"CollisionBoltSecond",Vector3(-2.6,1,0.6),Vector3(2.4,4,0.6))
 
 static func genesis_sample(world: Node3D, shot: int, t: float) -> void:
-    for label in ["IceVeil","IceVeilFront","FireVeil","FireVeilFront","CollisionSteam"]:
+    for label in ["IceVeil","IceVeilFront","IceFlameSide","FireVeil","FireVeilFront","CollisionSteam"]:
         var veil := world.get_node_or_null(label) as MeshInstance3D
         if veil==null:
             continue
         var mat := veil.material_override as ShaderMaterial
-        mat.set_shader_parameter("phase",t)
+        mat.set_shader_parameter("phase",t*5.0 if label!="IceVeil" and label!="CollisionSteam" else t)
         if shot==3:
             if label=="CollisionSteam":
-                mat.set_shader_parameter("density",smoothstep(0.32,0.95,t)*0.82)
+                mat.set_shader_parameter("density",smoothstep(0.32,0.95,t)*0.72)
                 veil.scale = Vector3.ONE*lerpf(0.6,1.4,t)
             else:
                 var side := -1.0 if label.begins_with("Ice") else 1.0
-                veil.position.x = side*lerpf(5.0,0.5,t)
+                var offset := -1.7 if label=="IceFlameSide" else (1.6 if label=="FireVeilFront" else 0.0)
+                veil.position.x = side*lerpf(4.5,0.65,t)+offset
                 veil.scale = Vector3.ONE*lerpf(0.85,1.15,t)
     var arc := world.get_node_or_null("CollisionBoltSecond") as Node3D
     if arc!=null:
-        arc.visible = t>0.24 and sin(t*TAU*3.0+2.1)>0.88
+        sample_bolt(arc,t*5.0,t>0.24 and sin(t*TAU*3.0+2.1)>0.88)
 
 static func decorate(world: Node3D, page: int, shot: int) -> void:
     match page:
@@ -224,12 +260,12 @@ static func sample(world: Node3D, page: int, shot: int, t: float) -> void:
     for label in ["BirthBolt","CollisionBolt"]:
         var arc := world.get_node_or_null(label) as Node3D
         if arc!=null:
-            arc.visible = (shot!=3 or page==0 or t<0.35) and sin(t*TAU*3.0)>0.88
+            sample_bolt(arc,t*5.0,(shot!=3 or page==0 or t<0.35) and sin(t*TAU*3.0)>0.88)
     if page==4:
         var loki := world.get_node("SeatedLoki") as Node3D
         for suffix in ["L","R"]:
             var arc := loki.get_node("Cuff"+suffix+"/ChainArc") as Node3D
-            arc.visible = shot==3 and t>0.08 and t<0.78 and sin(t*TAU*4.0)>0.35
+            sample_bolt(arc,t*8.0,shot==3 and t>0.08 and t<0.78 and sin(t*TAU*4.0)>0.35)
 
 static func make_sky() -> Sky:
     var shader := Shader.new()

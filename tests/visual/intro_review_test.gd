@@ -45,6 +45,16 @@ func _run() -> void:
                 assert(intro.shot_root.has_node("IceVortex") if shot!=2 else intro.shot_root.has_node("FireVortex"))
                 assert(intro.shot_root.has_node("IceVeil") == (shot!=2))
                 assert(intro.shot_root.has_node("FireVeil") == (shot>=2))
+                if shot!=2:
+                    var cold := intro.shot_root.get_node("IceVeilFront") as MeshInstance3D
+                    var cold_mat := cold.material_override as ShaderMaterial
+                    assert(cold_mat.shader.resource_path.ends_with("intro_fire_mit.gdshader"))
+                    assert(bool(cold_mat.get_shader_parameter("frost")))
+                if shot>=2:
+                    var fire := intro.shot_root.get_node("FireVeil") as MeshInstance3D
+                    var fire_mat := fire.material_override as ShaderMaterial
+                    assert(fire_mat.shader.resource_path.ends_with("intro_fire_mit.gdshader"))
+                    assert(not bool(fire_mat.get_shader_parameter("frost")))
                 if shot==3:
                     var steam := intro.shot_root.get_node("CollisionSteam") as MeshInstance3D
                     var mat := steam.material_override as ShaderMaterial
@@ -52,7 +62,7 @@ func _run() -> void:
                     var early := float(mat.get_shader_parameter("density"))
                     intro._seek_shot(3,0.9)
                     assert(float(mat.get_shader_parameter("density"))>early)
-                    assert(intro.shot_root.has_node("CollisionBoltSecond"))
+                    assert(intro.shot_root.has_node("CollisionBoltSecond/LightningShader"))
             if page==1:
                 assert(intro.shot_root.has_node("Ymir"))
             if page==3 and shot==0:
