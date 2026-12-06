@@ -217,7 +217,7 @@ func _scene() -> void:
         scene_environment.ssil_enabled = false
         scene_environment.glow_intensity = 0.45
         if page==0:
-            scene_environment.reflected_light_source = Environment.REFLECTED_SOURCE_DISABLED
+            scene_environment.reflected_light_source = Environment.REFLECTION_SOURCE_DISABLED
     stage.add_child(world_env)
     _update_camera()
     _sync_review()
