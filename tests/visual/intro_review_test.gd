@@ -64,6 +64,11 @@ func _run() -> void:
                     intro._seek_shot(3,0.9)
                     assert(float(mat.get_shader_parameter("density"))>early)
                     assert(intro.shot_root.has_node("CollisionBoltSecond/LightningShader"))
+            if page==2 and shot>=2:
+                var river := intro.shot_root.get_node("River")
+                assert(river.get_child_count()==22)
+                var water := (river.get_child(0) as MeshInstance3D).material_override as ShaderMaterial
+                assert(water.shader.resource_path.ends_with("intro_river.gdshader"))
             if page==1:
                 assert(intro.shot_root.has_node("Ymir"))
             if page==3 and shot==3:
@@ -85,6 +90,12 @@ func _run() -> void:
                     assert(not bool(spruce.get_meta("intro_terrain_fallback",true)))
                     var near_mesh := spruce.find_child("TreeNear",true,false) as MeshInstance3D
                     assert(near_mesh!=null and near_mesh.visibility_range_end>8.0)
+                    var found_shader := false
+                    for surface in range(near_mesh.mesh.get_surface_count()):
+                        var mat := near_mesh.get_active_material(surface) as ShaderMaterial
+                        if mat!=null and mat.shader.resource_path.ends_with("intro_tree.gdshader"):
+                            found_shader = true
+                    assert(found_shader)
             print("INTRO_SHOT ",Story.code(page,shot)," ready")
         if page==5:
             intro._seek_shot(3,0.0)

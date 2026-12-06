@@ -23,17 +23,34 @@ func _capture(intro, output: String) -> void:
         push_error("Cannot create capture directory: "+output)
         get_tree().quit(1)
         return
-    for shot in range(4):
-        intro._seek_shot(shot,0.74 if shot==3 else 0.55)
+    if RenderingServer.get_current_rendering_method()!="forward_plus":
+        push_error("Forward+ required; actual renderer: "+RenderingServer.get_current_rendering_method())
+        get_tree().quit(1)
+        return
+    print("INTRO_RENDERER ",RenderingServer.get_current_rendering_method()," ",RenderingServer.get_video_adapter_name()," engine=",Engine.get_version_info()["string"])
+    var shots := [[0,0,"1A"],[0,1,"1B"],[0,2,"1C"],[0,3,"1D"],[2,2,"3C-water"],[2,3,"3D-forest"],[3,3,"4D-Yggdrasill"],[4,0,"5A-forest"]]
+    for entry in shots:
+        while intro.page<int(entry[0]):
+            intro._review_page(1)
+        intro._seek_shot(int(entry[1]),0.92 if int(entry[0])==2 else 0.74)
+        if str(entry[2])=="3D-forest":
+            for tree_mesh in intro.shot_root.find_children("TreeNear","MeshInstance3D",true,false):
+                var spruce := tree_mesh as MeshInstance3D
+                var p := spruce.global_position
+                intro.camera.position = p+Vector3(3.3,1.8,4.0)
+                intro.camera.look_at(p+Vector3(0,1.7,0))
+                break
         # Allow particle pre-roll, shader compilation, and viewport updates.
-        await get_tree().create_timer(0.8).timeout
+        await get_tree().create_timer(1.5).timeout
+        for i in range(12):
+            await RenderingServer.frame_post_draw
         await RenderingServer.frame_post_draw
-        var image := get_viewport().get_texture().get_image()
+        var image: Image = intro.stage.get_viewport().get_texture().get_image()
         if image==null or image.is_empty():
             push_error("Empty viewport capture")
             get_tree().quit(1)
             return
-        var path := output.path_join("1%s.png"%["A","B","C","D"][shot])
+        var path := output.path_join(str(entry[2])+".png")
         if image.save_png(path)!=OK:
             push_error("Cannot save "+path)
             get_tree().quit(1)

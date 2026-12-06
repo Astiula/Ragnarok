@@ -205,7 +205,7 @@ func _load_shot(index: int) -> void:
     scene_light.rotation_degrees = Vector3(-35,-35,0)
     scene_light.light_color = Color("#d7e4f2")
     scene_light.light_energy = 1.4
-    scene_environment.background_color = Story.SKY[page]
+    scene_environment.background_color = Color.BLACK if page==0 else Story.SKY[page]
     scene_environment.ambient_light_color = Color("#9ba9bd")
     scene_environment.ambient_light_energy = 0.6
     scene_environment.fog_light_color = Story.SKY[page]
@@ -258,7 +258,7 @@ func _update_camera() -> void:
     if final_title.visible:
         (final_title.material as ShaderMaterial).set_shader_parameter("phase",elapsed-17.0)
     if page==0:
-        scene_environment.fog_density = 0.012
+        scene_environment.fog_density = 0.0
     elif page==1:
         scene_environment.fog_density = lerpf(0.085,0.018,Story.fraction(page,index,elapsed)) if index==3 else 0.060
         if index!=3 or Story.fraction(page,index,elapsed)<0.35:

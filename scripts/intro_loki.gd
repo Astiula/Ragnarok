@@ -78,6 +78,37 @@ static func _load_scene(path: String) -> PackedScene:
         return load(path) as PackedScene
     return null
 
+# Intro-only material overrides. Do not edit imported resources or production GLBs.
+static var _tree_materials: Dictionary = {}
+
+static func _tree_shader(mesh_node: MeshInstance3D) -> void:
+    if mesh_node.mesh == null:
+        return
+    for i in range(mesh_node.mesh.get_surface_count()):
+        var source := mesh_node.get_active_material(i) as StandardMaterial3D
+        if source==null or source.albedo_texture==null:
+            continue
+        var is_needle := "needle" in source.resource_name.to_lower() or source.transparency==BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+        var key := source.get_instance_id()
+        var mat: ShaderMaterial = _tree_materials.get(key)
+        if mat==null:
+            mat = ShaderMaterial.new()
+            mat.shader = preload("res://scripts/shaders/intro_tree.gdshader")
+            mat.set_shader_parameter("foliage",is_needle)
+            mat.set_shader_parameter("base_map",source.albedo_texture)
+            mat.set_shader_parameter("base_tint",source.albedo_color)
+            mat.set_shader_parameter("base_roughness",source.roughness)
+            mat.set_shader_parameter("cutoff",source.alpha_scissor_threshold if is_needle else 0.5)
+            if source.normal_enabled and source.normal_texture!=null:
+                mat.set_shader_parameter("has_normal",true)
+                mat.set_shader_parameter("normal_tex",source.normal_texture)
+            if source.roughness_texture!=null:
+                mat.set_shader_parameter("has_rough",true)
+                mat.set_shader_parameter("rough_tex",source.roughness_texture)
+                mat.set_shader_parameter("rough_channel",int(source.roughness_texture_channel))
+            _tree_materials[key] = mat
+        mesh_node.set_surface_override_material(i,mat)
+
 static func _terrain_prop(parent: Node3D, packed: PackedScene, pos: Vector3, factor: float, yaw: float, tree: bool) -> void:
     var prop: Node3D
     if packed != null:
@@ -122,6 +153,9 @@ static func _terrain_prop(parent: Node3D, packed: PackedScene, pos: Vector3, fac
         mid.visibility_range_end = far_begin
         far.visibility_range_begin = far_begin
         far.visibility_range_end = 0.0
+        if tree:
+            for mesh_node in [near,mid,far]:
+                _tree_shader(mesh_node)
     parent.add_child(prop)
     prop.position = pos
     prop.rotation.y = yaw

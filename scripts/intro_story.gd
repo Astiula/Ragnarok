@@ -235,10 +235,25 @@ static func _landscape(parent: Node3D, living: bool) -> void:
             _peak(peaks,Vector3(x,0,-33),4.0,height*2.5+2.0,Color("#9ba7ac"),i*0.31)
     if living:
         var river := _group(parent,"River")
+        var water := ShaderMaterial.new()
+        water.shader = preload("res://scripts/shaders/intro_river.gdshader")
         for i in range(22):
-            var z := float(i)*1.9-21.0
-            var tile := F.box(river,Vector3(sin(z*0.27)*3,0.035,z),Vector3(3.6,0.045,2.15),Color("#558da8"))
-            tile.rotation.y = cos(z*0.27)*0.35
+            var z0 := float(i)*1.9-21.95
+            var z1 := z0+1.9
+            var x0 := sin(z0*0.27)*3.0
+            var x1 := sin(z1*0.27)*3.0
+            var verts := [Vector3(x0-1.8,0.05,z0),Vector3(x0+1.8,0.05,z0),Vector3(x1+1.8,0.05,z1),Vector3(x1-1.8,0.05,z1)]
+            var uv := [Vector2(0,z0),Vector2(1,z0),Vector2(1,z1),Vector2(0,z1)]
+            var surface := SurfaceTool.new()
+            surface.begin(Mesh.PRIMITIVE_TRIANGLES)
+            for k in [0,1,2,0,2,3]:
+                surface.set_normal(Vector3.UP)
+                surface.set_uv(uv[k])
+                surface.add_vertex(verts[k])
+            var tile := MeshInstance3D.new()
+            tile.mesh = surface.commit()
+            tile.material_override = water
+            river.add_child(tile)
         var tree := L._load_scene(L.TREE)
         for i in range(64):
             var side := -1.0 if i%2==0 else 1.0
@@ -461,6 +476,8 @@ static func sample(world: Node3D, page: int, shot: int, elapsed: float) -> void:
         (world.get_node("Peaks") as Node3D).scale.y = lerpf(0.12,1.0,t)
     elif page == 2 and (shot==2 or shot==3):
         var river := world.get_node("River") as Node3D
+        var first_tile := river.get_child(0) as MeshInstance3D
+        (first_tile.material_override as ShaderMaterial).set_shader_parameter("phase",elapsed)
         var progress := lerpf(0.0,0.60,t) if shot==2 else lerpf(0.60,1.0,t)
         for i in range(river.get_child_count()):
             (river.get_child(i) as Node3D).visible = float(i)/float(river.get_child_count())<=progress

@@ -39,11 +39,13 @@ void fog(){
     q=q*3.1+vec3(seed,phase*scroll_speed,seed*0.43);
     vec3 warp=vec3(noise3(q+vec3(1,7,3)),noise3(q+vec3(8,2,4)),noise3(q+vec3(5,3,9)));
     float n=billow(q+(warp-0.5)*2.6);
-    float body=smoothstep(0.30,0.70,n);
+    float folds=billow(q*1.72+(warp-0.5)*3.1+vec3(2.7,4.2,0.8));
+    float body=smoothstep(0.34,0.76,n*0.77+folds*0.23);
+    float filament=pow(clamp(1.0-abs(2.0*folds-1.0),0.0,1.0),4.0);
     float edge=1.0-smoothstep(0.56,0.99,r);
-    DENSITY=max(0.0,density*opacity*body*edge*0.72);
+    DENSITY=max(0.0,density*opacity*body*edge*(0.62+0.38*filament));
     vec3 cold=mix(vec3(0.25,0.43,0.62),vec3(0.79,0.92,1.0),body);
     vec3 warm=mix(vec3(0.30,0.09,0.035),vec3(1.0,0.55,0.21),body);
     ALBEDO=neutral?vec3(0.81,0.88,0.93):(frost?cold:warm);
-    EMISSION=(neutral?vec3(0.45,0.57,0.67):(frost?vec3(0.20,0.40,0.65):vec3(0.85,0.24,0.035)))*(0.035+0.12*body+flash*0.75)*edge*body;
+    EMISSION=(neutral?vec3(0.45,0.57,0.67):(frost?vec3(0.20,0.40,0.65):vec3(0.85,0.24,0.035)))*(0.018+0.10*body+0.08*filament+flash*0.60)*edge*body;
 }

@@ -31,14 +31,19 @@ static func budget() -> float:
 static func emit(parent: Node3D, label: String, pos: Vector3, extent: Vector3, tint: Color, amount: int, size: float, velocity: Vector3, life: float = 5.0) -> Node3D:
     var ratio := budget()
     var mesh := QuadMesh.new()
-    mesh.size = Vector2.ONE*size
+    var spark := label in ["CosmicDust","IceCrystals","Embers","CollisionSparks","ArcSparks"]
+    mesh.size = Vector2(size*0.48,size*1.7) if spark else Vector2.ONE*size
     var mat := StandardMaterial3D.new()
     mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
     mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
     mat.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
     mat.albedo_texture = texture()
     mat.albedo_color = tint
-    mat.disable_fog = true
+    mat.disable_fog = not spark
+    if spark:
+        mat.emission_enabled = true
+        mat.emission = Color(tint.r,tint.g,tint.b)
+        mat.emission_energy_multiplier = 1.15
     mesh.material = mat
     if ratio<=0.0:
         # A small fixed set of soft quads, no per-particle simulation.
@@ -55,7 +60,7 @@ static func emit(parent: Node3D, label: String, pos: Vector3, extent: Vector3, t
         return layer
     var p := GPUParticles3D.new()
     p.name = label
-    p.amount = clampi(roundi(float(amount)*ratio),1,320)
+    p.amount = clampi(roundi(float(amount)*ratio),1,480 if spark else 320)
     p.lifetime = life
     p.preprocess = life
     p.fixed_fps = 24
@@ -70,7 +75,20 @@ static func emit(parent: Node3D, label: String, pos: Vector3, extent: Vector3, t
     process.initial_velocity_min = velocity.length()*0.35
     process.initial_velocity_max = velocity.length()
     process.scale_min = 0.55
-    process.scale_max = 1.4
+    process.scale_max = 1.15 if spark else 1.4
+    if spark:
+        process.angle_min = -180.0
+        process.angle_max = 180.0
+        process.angular_velocity_min = -25.0
+        process.angular_velocity_max = 25.0
+        process.radial_accel_min = -0.15
+        process.radial_accel_max = 0.1
+        var fade := Gradient.new()
+        fade.set_color(0,Color(1,1,1,1))
+        fade.set_color(1,Color(1,1,1,0))
+        var ramp := GradientTexture1D.new()
+        ramp.gradient = fade
+        process.color_ramp = ramp
     p.process_material = process
     p.draw_pass_1 = mesh
     parent.add_child(p)
@@ -112,7 +130,7 @@ static func bolt(parent: Node3D, label: String, a: Vector3, b: Vector3) -> Node3
     line.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
     group.add_child(line)
     line.transform = Transform3D(Basis(right,direction,normal),(a+b)*0.5)
-    emit(group,"ArcSparks",b,Vector3(0.3,0.3,0.3),Color(0.7,0.9,1,1),50,0.09,Vector3(0,0.4,0),0.7)
+    emit(group,"ArcSparks",b,Vector3(0.3,0.3,0.3),Color(0.7,0.9,1,1),80,0.022,Vector3(0,0.4,0),0.7)
     return group
 
 static func sample_bolt(arc: Node3D, seconds: float, visible_now: bool) -> void:
@@ -198,7 +216,7 @@ static func genesis_fog(parent: Node3D, label: String, frost: bool, pos: Vector3
     node.rotation.z = tilt
 
 static func genesis(world: Node3D, shot: int) -> void:
-    emit(world,"CosmicDust",Vector3(0,6,-18),Vector3(26,12,6),Color(0.65,0.83,1,0.8),240,0.11,Vector3(0.08,0.03,0),12.0)
+    emit(world,"CosmicDust",Vector3(0,6,-18),Vector3(26,12,6),Color(0.65,0.83,1,0.48),160,0.027,Vector3(0.08,0.03,0),12.0)
     if shot != 2:
         var cold_x := -4.5 if shot==3 else 0.0
         # Keep the established group name for review; small flakes, no round cloud sprites.
@@ -206,7 +224,7 @@ static func genesis(world: Node3D, shot: int) -> void:
         ice.name = "IceVortex"
         world.add_child(ice)
         ice.position = Vector3(cold_x,1,-1)
-        emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.65,0.86,1,0.8),140,0.10,Vector3(0,0.45,0),4.0)
+        emit(ice,"IceCrystals",Vector3(0,2,0),Vector3(4,3,2),Color(0.65,0.86,1,0.88),440,0.025,Vector3(0,0.45,0),4.0)
         genesis_fog(world,"IceVeil",true,Vector3(cold_x,2,-3.0),Vector2(21,13),0.25 if shot==0 else 0.82,1.7,0.10)
         genesis_fog(world,"IceVeilFront",true,Vector3(cold_x,2.4,-0.5),Vector2(17,12),0.22 if shot==0 else 0.78,9.3,-0.12)
         if shot!=0:
@@ -217,7 +235,7 @@ static func genesis(world: Node3D, shot: int) -> void:
         flame.name = "FireVortex"
         world.add_child(flame)
         flame.position = Vector3(hot_x,1,-1)
-        emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.55,0.13,0.94),200,0.11,Vector3(0,1.5,0),3.0)
+        emit(flame,"Embers",Vector3(0,2,0),Vector3(4,3,2),Color(1,0.55,0.13,0.94),480,0.029,Vector3(0,1.5,0),3.0)
         genesis_fog(world,"FireVeil",false,Vector3(hot_x,2.1,-1.7),Vector2(19,13),0.88,3.2,0.12)
         genesis_fog(world,"FireVeilFront",false,Vector3(hot_x+1.6,1.6,1.0),Vector2(14,11),0.70,11.8,-0.38)
     if volumetric():
@@ -233,7 +251,7 @@ static func genesis(world: Node3D, shot: int) -> void:
         var steam_mat := fog_material(steam)
         steam_mat.set_shader_parameter("neutral",true)
         steam_mat.set_shader_parameter("density",0.0)
-        emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.8,0.35,0.9),200,0.13,Vector3(0,1.4,0),2.5)
+        emit(world,"CollisionSparks",Vector3(0,2,0),Vector3(2,2,2),Color(1,0.8,0.35,0.9),400,0.032,Vector3(0,1.4,0),2.5)
         bolt(world,"CollisionBolt",Vector3(-3,4,0),Vector3(3,1,0))
         bolt(world,"CollisionBoltSecond",Vector3(-2.6,1,0.6),Vector3(2.4,4,0.6))
 
@@ -357,9 +375,10 @@ void sky() {
     vec3 col = mix(night,day,daylight);
     vec2 grid = SKY_COORDS * vec2(640.0,320.0);
     float stars = step(0.992,hash(floor(grid))) * (1.0-smoothstep(0.06,0.33,length(fract(grid)-0.5)));
-    col += vec3(0.72,0.85,1.0)*stars*(1.0-daylight);
-    float nebula = pow(max(0.0,sin(dir.x*7.0+sin(dir.z*6.0))*cos(dir.y*5.0)),3.0);
-    col += vec3(0.17,0.08,0.35)*nebula*cosmic;
+    col += vec3(0.72,0.85,1.0)*stars*(1.0-daylight)*(1.0-cosmic);
+    // No colored nebula in primordial space.
+    col = mix(col,vec3(0.0),cosmic);
+    col += vec3(0.56,0.65,0.78)*stars*cosmic*0.34;
     float sun = pow(max(dot(dir,normalize(vec3(-0.35,0.32,-0.8))),0.0),180.0);
     col += vec3(1.0,0.69,0.28)*sun*(daylight+divine);
     col += vec3(0.23,0.14,0.035)*divine*pow(1.0-h,2.0);
