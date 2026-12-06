@@ -40,11 +40,12 @@ func _run() -> void:
             intro.review_status.hide()
             await create_timer(0.5).timeout
             await _capture(output,Story.code(page,shot))
-        if page==5:
-            intro._seek_shot(2,0.92)
+        if page==4:
+            intro._seek_shot(3,0.92)
             intro.review_controls.hide()
             intro.review_status.hide()
-            await _capture(output,"6C_kajdany")
+            await _capture(output,"5D_uwolnienie")
+        if page==5:
             intro._seek_shot(3,0.94)
             intro.review_controls.hide()
             intro.review_status.hide()

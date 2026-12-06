@@ -2,22 +2,23 @@ extends RefCounted
 ## Deterministic cinematic blockout: 24 timed shots, independent of production assets.
 const F = preload("res://scripts/character_factory.gd")
 const L = preload("res://scripts/intro_loki.gd")
+const VFX = preload("res://scripts/intro_v2_fx.gd")
 const STARTS = [
-    [0.0, 2.0, 5.0, 8.0],
-    [0.0, 3.0, 6.0, 9.0],
-    [0.0, 3.0, 6.0, 10.0],
-    [0.0, 4.0, 8.0, 11.0],
-    [0.0, 3.0, 5.5, 9.0],
-    [0.0, 3.0, 6.0, 10.0],
+    [0.0, 5.0, 10.0, 15.0],
+    [0.0, 4.0, 8.0, 12.0],
+    [0.0, 4.0, 10.0, 15.0],
+    [0.0, 6.0, 12.0, 17.0],
+    [0.0, 4.0, 8.0, 12.0],
+    [0.0, 4.0, 8.0, 12.0],
 ]
-const LENGTHS = [10.0, 12.0, 13.0, 15.0, 12.0, 13.0]
+const LENGTHS = [20.0, 16.0, 20.0, 24.0, 20.0, 20.0]
 const NAMES = [
     ["Otchłań", "Niflheim", "Muspellheim", "Zderzenie żywiołów"],
     ["Zarys olbrzyma", "Ymir powstaje", "Twarz Ymira", "Ymir i Audhumla"],
     ["Trzej bracia", "Wyrastają góry", "Rzeki i życie", "Pierwszy świt"],
     ["Asgard ponad chmurami", "Przelot przez Bifrost", "Brama bogów", "Yggdrasill"],
-    ["Loki na ławie", "Dłonie i kajdany", "Twarz Lokiego", "Więzienie wśród drzew"],
-    ["Armia bogów", "Surtur i Thrym", "Potwory i zerwanie kajdan", "Początek bitwy"],
+    ["Loki na skale", "Kajdany i kamień", "Twarz Lokiego", "Zerwanie kajdan i potomstwo"],
+    ["Armia bogów", "Thrym i lodowi giganci", "Surtur i płomienni giganci", "Początek bitwy"],
 ]
 const CUES = [
     ["rumble", "wind", "fire", "impact"],
@@ -37,17 +38,17 @@ const CAM = [
      [Vector3(0.55,5.15,3.4),Vector3(0.3,5.3,2.8),Vector3(0,5.45,0),36.0],
      [Vector3(9,4,14),Vector3(10,4.4,16),Vector3(2,2.8,0),63.0]],
     [[Vector3(0,2.1,10),Vector3(0,2.4,8.5),Vector3(0,1.8,-2.5),62.0],
-     [Vector3(0,3,12),Vector3(0,7,11),Vector3(0,4,-3),60.0],
-     [Vector3(-9,6,12),Vector3(2,5,6),Vector3(0,0,-5),63.0],
-     [Vector3(2,8,14),Vector3(2,10,19),Vector3(0,1,-6),68.0]],
-    [[Vector3(15,9,23),Vector3(12,7,18),Vector3(0,4,-5),58.0],
-     [Vector3(0,2.2,18),Vector3(0,2.1,5),Vector3(0,3,-7),57.0],
+     [Vector3(0,1.6,17),Vector3(0,2.4,15),Vector3(0,3.8,-7),70.0],
+     [Vector3(-8,1.6,17),Vector3(1,1.9,12),Vector3(0,1.0,-8),70.0],
+     [Vector3(2,1.8,20),Vector3(2,2.8,27),Vector3(0,1.5,-11),72.0]],
+    [[Vector3(32,16,42),Vector3(26,12,34),Vector3(0,5,-12),70.0],
+     [Vector3(0,2.5,32),Vector3(0,2.3,5),Vector3(0,3,-7),65.0],
      [Vector3(-2,1.9,6),Vector3(1.5,2.1,1.5),Vector3(0,2.7,-8),61.0],
-     [Vector3(8,2,9),Vector3(9,8,11),Vector3(0,7,-4),65.0]],
+     [Vector3(20,2,26),Vector3(22,11,30),Vector3(0,15,-9),76.0]],
     [],
-    [[Vector3(-8,2.0,8),Vector3(-4,1.7,8),Vector3(-4,1.5,-1),60.0],
-     [Vector3(5,1.8,12),Vector3(3,2,9),Vector3(3,3,0),62.0],
-     [Vector3(1.0,2.0,7.0),Vector3(0.5,2.2,5),Vector3(0,2,-1),58.0],
+    [[Vector3(-8,2.0,13),Vector3(-4,1.7,10),Vector3(-4,1.5,-1),60.0],
+     [Vector3(5,1.8,14),Vector3(3,2,10),Vector3(3,3,0),62.0],
+     [Vector3(1.0,2.0,13),Vector3(0.5,2.2,9),Vector3(0,2.5,-1),58.0],
      [Vector3(0,9,18),Vector3(0,10,20),Vector3(0,1,0),68.0]],
 ]
 const SKY = [Color("#111824"),Color("#536879"),Color("#849aa8"),Color("#a3b8cd"),Color("#101b20"),Color("#272c3e")]
@@ -75,10 +76,13 @@ static func frame_camera(camera: Camera3D, page: int, shot: int, elapsed: float)
         return
     var u := fraction(page, shot, elapsed)
     var t := u * u * (3.0 - 2.0 * u)
-    if page == 5 and shot == 2 and u >= 0.67:
-        camera.position = Vector3(0.65,1.55,2.6)
-        camera.fov = 39.0
-        camera.look_at(Vector3(0,1.05,0.8))
+    if page == 5 and shot == 3:
+        var target := Vector3(0,1.0,0)
+        var height := lerpf(1.6,8.0,t)
+        var distance := lerpf(15.0,40.0,t)
+        camera.fov = lerpf(70.0,120.0,t)
+        camera.position = Vector3(0,height,sqrt(distance*distance-pow(height-target.y,2)))
+        camera.look_at(target)
         return
     var data: Array = CAM[page][shot]
     var start: Vector3 = data[0]
@@ -109,6 +113,21 @@ static func _actor(parent: Node3D, label: String, team: int, pos: Vector3, facto
             if child is MeshInstance3D:
                 child.hide()
     return model
+
+static func _ground_actor(model: Node3D) -> void:
+    # Compute actual lowest visible geometry in parent coordinates, not model origin.
+    var lowest := INF
+    for child in model.find_children("*","MeshInstance3D",true,false):
+        var mesh := child as MeshInstance3D
+        if mesh.mesh == null or not mesh.is_visible_in_tree():
+            continue
+        var bounds := mesh.get_aabb()
+        for i in range(8):
+            var corner := bounds.get_endpoint(i)
+            var p := model.get_parent_node_3d().to_local(mesh.to_global(corner))
+            lowest = minf(lowest,p.y)
+    if is_finite(lowest):
+        model.position.y -= lowest
 
 static func _floor(parent: Node3D, color: Color, size: float = 36.0) -> void:
     F.box(parent,Vector3(0,-0.25,0),Vector3(size,0.5,size),color)
@@ -187,8 +206,10 @@ static func _cow(parent: Node3D, pos: Vector3) -> void:
         if model != null:
             parent.add_child(model)
             model.position = pos
+            model.rotation.y = PI - 0.55
             return
     var cow := _group(parent,"AudhumlaPrototype",pos)
+    cow.rotation.y = PI - 0.55
     var white := Color("#dbdad0")
     F.sphere(cow,Vector3(0,1.2,0),Vector3(1.4,1.1,2.3),white)
     F.sphere(cow,Vector3(0,1.55,-1.15),Vector3(0.65,0.85,0.85),white)
@@ -222,28 +243,42 @@ static func _landscape(parent: Node3D, living: bool) -> void:
 static func _hall(parent: Node3D, pos: Vector3, size: Vector3) -> void:
     var hall := _group(parent,"Hall",pos)
     F.box(hall,Vector3(0,size.y*0.5,0),size,Color("#bdad89"))
-    var roof := CylinderMesh.new()
-    roof.radial_segments = 4
-    roof.top_radius = 0.0
-    roof.bottom_radius = size.x*0.78
-    roof.height = size.y*0.60
-    var cap := F.part(hall,roof,Vector3(0,size.y*1.3,0),Color("#866839"))
-    cap.rotation.y = PI*0.25
-    cap.scale.z = size.z/size.x
+    # Gable roof: two joined planes extending slightly beyond the walls.
+    var rise := size.y*0.38
+    var half := size.x*0.56
+    var roof_length := sqrt(half*half+rise*rise)
+    for side in [-1.0,1.0]:
+        var cap := F.box(hall,Vector3(float(side)*half*0.5,size.y+rise*0.5,0),Vector3(roof_length,0.14,size.z*1.12),Color("#866839"))
+        cap.rotation.z = -float(side)*atan2(rise,half)
+    for z in [-1.0,1.0]:
+        var gable := ImmediateMesh.new()
+        gable.surface_begin(Mesh.PRIMITIVE_TRIANGLES,F.material(Color("#a99878")))
+        gable.surface_add_vertex(Vector3(-size.x*0.5,size.y,float(z)*size.z*0.5))
+        gable.surface_add_vertex(Vector3(0,size.y+rise,float(z)*size.z*0.5))
+        gable.surface_add_vertex(Vector3(size.x*0.5,size.y,float(z)*size.z*0.5))
+        gable.surface_end()
+        var g := MeshInstance3D.new()
+        g.mesh = gable
+        hall.add_child(g)
     F.box(hall,Vector3(0,size.y*0.33,size.z*0.51),Vector3(size.x*0.30,size.y*0.66,0.08),Color("#443c38"))
     for side in [-1.0,1.0]:
         F.cylinder(hall,Vector3(side*size.x*0.39,size.y*0.5,size.z*0.56),0.19,size.y,Color("#e2cd9e"))
 
 static func _asgard(parent: Node3D, shot: int) -> void:
-    _floor(parent,Color("#777973"),30.0)
-    F.box(parent,Vector3(0,0.25,-8),Vector3(18,0.5,14),Color("#918c79"))
+    _floor(parent,Color("#777973"),64.0)
+    F.box(parent,Vector3(0,0.25,-12),Vector3(40,0.5,34),Color("#918c79"))
+    for i in range(24):
+        var side := -1.0 if i%2==0 else 1.0
+        var row := floori(float(i)/6.0)
+        var column := floori(float(i%6)/2.0)
+        _hall(parent,Vector3(side*(4.8+column*5.5),0.5,-2.0-row*7.0),Vector3(3.2,2.4+float(i%3)*0.45,3.2))
     _hall(parent,Vector3(0,0.5,-9),Vector3(5.8,4.6,4.4))
     for side in [-1.0,1.0]:
         _hall(parent,Vector3(side*5.4,0.5,-10),Vector3(3.2,3.2,3.0))
         _hall(parent,Vector3(side*7.0,0.5,-5),Vector3(2.2,2.8,2.4))
     var colors: Array[Color] = [Color("#bd6265"),Color("#dbab62"),Color("#ded78d"),Color("#79b499"),Color("#75a6db"),Color("#a68cc5")]
     for i in range(6):
-        F.box(parent,Vector3((i-2.5)*0.58,0.10,7.0),Vector3(0.58,0.20,27.0),colors[i])
+        F.box(parent,Vector3((i-2.5)*0.58,0.10,15.0),Vector3(0.58,0.20,45.0),colors[i])
     for i in range(6):
         for side in [-1.0,1.0]:
             F.cylinder(parent,Vector3(side*2.05,0.75,float(i)*3.0-1),0.14,1.5,Color("#bcaa87"))
@@ -251,27 +286,34 @@ static func _asgard(parent: Node3D, shot: int) -> void:
         for i in range(4):
             _actor(parent,"Einheriar",0,Vector3(-3.1 if i%2==0 else 3.1,0.2,-2.0-float(i)*1.5),0.75,PI)
     if shot == 3:
-        var tree := _group(parent,"WorldTree",Vector3(0,0,-3.5))
-        F.cylinder(tree,Vector3(0,6,0),1.2,12.0,Color("#554936"))
-        for i in range(8):
-            var a := float(i)*TAU/8.0
-            var end := Vector3(cos(a)*5.5,10.5+float(i%3)*1.3,sin(a)*5.5)
-            L._limb(tree,Vector3(0,6.0,0),end,0.42,Color("#554936"))
-            F.sphere(tree,end,Vector3(6,3.5,6),Color("#4e704c"))
+        var tree := _group(parent,"WorldTree",Vector3(0,0,-12))
+        F.cylinder(tree,Vector3(0,10.5,0),1.65,21.0,Color("#554936"))
+        for i in range(14):
+            var a := float(i)*TAU/14.0
+            var start := Vector3(0,9.0+float(i%4)*2.1,0)
+            var tip := Vector3(cos(a)*8.5,20.0+float(i%3)*2.1,sin(a)*8.5)
+            L._limb(tree,start,tip,0.54,Color("#554936"))
+            for j in range(4):
+                var direction := a+(float(j)-1.5)*0.42
+                var end := tip+Vector3(cos(direction)*3.2,2.4+float(j%2)*1.4,sin(direction)*3.2)
+                L._limb(tree,tip,end,0.18,Color("#554936"))
+                F.sphere(tree,end,Vector3(4.5,2.8,4.5),Color("#4e704c"))
 
-static func _army(parent: Node3D, team: int, side: float, count: int) -> void:
+static func _army(parent: Node3D, team: int, side: float, count: int, frontal: bool = false) -> void:
     var army := _group(parent,"Gods" if team==0 else "Giants")
     for i in range(count):
         var x := side*(3.0+float(i%3)*1.5)
         var z := (floorf(float(i)/3.0)-1.0)*2.2
-        _actor(army,"Einheriar" if team==0 else "Lodowy gigant",team,Vector3(x,0,z),0.74 if team==0 else 0.9, -side*PI*0.5)
+        _actor(army,"Einheriar" if team==0 else "Lodowy gigant",team,Vector3(x,0,z),0.74 if team==0 else 0.9, PI if frontal else -side*PI*0.5)
     var banner := _group(army,"Banner",Vector3(side*3.1,0,-2))
     F.cylinder(banner,Vector3(0,1.9,0),0.04,3.8,Color("#5a4637"))
     F.box(banner,Vector3(0.47,3.18,0),Vector3(0.95,0.9,0.05),Color("#374f72") if team==0 else Color("#813c30"))
 
 static func build(stage: Node3D, page: int, shot: int) -> Node3D:
     if page == 4:
-        return L.build(stage,"res://assets/packs/default/landmarks/loki_prison/loki_prison.tscn")
+        var prison := L.build(stage,"res://assets/packs/default/landmarks/loki_prison/loki_prison.tscn")
+        VFX.decorate(prison,page,shot)
+        return prison
     var world := _group(stage,"Shot_" + code(page,shot))
     match page:
         0:
@@ -292,7 +334,8 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
             _floor(world,Color("#9db2be"))
             for i in range(8):
                 _peak(world,Vector3(float(i-4)*3.5,0,-6),2.2,3.5+float(i%4),Color("#8ab6ca"),i*0.9)
-            _actor(world,"Ymir",1,Vector3.ZERO,1.55,PI,"Ymir")
+            var ymir := _actor(world,"Ymir",1,Vector3.ZERO,1.55,PI,"Ymir")
+            _ground_actor(ymir)
             if shot < 2:
                 _steam(world,12,4)
             if shot == 3:
@@ -310,58 +353,52 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
         3:
             _asgard(world,shot)
         5:
-            _floor(world,Color("#56514a"))
+            _floor(world,Color("#56514a"),80.0)
             var rock := L._load_scene(L.ROCK)
-            for i in range(6):
-                L._terrain_prop(world,rock,Vector3(float(i-3)*4,0,-7.5),1.4,i*1.2,false)
+            for i in range(16):
+                L._terrain_prop(world,rock,Vector3(float(i%8-4)*5.2,0,-8.5-floorf(float(i)/8.0)*7.0),1.4,i*1.2,false)
             match shot:
                 0:
-                    _army(world,0,-1.0,8)
+                    _army(world,0,-1.0,12,true)
                     _actor(world,"Odin",0,Vector3(-2.2,0,-0.7),1.15,PI)
                     _actor(world,"Thor",0,Vector3(-4.3,0,-2.2),1.15,PI)
                 1:
-                    _actor(world,"Surtur",1,Vector3(0.7,0,-1),1.7,PI)
-                    _actor(world,"Thrym",1,Vector3(5.3,0,-1),1.55,PI)
-                    for i in range(4):
-                        _actor(world,"Plomienny gigant" if i%2==0 else "Lodowy gigant",1,Vector3(float(i)*2.8-2,0,-5),0.85,PI)
-                    _glow(world,Vector3(-1,0.3,1),Vector3(4,0.6,2),Color("#e47435"))
+                    F.box(world,Vector3(3,0.018,-2),Vector3(32,0.034,29),Color("#8fb5cc"))
+                    _actor(world,"Thrym",1,Vector3(3,0,-1),1.8,PI)
+                    for i in range(6):
+                        _actor(world,"Lodowy gigant",1,Vector3(float(i%3)*3.0-1.0,0,-4.5-floorf(float(i)/3.0)*3.2),1.05,PI)
+                    for i in range(12):
+                        _peak(world,Vector3(float(i%6-3)*4.0,0,-9.0-floorf(float(i)/6.0)*5.0),2.3,4.5+float(i%4),Color("#7faecc"),i*0.8)
                 2:
-                    var beasts := _group(world,"Beasts")
-                    _actor(beasts,"Fenris",1,Vector3(-2,0,0),2.3,PI)
-                    _actor(beasts,"Jormungandr",1,Vector3(3,0,-2),2.0,PI)
-                    var cutaway := _group(world,"ChainCutaway")
-                    var loki := L._seated_loki()
-                    cutaway.add_child(loki)
-                    loki.position = Vector3(0,0.94,0.78)
-                    loki.rotation.y = PI
-                    (loki.get_node("WristChain") as Node3D).hide()
-                    F.box(cutaway,Vector3(0,0.86,0.78),Vector3(1.7,0.15,0.6),Color("#4b392b"))
-                    var metal := Color("#79818a")
-                    for side in [-1.0,1.0]:
-                        var chain := _group(cutaway,"ChainLeft" if side<0 else "ChainRight",Vector3(side*0.20,1.02,1.24))
-                        for i in range(3):
-                            var link := TorusMesh.new()
-                            link.inner_radius = 0.034
-                            link.outer_radius = 0.063
-                            var ring := F.part(chain,link,Vector3(-side*float(i)*0.065,-float(i)*0.024,0),metal,0.8)
-                            ring.rotation.x = PI*0.5 if i%2==0 else 0.0
-                    cutaway.hide()
+                    _actor(world,"Surtur",1,Vector3(0,0,-1),1.8,PI)
+                    for i in range(6):
+                        _actor(world,"Plomienny gigant",1,Vector3(float(i%3-1)*3.5,0,-4.5-floorf(float(i)/3.0)*3.2),1.0,PI,"FlameGiant%d"%i)
+                    for i in range(9):
+                        _glow(world,Vector3(sin(float(i)*0.85)*6,0.06,float(i)*2.0-9),Vector3(2.8,0.13,1.6),Color("#f4792d"))
+                    for i in range(8):
+                        _peak(world,Vector3(float(i-4)*4,0,-13),2.5,3.5+float(i%3)*1.6,Color("#392d30"),i*0.55)
                 3:
                     _army(world,0,-1.0,8)
                     _army(world,1,1.0,8)
                     _actor(world,"Odin",0,Vector3(-2.2,0,0),1.10,PI*0.5,"OdinLeader")
                     _actor(world,"Surtur",1,Vector3(3.2,0,0),1.25,-PI*0.5,"SurturLeader")
+    VFX.decorate(world,page,shot)
     return world
 
 static func sample(world: Node3D, page: int, shot: int, elapsed: float) -> void:
     var t := fraction(page,shot,elapsed)
-    if page == 0 and shot == 3:
+    if page == 0 and (shot==1 or shot==2):
+        var element := world.get_node("Ice" if shot==1 else "Fire") as Node3D
+        element.scale = Vector3.ONE*lerpf(0.72,1.0,t)
+    elif page == 0 and shot == 3:
         (world.get_node("Ice") as Node3D).position.x = lerpf(-6,-2.1,t)
         (world.get_node("Fire") as Node3D).position.x = lerpf(6,2.1,t)
         (world.get_node("Steam") as Node3D).scale = Vector3.ONE*lerpf(0.3,2.8,t)
     elif page == 1:
         var ymir := world.get_node("Ymir") as Node3D
-        ymir.position.y = lerpf(-2.1,0.0,t) if shot==0 else (lerpf(-1.1,0.0,t) if shot==1 else 0.0)
+        # Feet stay grounded; the reveal is produced by camera and mist.
+        if shot==0 or shot==1:
+            ymir.rotation.y = PI
         if shot==2:
             ymir.rotation.y = PI + lerpf(-0.13,0.13,t)
     elif page == 2 and shot == 1:
@@ -369,16 +406,7 @@ static func sample(world: Node3D, page: int, shot: int, elapsed: float) -> void:
     elif page == 2 and shot == 2:
         (world.get_node("River") as Node3D).scale.z = lerpf(0.15,1.0,t)
     elif page == 4:
-        var head := world.get_node_or_null("SeatedLoki/Head") as Node3D
-        if head != null:
-            head.rotation.x = lerpf(-0.20,0.03,t) if shot==2 else (-0.20 if shot<2 else 0.03)
-    elif page == 5 and shot == 2:
-        var cutaway := world.get_node("ChainCutaway") as Node3D
-        (world.get_node("Beasts") as Node3D).visible = t<0.67
-        cutaway.visible = t>=0.67
-        var snap := clampf((t-0.77)/0.23,0,1)
-        (cutaway.get_node("ChainLeft") as Node3D).position.x = -0.20 - snap*0.32
-        (cutaway.get_node("ChainRight") as Node3D).position.x = 0.20 + snap*0.32
+        L.sample(world,shot,t)
     elif page == 5 and shot == 3:
         (world.get_node("Gods") as Node3D).position.x = t*1.4
         (world.get_node("Giants") as Node3D).position.x = -t*1.4

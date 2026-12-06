@@ -1,8 +1,8 @@
 extends Control
-const PAGES = ["W zaczątkach świata za czasów Ymira\nNi piasku, ni morza, ni chłodnych bałwanów,\nNie było ziemi i nie było niebios,\nNi traw nie było — lecz czeluść otchłani.","Na północy panował lodowy Niflheim, na południu płonął Muspellheim. Z topniejącego lodu narodził się Ymir, ojciec lodowych gigantów, oraz krowa Aundumla.","Odyn, Wili i We stworzyli świat z ciała Ymira. Z jego kości powstały góry, z krwi morza, a z czaszki niebo.","Bogowie wznieśli Asgard i połączyli go z ziemią Tęczowym Mostem. Nad światem rozpostarł konary Yggdrasil, Drzewo Życia.","Loki, przykuty do skały, czekał na nadejście ostatniej bitwy. Jego potomstwo — Hela, Fenris i Jormungandr — zwiastowało zagładę.","Nadchodzi Ragnarök. Surtur prowadzi płomiennych gigantów, Thrym lodowych. Loki zrywa kajdany. Rozpoczyna się bitwa o los świata."]
+const PAGES = ["W zaczątkach świata za czasów Ymira\nNi piasku, ni morza, ni chłodnych bałwanów,\nNie było ziemi i nie było niebios,\nNi traw nie było — lecz czeluść otchłani.","Na północy panował lodowy Niflheim, na południu płonął Muspellheim. Z topniejącego lodu narodził się Ymir, ojciec lodowych gigantów, oraz krowa Aundumla.","Odyn, Wili i We stworzyli świat z ciała Ymira. Z jego kości powstały góry, z krwi morza, a z czaszki niebo.","Bogowie wznieśli Asgard i połączyli go z ziemią Tęczowym Mostem. Nad światem rozpostarł konary Yggdrasil, Drzewo Życia.","Loki, przykuty do skały, czekał na nadejście ostatniej bitwy. Gdy nadszedł czas Ragnaröku, zerwał więzy. Fenrir i Jörmungandr przyłączyli się do niego, zwiastując zagładę świata.","Nadszedł Ragnarök. Thrym prowadzi zastępy lodowych gigantów, a Surtur przybywa z armią płomieni. Bogowie Asgardu stają naprzeciw sił Chaosu. Rozpoczyna się bitwa o los dziewięciu światów."]
 const HEADINGS = ["GINNUNGAGAP","NARODZINY YMIRA","STWORZENIE ŚWIATA","ASGARD","LOKI","RAGNARÖK"]
 const LOKI_PRISON := "res://assets/packs/default/landmarks/loki_prison/loki_prison.tscn"
-const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
+const TIMES = [20.0,16.0,20.0,24.0,20.0,20.0]
 const Factory = preload("res://scripts/character_factory.gd")
 const LokiScene = preload("res://scripts/intro_loki.gd")
 const Story = preload("res://scripts/intro_story.gd")
@@ -26,7 +26,8 @@ var active_shot := -1
 var scene_light: DirectionalLight3D
 var scene_environment: Environment
 var sfx: AudioStreamPlayer
-var final_title: Label
+var final_title: TextureRect
+var intro_sky: Sky
 var caption_backdrop: ColorRect
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -75,13 +76,19 @@ func _ready() -> void:
     skip.offset_top = 25
     skip.offset_bottom = 75
     skip.pressed.connect(queue_free)
-    final_title = Label.new()
-    final_title.text = "RAGNARÖK"
-    final_title.add_theme_font_size_override("font_size", 80)
-    final_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-    final_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    final_title = TextureRect.new()
+    final_title.texture = preload("res://assets/packs/default/intro/ragnarok_wordmark.svg")
+    final_title.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+    final_title.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+    var logo_mat := ShaderMaterial.new()
+    logo_mat.shader = preload("res://scripts/shaders/intro_wordmark.gdshader")
+    final_title.material = logo_mat
     add_child(final_title)
     final_title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    final_title.offset_left = 100
+    final_title.offset_right = -100
+    final_title.offset_top = 150
+    final_title.offset_bottom = -220
     final_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
     final_title.hide()
     _build_review_controls()
@@ -110,14 +117,16 @@ func _scene() -> void:
     stage.add_child(camera)
     camera.current = true
     camera.near = 0.05
-    camera.far = 150.0
+    camera.far = 250.0
     scene_light = DirectionalLight3D.new()
     stage.add_child(scene_light)
     scene_light.shadow_enabled = true
     var world_env := WorldEnvironment.new()
     scene_environment = Environment.new()
     world_env.environment = scene_environment
-    scene_environment.background_mode = Environment.BG_COLOR
+    intro_sky = Story.VFX.make_sky()
+    scene_environment.sky = intro_sky
+    scene_environment.background_mode = Environment.BG_SKY if page in [0,2,3] else Environment.BG_COLOR
     scene_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
     scene_environment.fog_enabled = true
     stage.add_child(world_env)
@@ -128,7 +137,7 @@ func _scene() -> void:
 
 func _load_shot(index: int) -> void:
     if shot_root != null and is_instance_valid(shot_root):
-        # The four Loki frames share the same bench and enclosure.
+        # The four Loki frames share the same rock and enclosure.
         if page != 4:
             stage.remove_child(shot_root)
             shot_root.queue_free()
@@ -180,8 +189,20 @@ func _update_camera() -> void:
         _load_shot(index)
     Story.sample(shot_root,page,index,elapsed)
     Story.frame_camera(camera,page,index,elapsed)
-    final_title.visible = page==5 and index==3 and elapsed>=11.5
-    final_title.modulate.a = clampf((elapsed-11.5)*2.0,0,1) if final_title.visible else 0.0
+    final_title.visible = page==5 and index==3 and elapsed>=17.0
+    final_title.modulate.a = clampf((elapsed-17.0)/1.2,0,1) if final_title.visible else 0.0
+    var sky_mat := intro_sky.sky_material as ShaderMaterial
+    var daylight := clampf((elapsed-4.0)/15.0,0.0,1.0) if page==2 else (1.0 if page==3 else 0.0)
+    sky_mat.set_shader_parameter("daylight",daylight)
+    sky_mat.set_shader_parameter("cosmic",1.0 if page==0 else 0.0)
+    sky_mat.set_shader_parameter("divine",1.0 if page==3 else 0.0)
+    if page==2:
+        scene_light.light_energy = lerpf(0.28,1.65,daylight)
+        scene_light.light_color = Color("#8ba8e9").lerp(Color("#ffe2b0"),daylight)
+        scene_environment.ambient_light_energy = lerpf(0.22,0.72,daylight)
+        scene_environment.fog_light_color = Color("#222b47").lerp(Color("#a8c7d9"),daylight)
+    if final_title.visible:
+        (final_title.material as ShaderMaterial).set_shader_parameter("phase",elapsed-17.0)
     if page == 0 and index == 3:
         scene_environment.fog_density = lerpf(0.025,0.15,Story.fraction(page,index,elapsed))
     elif page == 1 and index == 0:

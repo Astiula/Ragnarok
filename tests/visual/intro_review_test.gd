@@ -12,7 +12,7 @@ func _run() -> void:
         for shot in range(4):
             assert(Story.shot_end(page,shot)>Story.STARTS[page][shot])
         total += Story.LENGTHS[page]
-    assert(total==75.0)
+    assert(total==120.0)
     var intro := Intro.new()
     root.add_child(intro)
     await process_frame
@@ -29,18 +29,26 @@ func _run() -> void:
             assert(intro.active_shot==shot)
             assert(is_instance_valid(intro.shot_root))
             assert(intro.camera.position.is_finite())
-            assert(intro.camera.fov>20 and intro.camera.fov<90)
+            assert(intro.camera.fov>20 and intro.camera.fov<=120.0)
             if page==4:
-                assert(intro.shot_root.has_node("Bench"))
+                assert(intro.shot_root.has_node("StoneSeat") and not intro.shot_root.has_node("Bench"))
                 var loki := intro.shot_root.get_node("SeatedLoki") as Node3D
-                assert(absf(loki.position.y-0.94)<0.001)
+                assert(loki.position.y>=1.136 and loki.position.y<=1.48)
                 assert(intro.camera.position.z>loki.position.z)
+                if shot==3:
+                    intro._seek_shot(3,0.95)
+                    assert((intro.shot_root.get_node("Portents") as Node3D).visible)
                 assert(intro.shot_root.get_node("RockEnclosure").get_child_count()==6)
                 assert(intro.shot_root.get_node("ForestEnclosure").get_child_count()==18)
             print("INTRO_SHOT ",Story.code(page,shot)," ready")
         if page==5:
-            intro._seek_shot(2,0.95)
-            assert((intro.shot_root.get_node("ChainCutaway") as Node3D).visible)
+            intro._seek_shot(3,0.0)
+            assert(absf(intro.camera.fov-70.0)<0.01)
+            assert(absf(intro.camera.position.distance_to(Vector3(0,1,0))-15.0)<0.01)
+            intro.elapsed=20.0
+            intro._update_camera()
+            assert(absf(intro.camera.fov-120.0)<0.01)
+            assert(absf(intro.camera.position.distance_to(Vector3(0,1,0))-40.0)<0.01)
             intro._seek_shot(3,0.95)
             assert(intro.final_title.visible)
     intro._seek_shot(0)
@@ -52,5 +60,5 @@ func _run() -> void:
     assert(not intro.review_mode)
     intro.queue_free()
     await process_frame
-    print("INTRO_REVIEW_PASS shots=24 duration=75")
+    print("INTRO_REVIEW_PASS shots=24 duration=120")
     quit()
