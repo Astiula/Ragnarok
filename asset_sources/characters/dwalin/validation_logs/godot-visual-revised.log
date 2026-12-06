@@ -1,0 +1,30 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+WARNING: XOpenIM failed
+     at: DisplayServerX11 (platform/linuxbsd/x11/display_server_x11.cpp:6973)
+WARNING: XCreateIC couldn't create wd.xic
+     at: _create_window (platform/linuxbsd/x11/display_server_x11.cpp:6568)
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+DWALIN_SKIN DwalinBody triangles=38802 blended=10943
+DWALIN_SKIN DwalinLOD1 triangles=19500 blended=6051
+DWALIN_SKIN DwalinLOD2 triangles=5850 blended=2364
+DWALIN_SKIN DwalinLOD3 triangles=1444 blended=900
+DWALIN_SKIN DwalinLOD4 triangles=461 blended=491
+DWALIN_BUDGET tier_triangle_totals=[38802, 19500, 5850, 1444, 461]
+DWALIN_RUNTIME bones=24 bounds=[P: (-0.453013, -0.0, -0.154697), S: (0.906026, 1.480003, 0.309394)] clips=["RigCalibration", "attack", "idle", "walk"] errors=0
+DWALIN_RENDER front actual=(1280, 720) objects=34 primitives=38802 draws=34
+DWALIN_RENDER side actual=(1280, 720) objects=34 primitives=38802 draws=34
+DWALIN_RENDER back actual=(1280, 720) objects=34 primitives=38802 draws=34
+DWALIN_RENDER top actual=(1280, 720) objects=34 primitives=38802 draws=34
+DWALIN_RENDER fpp actual=(1280, 720) objects=51 primitives=38802 draws=51
+DWALIN_RENDER flex_front actual=(1280, 720) objects=34 primitives=38802 draws=34
+DWALIN_RENDER flex_side actual=(1280, 720) objects=51 primitives=38802 draws=51
+DWALIN_RENDER attack actual=(1280, 720) objects=51 primitives=38802 draws=51
+DWALIN_RENDER walk actual=(1280, 720) objects=51 primitives=38802 draws=51
+DWALIN_RENDER strategic actual=(1280, 720) objects=85 primitives=19500 draws=85
+DWALIN_RENDER mid actual=(1280, 720) objects=85 primitives=5850 draws=85
+DWALIN_RENDER distant actual=(1280, 720) objects=68 primitives=1444 draws=68
+DWALIN_RENDER far actual=(1280, 720) objects=51 primitives=461 draws=51
+DWALIN_VISUAL_DONE errors=0

@@ -1,0 +1,6 @@
+verdict: ok
+
+summary:
+3 accepted edit(s) over 8 LLM call(s). The apron and belt now sit cleanly, with two remaining details at the hairline and shoulder seams.
+
+final mesh connectivity: 1 connected body (union analysis) — no real floaters

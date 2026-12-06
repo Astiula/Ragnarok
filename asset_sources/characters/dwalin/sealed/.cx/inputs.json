@@ -1,0 +1,119 @@
+{
+  "schema": 2,
+  "stage_checkpoint_schema": 1,
+  "name": "dwalin_rebuild_nkktfvny",
+  "profile": {
+    "id": "procedura-current-session-v1",
+    "transport": "session",
+    "description": "Existing Procedura pipeline with generation supplied by the current coding-agent conversation.",
+    "model": "current-session",
+    "reasoning_effort": "current-session",
+    "call_timeout_seconds": 3600,
+    "options": {
+      "incremental": true,
+      "assembly": true,
+      "motionAware": true,
+      "incrementalMotion": true,
+      "refine": true,
+      "maxSteps": 6,
+      "paint": true,
+      "motion": true,
+      "motionUrdf": true,
+      "motionValidate": true,
+      "motionSimRefine": true,
+      "exportStl": false,
+      "contextRenders": true
+    },
+    "environment": {
+      "PROCEDURA_REFINE_MODE": "direct",
+      "PROCEDURA_PLAN_REVIEW_ITERS": "1",
+      "PROCEDURA_MAX_PARTS": "0",
+      "PROCEDURA_NO_PLAN": "0",
+      "PROCEDURA_INCREMENTAL_CONN_GATE": "1",
+      "PROCEDURA_INCREMENTAL_MOTION": "1",
+      "PROCEDURA_INCREMENTAL_ASSEMBLY": "1",
+      "PROCEDURA_INCREMENTAL_MOTION_GATE": "0",
+      "PROCEDURA_INCREMENTAL_ASSEMBLY_GATE": "0",
+      "PROCEDURA_SKIP_MATE_CHECK": "0",
+      "PROCEDURA_SKIP_PART_COMPILE": "0",
+      "PROCEDURA_REF_IMAGE_SIZE": "1024",
+      "PROCEDURA_FEEDBACK_RENDER_SIZE": "1024",
+      "PROCEDURA_PBR_TIMEOUT_MS": "3600000",
+      "PROCEDURA_REFINE_MIN_FACET_RATIO": "0.8",
+      "PROCEDURA_REFINE_REMOVAL_FACET_RATIO": "0.4",
+      "PROCEDURA_REFINE_MAX_BARREN": "2",
+      "PROCEDURA_PAINT_SUBPART_CONCURRENCY": "1"
+    }
+  },
+  "options": {},
+  "model": "current-session",
+  "reasoning_effort": "current-session",
+  "text_only": true,
+  "brief_sha256": "18b7343629f8bef3c29c8323021938f985b2b371cd3af9cc42edb48910743819",
+  "pack_sha256": "c22e7c6af5267e18be7e59afc7b8c50f45f03639f6b2a3ec73d3e901af998432",
+  "pack_components": {
+    "mcp/engine.lock.json": "9f8d5c02734d6460039fb4f43dad7f7cc6e26051697e7db2dbd703d609a57431",
+    "mcp/profile.json": "960eab3b47dec66d59b03d6df50ac6fb79baaf9e5c49054c637327b468bf4a15",
+    "bun.lock": "61206e2d11b55b475e18a501d3f669f75e9abe695c9d623e0399560508035318",
+    "package.json": "e10155ac24db7a327709d7e14d8b0440f2ca063dbf4aaca1accc51765661a959",
+    "AGENTS.md": "d52fb5a09f1a73c34bb20e8086ef6eab45c785c561c93c1d318c2c925a655d7d",
+    "CLAUDE.md": "0722b307836d4aa977da5e6273f1dc00f7e4ac806104d27174adf69ec78e8c2b",
+    "mcp/bridge.py": "277979c2b8383e7d9d37af3a14f911d7abf94a04935ba72735180ff8c3790b8d",
+    "mcp/inventory.py": "d7a2c85d2a5a3074475d6563b1e89b5d34afc56832dedb9ab95ed8e43c8214cc",
+    "mcp/legacy_recovery.py": "4dc4f890bc725259b76faf36f304c41f22c178b015be2c6af5393a9b337e6e10",
+    "mcp/pbr_retry.py": "cd031c98332a2c26f1e284cad72165dcfbd640d621acaf87c68e8c8dd2699a06",
+    "mcp/server.py": "6bf21c483e9444874f4771dd3d47576beafc524828f86b905563e0e0e67a71f5",
+    "mcp/setup.py": "cf608edae829524153f01080a7ccd4e605d8c7e66aae4f76383f79daddd7e2b8",
+    "mcp/workflow.py": "9d6450b245c158582795a82616bea0aac3711834efefb9aa0b2dba1301557beb",
+    "mcp/hooks/_common.py": "e7714623c6ccc57a2c4c12210da22756b34de8d2323cbcf1911dcb90e29ef6ff",
+    "mcp/hooks/pre_tool_use.py": "94416501c7715f16e7ff55bedd9b4f7c662d36faef065e85aacdfac106375e06",
+    "mcp/hooks/session_start.py": "bdff32bd3fa825e9875ac8767b20d75e58375c5379aea0876d8d8ce20f680520",
+    "mcp/hooks/stop.py": "4ba83994f5cc02c15c1c28d6e3433ec9e333485f79534aaa0bd29c84c3cc09c4",
+    ".agents/skills/procedura/SKILL.md": "91db021410c1dd5f0f690b2569f43c24fff6023261d394a4d3f6c4ce27d423c4",
+    "mcp/runtime/receipt.ts": "80fe556d4e63b2d68c403c704b5f46e2040e5dcde369d98849b532578ea450e7",
+    "mcp/runtime/reference.ts": "8ea13b13f270936bbea9ea98a36e51ecea0e20769678e056beb9a213c461aec6",
+    "mcp/runtime/run.ts": "463c8babe70d0e2c7410b99690d2832e36f70ba6cd42575919b6eae859de0304",
+    "mcp/runtime/session.ts": "71e4bb4134880c95c7225bf8502a16253d3ff0360ec27f5747d3ffdb314734b8",
+    "mcp/runtime/stages.ts": "1978b0c283a56bb13a6a92bbf5be264b1983d6bf6a92ffbc7b7a9c68b5538233",
+    ".codex/config.toml": "b16012a028f76773989c3704541c472a3b8adc4a79e0ae6b7d9718f2c60e13fd",
+    ".codex/hooks.json": "d14a9168cecfaa4b955d5c79818228015a68e421050a48aa0589511ffd092c54"
+  },
+  "toolchain": {
+    "bun": "/home/kondar/.bun/bin/bun",
+    "python": "/home/kondar/Procedura/.procedura/venv/bin/python3",
+    "openscad": "/home/kondar/Procedura/.procedura/openscad",
+    "blender": "/home/kondar/opt/blender/blender",
+    "isaac": "/home/kondar/isaacsim",
+    "versions": {
+      "bun": "1.4.5",
+      "python": "Python 3.12.3",
+      "openscad": "OpenSCAD version 2026.11.30",
+      "blender": "Blender 5.3.0",
+      "pillow": "12.3.0"
+    },
+    "artifacts": {
+      "bun": {
+        "path": "/home/kondar/.bun/bin/bun",
+        "sha256": "f05d28a3862f4b84395c7fa32480b835dd47482e80b7e7a49a115227f0c06083"
+      },
+      "python": {
+        "path": "/home/kondar/Procedura/.procedura/venv/bin/python3",
+        "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410"
+      },
+      "openscad": {
+        "path": "/home/kondar/Procedura/.procedura/openscad",
+        "sha256": "bc3378956691c05ae3e94a126ce2bbb8f3520baf43fae7288a8024b12eafc45b"
+      },
+      "blender": {
+        "path": "/home/kondar/opt/blender/blender",
+        "sha256": "baaa36cb5d7a35092388e6d123739b0829012c252b0705bc2debec292e4ebffb"
+      },
+      "openscad_engine": {
+        "path": "/home/kondar/Procedura/.procedura/squashfs-root/usr/bin/openscad",
+        "sha256": "57fc711b3db6ebcf8c72832bbf4be45563c87a699156f8f57756953facb8e4d2"
+      }
+    },
+    "agent": "codex"
+  },
+  "image_sha256": null
+}

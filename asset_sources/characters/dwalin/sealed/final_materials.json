@@ -1,0 +1,728 @@
+{
+  "stem": "final",
+  "palette": [
+    {
+      "id": "m1",
+      "name": "slate wool",
+      "color": [
+        0.3254901960784314,
+        0.4,
+        0.47843137254901963
+      ],
+      "hex": "#53667a",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "tunic and sleeves"
+    },
+    {
+      "id": "m2",
+      "name": "shadowed wool folds",
+      "color": [
+        0.2,
+        0.24313725490196078,
+        0.3176470588235294
+      ],
+      "hex": "#333e51",
+      "material": "fabric",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "recessed cloth folds and seams"
+    },
+    {
+      "id": "m3",
+      "name": "wool cuff binding",
+      "color": [
+        0.4392156862745098,
+        0.5019607843137255,
+        0.5411764705882353
+      ],
+      "hex": "#70808a",
+      "material": "fabric",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "sleeve hems"
+    },
+    {
+      "id": "m4",
+      "name": "russet forge leather",
+      "color": [
+        0.5254901960784314,
+        0.3058823529411765,
+        0.2
+      ],
+      "hex": "#864e33",
+      "material": "leather",
+      "roughness": 0.76,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0.12,
+      "emission": 0,
+      "where": "apron face"
+    },
+    {
+      "id": "m5",
+      "name": "dark bent leather",
+      "color": [
+        0.3764705882352941,
+        0.20392156862745098,
+        0.14901960784313725
+      ],
+      "hex": "#603426",
+      "material": "leather",
+      "roughness": 0.85,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "creases and straps"
+    },
+    {
+      "id": "m6",
+      "name": "buff leather edges",
+      "color": [
+        0.6431372549019608,
+        0.4196078431372549,
+        0.27450980392156865
+      ],
+      "hex": "#a46b46",
+      "material": "leather",
+      "roughness": 0.73,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0.12,
+      "emission": 0,
+      "where": "worn apron ridges and strap edges"
+    },
+    {
+      "id": "m7",
+      "name": "brown belt leather",
+      "color": [
+        0.25098039215686274,
+        0.16470588235294117,
+        0.1411764705882353
+      ],
+      "hex": "#402a24",
+      "material": "leather",
+      "roughness": 0.77,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "waist belt"
+    },
+    {
+      "id": "m8",
+      "name": "dull bronze",
+      "color": [
+        0.5411764705882353,
+        0.4666666666666667,
+        0.3137254901960784
+      ],
+      "hex": "#8a7750",
+      "material": "metal",
+      "roughness": 0.59,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0,
+      "emission": 0,
+      "where": "outer buckle, shoulder hardware and beard bands"
+    },
+    {
+      "id": "m9",
+      "name": "oxidized bronze",
+      "color": [
+        0.3568627450980392,
+        0.3137254901960784,
+        0.2196078431372549
+      ],
+      "hex": "#5b5038",
+      "material": "metal",
+      "roughness": 0.77,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0,
+      "emission": 0,
+      "where": "recessed bronze hardware"
+    },
+    {
+      "id": "m10",
+      "name": "warm tan skin",
+      "color": [
+        0.7176470588235294,
+        0.5058823529411764,
+        0.3843137254901961
+      ],
+      "hex": "#b78162",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "face, forearms, hands and neck"
+    },
+    {
+      "id": "m11",
+      "name": "warm cheek and lip skin",
+      "color": [
+        0.6352941176470588,
+        0.39215686274509803,
+        0.3254901960784314
+      ],
+      "hex": "#a26453",
+      "material": "leather",
+      "roughness": 0.75,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "cheek and lips"
+    },
+    {
+      "id": "m12",
+      "name": "deep auburn hair",
+      "color": [
+        0.3411764705882353,
+        0.18823529411764706,
+        0.1568627450980392
+      ],
+      "hex": "#573028",
+      "material": "fabric",
+      "roughness": 0.83,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "hair, beard and brows"
+    },
+    {
+      "id": "m13",
+      "name": "auburn lock ridges",
+      "color": [
+        0.4588235294117647,
+        0.26666666666666666,
+        0.2235294117647059
+      ],
+      "hex": "#754439",
+      "material": "fabric",
+      "roughness": 0.8,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "raised strands and braids"
+    },
+    {
+      "id": "m14",
+      "name": "charcoal twill",
+      "color": [
+        0.20784313725490197,
+        0.20392156862745098,
+        0.20392156862745098
+      ],
+      "hex": "#353434",
+      "material": "fabric",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "trousers"
+    },
+    {
+      "id": "m15",
+      "name": "dark boot hide",
+      "color": [
+        0.17647058823529413,
+        0.12941176470588237,
+        0.10588235294117647
+      ],
+      "hex": "#2d211b",
+      "material": "leather",
+      "roughness": 0.84,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "boot uppers"
+    },
+    {
+      "id": "m16",
+      "name": "boot sole",
+      "color": [
+        0.10980392156862745,
+        0.09019607843137255,
+        0.08627450980392157
+      ],
+      "hex": "#1c1716",
+      "material": "leather",
+      "roughness": 0.94,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.12,
+      "emission": 0,
+      "where": "outsole"
+    },
+    {
+      "id": "m17",
+      "name": "weathered boot welt",
+      "color": [
+        0.30196078431372547,
+        0.24313725490196078,
+        0.19215686274509805
+      ],
+      "hex": "#4d3e31",
+      "material": "leather",
+      "roughness": 0.84,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.15,
+      "dirt": 0.12,
+      "emission": 0,
+      "where": "welts and boot cuff edges"
+    },
+    {
+      "id": "m18",
+      "name": "ivory sclera",
+      "color": [
+        0.8,
+        0.7294117647058823,
+        0.6470588235294118
+      ],
+      "hex": "#ccbaa5",
+      "material": "painted",
+      "roughness": 0.41,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "visible eye whites"
+    },
+    {
+      "id": "m19",
+      "name": "hazel iris",
+      "color": [
+        0.3843137254901961,
+        0.3607843137254902,
+        0.25882352941176473
+      ],
+      "hex": "#625c42",
+      "material": "painted",
+      "roughness": 0.4,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "iris"
+    },
+    {
+      "id": "m20",
+      "name": "pupil",
+      "color": [
+        0.09019607843137255,
+        0.0784313725490196,
+        0.09019607843137255
+      ],
+      "hex": "#171417",
+      "material": "painted",
+      "roughness": 0.37,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "pupil"
+    }
+  ],
+  "parts": [
+    {
+      "name": "torso",
+      "color": [
+        0.3254901960784314,
+        0.4,
+        0.47843137254901963
+      ],
+      "hex": "#53667a",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "slate wool"
+    },
+    {
+      "name": "pelvis",
+      "color": [
+        0.20784313725490197,
+        0.20392156862745098,
+        0.20392156862745098
+      ],
+      "hex": "#353434",
+      "material": "fabric",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m14",
+      "materialName": "charcoal twill"
+    },
+    {
+      "name": "neck",
+      "color": [
+        0.7176470588235294,
+        0.5058823529411764,
+        0.3843137254901961
+      ],
+      "hex": "#b78162",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "warm tan skin"
+    },
+    {
+      "name": "head",
+      "color": [
+        0.7176470588235294,
+        0.5058823529411764,
+        0.3843137254901961
+      ],
+      "hex": "#b78162",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "warm tan skin"
+    },
+    {
+      "name": "hair",
+      "color": [
+        0.3254901960784314,
+        0.18823529411764706,
+        0.1607843137254902
+      ],
+      "hex": "#533029",
+      "material": "fabric",
+      "roughness": 0.83,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m12",
+      "materialName": "deep auburn hair"
+    },
+    {
+      "name": "beard",
+      "color": [
+        0.39215686274509803,
+        0.20784313725490197,
+        0.17254901960784313
+      ],
+      "hex": "#64352c",
+      "material": "fabric",
+      "roughness": 0.82,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m13",
+      "materialName": "auburn lock ridges"
+    },
+    {
+      "name": "apron",
+      "color": [
+        0.5725490196078431,
+        0.33725490196078434,
+        0.2196078431372549
+      ],
+      "hex": "#925638",
+      "material": "leather",
+      "roughness": 0.76,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.14,
+      "dirt": 0.08,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "russet forge leather"
+    },
+    {
+      "name": "belt",
+      "color": [
+        0.25098039215686274,
+        0.16470588235294117,
+        0.1411764705882353
+      ],
+      "hex": "#402a24",
+      "material": "leather",
+      "roughness": 0.77,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m7",
+      "materialName": "brown belt leather"
+    },
+    {
+      "name": "left_upper_arm",
+      "color": [
+        0.3254901960784314,
+        0.4,
+        0.47843137254901963
+      ],
+      "hex": "#53667a",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "slate wool"
+    },
+    {
+      "name": "left_forearm",
+      "color": [
+        0.7176470588235294,
+        0.5058823529411764,
+        0.3843137254901961
+      ],
+      "hex": "#b78162",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "warm tan skin"
+    },
+    {
+      "name": "left_hand",
+      "color": [
+        0.7176470588235294,
+        0.5058823529411764,
+        0.3843137254901961
+      ],
+      "hex": "#b78162",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "warm tan skin"
+    },
+    {
+      "name": "right_upper_arm",
+      "color": [
+        0.3254901960784314,
+        0.4,
+        0.47843137254901963
+      ],
+      "hex": "#53667a",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "slate wool"
+    },
+    {
+      "name": "right_forearm",
+      "color": [
+        0.7176470588235294,
+        0.5058823529411764,
+        0.3843137254901961
+      ],
+      "hex": "#b78162",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "warm tan skin"
+    },
+    {
+      "name": "right_hand",
+      "color": [
+        0.7176470588235294,
+        0.5058823529411764,
+        0.3843137254901961
+      ],
+      "hex": "#b78162",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "warm tan skin"
+    },
+    {
+      "name": "left_thigh",
+      "color": [
+        0.20784313725490197,
+        0.20392156862745098,
+        0.20392156862745098
+      ],
+      "hex": "#353434",
+      "material": "fabric",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m14",
+      "materialName": "charcoal twill"
+    },
+    {
+      "name": "left_shin",
+      "color": [
+        0.20784313725490197,
+        0.20392156862745098,
+        0.20392156862745098
+      ],
+      "hex": "#353434",
+      "material": "fabric",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m14",
+      "materialName": "charcoal twill"
+    },
+    {
+      "name": "left_boot",
+      "color": [
+        0.17647058823529413,
+        0.12941176470588237,
+        0.10588235294117647
+      ],
+      "hex": "#2d211b",
+      "material": "leather",
+      "roughness": 0.84,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m15",
+      "materialName": "dark boot hide"
+    },
+    {
+      "name": "right_thigh",
+      "color": [
+        0.20784313725490197,
+        0.20392156862745098,
+        0.20392156862745098
+      ],
+      "hex": "#353434",
+      "material": "fabric",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m14",
+      "materialName": "charcoal twill"
+    },
+    {
+      "name": "right_shin",
+      "color": [
+        0.20784313725490197,
+        0.20392156862745098,
+        0.20392156862745098
+      ],
+      "hex": "#353434",
+      "material": "fabric",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m14",
+      "materialName": "charcoal twill"
+    },
+    {
+      "name": "right_boot",
+      "color": [
+        0.17647058823529413,
+        0.12941176470588237,
+        0.10588235294117647
+      ],
+      "hex": "#2d211b",
+      "material": "leather",
+      "roughness": 0.84,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m15",
+      "materialName": "dark boot hide"
+    }
+  ],
+  "subpartModules": 6
+}

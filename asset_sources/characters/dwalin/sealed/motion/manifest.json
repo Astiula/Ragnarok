@@ -1,0 +1,294 @@
+{
+  "usdaPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/final_motion.usda",
+  "urdfPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/urdf/robot.urdf",
+  "planPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan.generated.json",
+  "sourceScadPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final.scad",
+  "metersPerUnit": 0.001,
+  "fixedBase": true,
+  "planSource": "llm",
+  "planner": {
+    "model": "current-session",
+    "notes": [
+      "one-step motion refine accepted"
+    ],
+    "renderDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/render_feedback",
+    "renderViews": [
+      "isometric",
+      "front",
+      "right",
+      "top"
+    ],
+    "designBriefPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_design_brief.json",
+    "contextPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_llm_context.json",
+    "plannerResponsePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan_llm_response.txt",
+    "draftPlanPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan.llm_draft.json",
+    "authorResponsePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_author_llm_response.txt",
+    "refineFeedbackPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_refine_feedback.json",
+    "refinerResponsePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_refine_llm_response.txt",
+    "refinedPlanPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan.refined.json",
+    "finalFeedbackPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_final_feedback.json"
+  },
+  "validation": {
+    "ran": false,
+    "skippedReason": "Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+  },
+  "simRefined": false,
+  "incrementalPriors": 14,
+  "incrementalStale": 0,
+  "incrementalDrifted": 0,
+  "seedUsedAsFallback": false,
+  "links": [
+    {
+      "name": "torso",
+      "parts": [
+        "torso",
+        "pelvis",
+        "apron",
+        "belt"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/torso/torso.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/torso/torso.obj",
+      "pointCount": 4415,
+      "faceCount": 8834
+    },
+    {
+      "name": "neck",
+      "parts": [
+        "neck"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/neck/neck.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/neck/neck.obj",
+      "pointCount": 569,
+      "faceCount": 1134
+    },
+    {
+      "name": "head",
+      "parts": [
+        "head",
+        "hair",
+        "beard"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/head/head.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/head/head.obj",
+      "pointCount": 7056,
+      "faceCount": 14108
+    },
+    {
+      "name": "left_upper_arm",
+      "parts": [
+        "left_upper_arm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_upper_arm/left_upper_arm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_upper_arm/left_upper_arm.obj",
+      "pointCount": 1014,
+      "faceCount": 2024
+    },
+    {
+      "name": "left_forearm",
+      "parts": [
+        "left_forearm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_forearm/left_forearm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_forearm/left_forearm.obj",
+      "pointCount": 731,
+      "faceCount": 1458
+    },
+    {
+      "name": "left_hand",
+      "parts": [
+        "left_hand"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_hand/left_hand.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_hand/left_hand.obj",
+      "pointCount": 1964,
+      "faceCount": 3924
+    },
+    {
+      "name": "left_thigh",
+      "parts": [
+        "left_thigh"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_thigh/left_thigh.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_thigh/left_thigh.obj",
+      "pointCount": 713,
+      "faceCount": 1422
+    },
+    {
+      "name": "left_shin",
+      "parts": [
+        "left_shin"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_shin/left_shin.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_shin/left_shin.obj",
+      "pointCount": 738,
+      "faceCount": 1472
+    },
+    {
+      "name": "left_boot",
+      "parts": [
+        "left_boot"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_boot/left_boot.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/left_boot/left_boot.obj",
+      "pointCount": 1448,
+      "faceCount": 2892
+    },
+    {
+      "name": "right_upper_arm",
+      "parts": [
+        "right_upper_arm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_upper_arm/right_upper_arm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_upper_arm/right_upper_arm.obj",
+      "pointCount": 1014,
+      "faceCount": 2024
+    },
+    {
+      "name": "right_forearm",
+      "parts": [
+        "right_forearm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_forearm/right_forearm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_forearm/right_forearm.obj",
+      "pointCount": 731,
+      "faceCount": 1458
+    },
+    {
+      "name": "right_hand",
+      "parts": [
+        "right_hand"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_hand/right_hand.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_hand/right_hand.obj",
+      "pointCount": 1964,
+      "faceCount": 3924
+    },
+    {
+      "name": "right_thigh",
+      "parts": [
+        "right_thigh"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_thigh/right_thigh.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_thigh/right_thigh.obj",
+      "pointCount": 713,
+      "faceCount": 1422
+    },
+    {
+      "name": "right_shin",
+      "parts": [
+        "right_shin"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_shin/right_shin.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_shin/right_shin.obj",
+      "pointCount": 738,
+      "faceCount": 1472
+    },
+    {
+      "name": "right_boot",
+      "parts": [
+        "right_boot"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_boot/right_boot.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/links/right_boot/right_boot.obj",
+      "pointCount": 1448,
+      "faceCount": 2892
+    }
+  ],
+  "joints": [
+    {
+      "name": "torso_to_neck",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "neck"
+    },
+    {
+      "name": "neck_to_head",
+      "type": "spherical",
+      "parent": "neck",
+      "child": "head"
+    },
+    {
+      "name": "torso_to_left_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "left_upper_arm"
+    },
+    {
+      "name": "left_upper_arm_to_left_forearm",
+      "type": "revolute",
+      "parent": "left_upper_arm",
+      "child": "left_forearm"
+    },
+    {
+      "name": "left_forearm_to_left_hand",
+      "type": "spherical",
+      "parent": "left_forearm",
+      "child": "left_hand"
+    },
+    {
+      "name": "torso_to_left_thigh",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "left_thigh"
+    },
+    {
+      "name": "left_thigh_to_left_shin",
+      "type": "revolute",
+      "parent": "left_thigh",
+      "child": "left_shin"
+    },
+    {
+      "name": "left_shin_to_left_boot",
+      "type": "revolute",
+      "parent": "left_shin",
+      "child": "left_boot"
+    },
+    {
+      "name": "torso_to_right_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "right_upper_arm"
+    },
+    {
+      "name": "right_upper_arm_to_right_forearm",
+      "type": "revolute",
+      "parent": "right_upper_arm",
+      "child": "right_forearm"
+    },
+    {
+      "name": "right_forearm_to_right_hand",
+      "type": "spherical",
+      "parent": "right_forearm",
+      "child": "right_hand"
+    },
+    {
+      "name": "torso_to_right_thigh",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "right_thigh"
+    },
+    {
+      "name": "right_thigh_to_right_shin",
+      "type": "revolute",
+      "parent": "right_thigh",
+      "child": "right_shin"
+    },
+    {
+      "name": "right_shin_to_right_boot",
+      "type": "revolute",
+      "parent": "right_shin",
+      "child": "right_boot"
+    }
+  ],
+  "warnings": [
+    "urdf: joint torso_to_neck (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint neck_to_head (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint torso_to_left_upper_arm (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint left_forearm_to_left_hand (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint torso_to_left_thigh (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint torso_to_right_upper_arm (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint right_forearm_to_right_hand (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint torso_to_right_thigh (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "isaac validation skipped: Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+  ]
+}

@@ -1,0 +1,1284 @@
+{
+  "outputDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny",
+  "trajectoryPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/_trajectory/run-procedura-mxbxvzbasabd.jsonl",
+  "draft": {
+    "ok": true,
+    "outputDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny",
+    "imagePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/image.png",
+    "scadPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/draft.scad",
+    "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/draft.obj",
+    "textPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/effective_text.txt",
+    "plan": [
+      {
+        "name": "torso",
+        "description": "Rounded broad slate wool chest tapering to the waist, spanning roughly 770–1195 mm in Z, shoulders 500 mm apart, chest about 290 mm deep; forward is positive Y.",
+        "level": "L0"
+      },
+      {
+        "name": "pelvis",
+        "description": "Rounded charcoal pelvis 370 mm wide beneath the torso, overlapping its waist, from about Z 600 to 820 mm.",
+        "level": "L0"
+      },
+      {
+        "name": "neck",
+        "description": "Short stout tan neck rises from torso center around Z 1150–1230.",
+        "level": "L0",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "torso",
+          "axis": "X",
+          "role": "neck",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "head",
+        "description": "Broad adult dwarf head seats over neck with crown at Z 1480 mm; positive Y facial plane features low brow, inset eyes, a broad projecting nose and shaped cheeks; model eyes as joined relief and distinguish irises by paint.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "neck",
+          "axis": "X",
+          "role": "head",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "hair",
+        "description": "Swept back auburn cap embeds in scalp, follows skull closely, with ridged locks, reaches crown without increasing total height.",
+        "level": "L2"
+      },
+      {
+        "name": "beard",
+        "description": "Heavy auburn beard embeds over chin and along cheeks, tapers down positive Y to upper chest with twin intertwined braid lobes and flush bronze rings.",
+        "level": "L2"
+      },
+      {
+        "name": "apron",
+        "description": "Russet leather bib closely follows the positive Y chest from mid sternum, backed into torso and pelvis with a short flared split hem and slim embossed straps. Keep arm space clear.",
+        "level": "L2"
+      },
+      {
+        "name": "belt",
+        "description": "Low russet band around waist overlaps pelvis and apron with softly squared bronze front buckle integrated into the band.",
+        "level": "L2"
+      },
+      {
+        "name": "left_upper_arm",
+        "description": "Rounded shoulder cap overlaps negative-X torso shoulder near X -225 Z 1110, slate wool sleeve slopes outward to X -325 Z 895 with layered cuff.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "torso",
+          "axis": "X",
+          "role": "left_upper_arm",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "left_forearm",
+        "description": "Tapering muscular tan forearm sits inside upper sleeve cuff near X -325 Z 910 and descends outward to X -405 Z 735.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "revolute",
+          "parent": "left_upper_arm",
+          "axis": "Y",
+          "role": "left_forearm",
+          "limitHint": "wide"
+        }
+      },
+      {
+        "name": "left_hand",
+        "description": "Bare relaxed hand overlaps forearm wrist and descends to about Z 635. Sculpt grouped curled fingers and integrated thumb with grooves.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "left_forearm",
+          "axis": "X",
+          "role": "left_hand",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "right_upper_arm",
+        "description": "Mirror of left_upper_arm.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "torso",
+          "axis": "X",
+          "role": "right_upper_arm",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "right_forearm",
+        "description": "Mirror of left_forearm.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "revolute",
+          "parent": "right_upper_arm",
+          "axis": "Y",
+          "role": "right_forearm",
+          "limitHint": "wide"
+        }
+      },
+      {
+        "name": "right_hand",
+        "description": "Mirror of left_hand.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "right_forearm",
+          "axis": "X",
+          "role": "right_hand",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "left_thigh",
+        "description": "Heavy charcoal trouser thigh overlaps pelvis at negative X near -105 mm and tapers toward knee around X -120 Z 355. Keep inner leg gap below crotch.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "pelvis",
+          "axis": "X",
+          "role": "left_thigh",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "left_shin",
+        "description": "Charcoal trouser lower leg overlaps the thigh at knee, tapering from broad calf to ankle at Z 120. Articulate fabric with restrained longitudinal crease ridges.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "revolute",
+          "parent": "left_thigh",
+          "axis": "X",
+          "role": "left_shin",
+          "limitHint": "wide"
+        }
+      },
+      {
+        "name": "left_boot",
+        "description": "Stout dark leather boot overlaps shin through cuff, has flattened sole at Z 0 and broad rounded toe toward positive Y, with fitted cuff and inset welt line.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "revolute",
+          "parent": "left_shin",
+          "axis": "X",
+          "role": "left_boot",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "right_thigh",
+        "description": "Mirror of left_thigh.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "spherical",
+          "parent": "pelvis",
+          "axis": "X",
+          "role": "right_thigh",
+          "limitHint": "medium"
+        }
+      },
+      {
+        "name": "right_shin",
+        "description": "Mirror of left_shin.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "revolute",
+          "parent": "right_thigh",
+          "axis": "X",
+          "role": "right_shin",
+          "limitHint": "wide"
+        }
+      },
+      {
+        "name": "right_boot",
+        "description": "Mirror of left_boot.",
+        "level": "L1",
+        "motion": {
+          "moving": true,
+          "jointType": "revolute",
+          "parent": "right_shin",
+          "axis": "X",
+          "role": "right_boot",
+          "limitHint": "medium"
+        }
+      }
+    ],
+    "parts": [
+      {
+        "name": "torso",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "placedName": "torso"
+      },
+      {
+        "name": "pelvis",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "placedName": "pelvis"
+      },
+      {
+        "name": "neck",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "neck"
+      },
+      {
+        "name": "head",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "head"
+      },
+      {
+        "name": "hair",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "placedName": "hair"
+      },
+      {
+        "name": "beard",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 2,
+        "connected": true,
+        "floatersAfter": 0,
+        "placedName": "beard"
+      },
+      {
+        "name": "apron",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "placedName": "apron"
+      },
+      {
+        "name": "belt",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "placedName": "belt"
+      },
+      {
+        "name": "left_upper_arm",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "left_upper_arm"
+      },
+      {
+        "name": "left_forearm",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "left_forearm"
+      },
+      {
+        "name": "left_hand",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "left_hand"
+      },
+      {
+        "name": "right_upper_arm",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "right_upper_arm"
+      },
+      {
+        "name": "right_forearm",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "right_forearm"
+      },
+      {
+        "name": "right_hand",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "right_hand"
+      },
+      {
+        "name": "left_thigh",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "left_thigh"
+      },
+      {
+        "name": "left_shin",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": "Z",
+          "axisAgrees": null
+        },
+        "placedName": "left_shin"
+      },
+      {
+        "name": "left_boot",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "left_boot"
+      },
+      {
+        "name": "right_thigh",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "right_thigh"
+      },
+      {
+        "name": "right_shin",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "right_shin"
+      },
+      {
+        "name": "right_boot",
+        "generated": true,
+        "refined": false,
+        "genAttempts": 1,
+        "connected": true,
+        "floatersAfter": 0,
+        "motion": {
+          "moving": true,
+          "measuredAxis": null,
+          "axisAgrees": null
+        },
+        "placedName": "right_boot"
+      }
+    ],
+    "partsGenerated": 20,
+    "durationMs": 1756776,
+    "trajectoryPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/_trajectory/run-procedura-mxbxvzbasabd.jsonl",
+    "sessionId": "sess_mxbxvzbs1at9vl"
+  },
+  "refine": {
+    "ok": true,
+    "verdict": "ok",
+    "summary": "The apron and belt now sit cleanly, with two remaining details at the hairline and shoulder seams.",
+    "outputs": {
+      "scadPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final.scad",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final.obj",
+      "previewDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/preview_final",
+      "trajectoryPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/_trajectory/run-procedura-mxbxvzbasabd.jsonl",
+      "diagnosisPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final_summary.txt"
+    },
+    "steps": 3,
+    "toolCalls": 8
+  },
+  "paint": {
+    "ok": true,
+    "outputDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny",
+    "palette": [
+      {
+        "id": "m1",
+        "name": "slate wool",
+        "color": [
+          0.3254901960784314,
+          0.4,
+          0.47843137254901963
+        ],
+        "hex": "#53667a",
+        "material": "fabric",
+        "roughness": 0.92,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "tunic and sleeves"
+      },
+      {
+        "id": "m2",
+        "name": "shadowed wool folds",
+        "color": [
+          0.2,
+          0.24313725490196078,
+          0.3176470588235294
+        ],
+        "hex": "#333e51",
+        "material": "fabric",
+        "roughness": 0.95,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "recessed cloth folds and seams"
+      },
+      {
+        "id": "m3",
+        "name": "wool cuff binding",
+        "color": [
+          0.4392156862745098,
+          0.5019607843137255,
+          0.5411764705882353
+        ],
+        "hex": "#70808a",
+        "material": "fabric",
+        "roughness": 0.87,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "sleeve hems"
+      },
+      {
+        "id": "m4",
+        "name": "russet forge leather",
+        "color": [
+          0.5254901960784314,
+          0.3058823529411765,
+          0.2
+        ],
+        "hex": "#864e33",
+        "material": "leather",
+        "roughness": 0.76,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0.15,
+        "dirt": 0.12,
+        "emission": 0,
+        "where": "apron face"
+      },
+      {
+        "id": "m5",
+        "name": "dark bent leather",
+        "color": [
+          0.3764705882352941,
+          0.20392156862745098,
+          0.14901960784313725
+        ],
+        "hex": "#603426",
+        "material": "leather",
+        "roughness": 0.85,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "creases and straps"
+      },
+      {
+        "id": "m6",
+        "name": "buff leather edges",
+        "color": [
+          0.6431372549019608,
+          0.4196078431372549,
+          0.27450980392156865
+        ],
+        "hex": "#a46b46",
+        "material": "leather",
+        "roughness": 0.73,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0.15,
+        "dirt": 0.12,
+        "emission": 0,
+        "where": "worn apron ridges and strap edges"
+      },
+      {
+        "id": "m7",
+        "name": "brown belt leather",
+        "color": [
+          0.25098039215686274,
+          0.16470588235294117,
+          0.1411764705882353
+        ],
+        "hex": "#402a24",
+        "material": "leather",
+        "roughness": 0.77,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "waist belt"
+      },
+      {
+        "id": "m8",
+        "name": "dull bronze",
+        "color": [
+          0.5411764705882353,
+          0.4666666666666667,
+          0.3137254901960784
+        ],
+        "hex": "#8a7750",
+        "material": "metal",
+        "roughness": 0.59,
+        "metalness": 1,
+        "clearcoat": 0,
+        "wear": 0.15,
+        "dirt": 0,
+        "emission": 0,
+        "where": "outer buckle, shoulder hardware and beard bands"
+      },
+      {
+        "id": "m9",
+        "name": "oxidized bronze",
+        "color": [
+          0.3568627450980392,
+          0.3137254901960784,
+          0.2196078431372549
+        ],
+        "hex": "#5b5038",
+        "material": "metal",
+        "roughness": 0.77,
+        "metalness": 1,
+        "clearcoat": 0,
+        "wear": 0.15,
+        "dirt": 0,
+        "emission": 0,
+        "where": "recessed bronze hardware"
+      },
+      {
+        "id": "m10",
+        "name": "warm tan skin",
+        "color": [
+          0.7176470588235294,
+          0.5058823529411764,
+          0.3843137254901961
+        ],
+        "hex": "#b78162",
+        "material": "leather",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "face, forearms, hands and neck"
+      },
+      {
+        "id": "m11",
+        "name": "warm cheek and lip skin",
+        "color": [
+          0.6352941176470588,
+          0.39215686274509803,
+          0.3254901960784314
+        ],
+        "hex": "#a26453",
+        "material": "leather",
+        "roughness": 0.75,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "cheek and lips"
+      },
+      {
+        "id": "m12",
+        "name": "deep auburn hair",
+        "color": [
+          0.3411764705882353,
+          0.18823529411764706,
+          0.1568627450980392
+        ],
+        "hex": "#573028",
+        "material": "fabric",
+        "roughness": 0.83,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "hair, beard and brows"
+      },
+      {
+        "id": "m13",
+        "name": "auburn lock ridges",
+        "color": [
+          0.4588235294117647,
+          0.26666666666666666,
+          0.2235294117647059
+        ],
+        "hex": "#754439",
+        "material": "fabric",
+        "roughness": 0.8,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "raised strands and braids"
+      },
+      {
+        "id": "m14",
+        "name": "charcoal twill",
+        "color": [
+          0.20784313725490197,
+          0.20392156862745098,
+          0.20392156862745098
+        ],
+        "hex": "#353434",
+        "material": "fabric",
+        "roughness": 0.95,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "trousers"
+      },
+      {
+        "id": "m15",
+        "name": "dark boot hide",
+        "color": [
+          0.17647058823529413,
+          0.12941176470588237,
+          0.10588235294117647
+        ],
+        "hex": "#2d211b",
+        "material": "leather",
+        "roughness": 0.84,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "boot uppers"
+      },
+      {
+        "id": "m16",
+        "name": "boot sole",
+        "color": [
+          0.10980392156862745,
+          0.09019607843137255,
+          0.08627450980392157
+        ],
+        "hex": "#1c1716",
+        "material": "leather",
+        "roughness": 0.94,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0.12,
+        "emission": 0,
+        "where": "outsole"
+      },
+      {
+        "id": "m17",
+        "name": "weathered boot welt",
+        "color": [
+          0.30196078431372547,
+          0.24313725490196078,
+          0.19215686274509805
+        ],
+        "hex": "#4d3e31",
+        "material": "leather",
+        "roughness": 0.84,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0.15,
+        "dirt": 0.12,
+        "emission": 0,
+        "where": "welts and boot cuff edges"
+      },
+      {
+        "id": "m18",
+        "name": "ivory sclera",
+        "color": [
+          0.8,
+          0.7294117647058823,
+          0.6470588235294118
+        ],
+        "hex": "#ccbaa5",
+        "material": "painted",
+        "roughness": 0.41,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "visible eye whites"
+      },
+      {
+        "id": "m19",
+        "name": "hazel iris",
+        "color": [
+          0.3843137254901961,
+          0.3607843137254902,
+          0.25882352941176473
+        ],
+        "hex": "#625c42",
+        "material": "painted",
+        "roughness": 0.4,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "iris"
+      },
+      {
+        "id": "m20",
+        "name": "pupil",
+        "color": [
+          0.09019607843137255,
+          0.0784313725490196,
+          0.09019607843137255
+        ],
+        "hex": "#171417",
+        "material": "painted",
+        "roughness": 0.37,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "where": "pupil"
+      }
+    ],
+    "parts": [
+      {
+        "name": "torso",
+        "color": [
+          0.3254901960784314,
+          0.4,
+          0.47843137254901963
+        ],
+        "hex": "#53667a",
+        "material": "fabric",
+        "roughness": 0.92,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m1",
+        "materialName": "slate wool"
+      },
+      {
+        "name": "pelvis",
+        "color": [
+          0.20784313725490197,
+          0.20392156862745098,
+          0.20392156862745098
+        ],
+        "hex": "#353434",
+        "material": "fabric",
+        "roughness": 0.95,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m14",
+        "materialName": "charcoal twill"
+      },
+      {
+        "name": "neck",
+        "color": [
+          0.7176470588235294,
+          0.5058823529411764,
+          0.3843137254901961
+        ],
+        "hex": "#b78162",
+        "material": "leather",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m10",
+        "materialName": "warm tan skin"
+      },
+      {
+        "name": "head",
+        "color": [
+          0.7176470588235294,
+          0.5058823529411764,
+          0.3843137254901961
+        ],
+        "hex": "#b78162",
+        "material": "leather",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m10",
+        "materialName": "warm tan skin"
+      },
+      {
+        "name": "hair",
+        "color": [
+          0.3254901960784314,
+          0.18823529411764706,
+          0.1607843137254902
+        ],
+        "hex": "#533029",
+        "material": "fabric",
+        "roughness": 0.83,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m12",
+        "materialName": "deep auburn hair"
+      },
+      {
+        "name": "beard",
+        "color": [
+          0.39215686274509803,
+          0.20784313725490197,
+          0.17254901960784313
+        ],
+        "hex": "#64352c",
+        "material": "fabric",
+        "roughness": 0.82,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m13",
+        "materialName": "auburn lock ridges"
+      },
+      {
+        "name": "apron",
+        "color": [
+          0.5725490196078431,
+          0.33725490196078434,
+          0.2196078431372549
+        ],
+        "hex": "#925638",
+        "material": "leather",
+        "roughness": 0.76,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0.14,
+        "dirt": 0.08,
+        "emission": 0,
+        "materialId": "m4",
+        "materialName": "russet forge leather"
+      },
+      {
+        "name": "belt",
+        "color": [
+          0.25098039215686274,
+          0.16470588235294117,
+          0.1411764705882353
+        ],
+        "hex": "#402a24",
+        "material": "leather",
+        "roughness": 0.77,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m7",
+        "materialName": "brown belt leather"
+      },
+      {
+        "name": "left_upper_arm",
+        "color": [
+          0.3254901960784314,
+          0.4,
+          0.47843137254901963
+        ],
+        "hex": "#53667a",
+        "material": "fabric",
+        "roughness": 0.92,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m1",
+        "materialName": "slate wool"
+      },
+      {
+        "name": "left_forearm",
+        "color": [
+          0.7176470588235294,
+          0.5058823529411764,
+          0.3843137254901961
+        ],
+        "hex": "#b78162",
+        "material": "leather",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m10",
+        "materialName": "warm tan skin"
+      },
+      {
+        "name": "left_hand",
+        "color": [
+          0.7176470588235294,
+          0.5058823529411764,
+          0.3843137254901961
+        ],
+        "hex": "#b78162",
+        "material": "leather",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m10",
+        "materialName": "warm tan skin"
+      },
+      {
+        "name": "right_upper_arm",
+        "color": [
+          0.3254901960784314,
+          0.4,
+          0.47843137254901963
+        ],
+        "hex": "#53667a",
+        "material": "fabric",
+        "roughness": 0.92,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m1",
+        "materialName": "slate wool"
+      },
+      {
+        "name": "right_forearm",
+        "color": [
+          0.7176470588235294,
+          0.5058823529411764,
+          0.3843137254901961
+        ],
+        "hex": "#b78162",
+        "material": "leather",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m10",
+        "materialName": "warm tan skin"
+      },
+      {
+        "name": "right_hand",
+        "color": [
+          0.7176470588235294,
+          0.5058823529411764,
+          0.3843137254901961
+        ],
+        "hex": "#b78162",
+        "material": "leather",
+        "roughness": 0.72,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m10",
+        "materialName": "warm tan skin"
+      },
+      {
+        "name": "left_thigh",
+        "color": [
+          0.20784313725490197,
+          0.20392156862745098,
+          0.20392156862745098
+        ],
+        "hex": "#353434",
+        "material": "fabric",
+        "roughness": 0.95,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m14",
+        "materialName": "charcoal twill"
+      },
+      {
+        "name": "left_shin",
+        "color": [
+          0.20784313725490197,
+          0.20392156862745098,
+          0.20392156862745098
+        ],
+        "hex": "#353434",
+        "material": "fabric",
+        "roughness": 0.95,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m14",
+        "materialName": "charcoal twill"
+      },
+      {
+        "name": "left_boot",
+        "color": [
+          0.17647058823529413,
+          0.12941176470588237,
+          0.10588235294117647
+        ],
+        "hex": "#2d211b",
+        "material": "leather",
+        "roughness": 0.84,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m15",
+        "materialName": "dark boot hide"
+      },
+      {
+        "name": "right_thigh",
+        "color": [
+          0.20784313725490197,
+          0.20392156862745098,
+          0.20392156862745098
+        ],
+        "hex": "#353434",
+        "material": "fabric",
+        "roughness": 0.95,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m14",
+        "materialName": "charcoal twill"
+      },
+      {
+        "name": "right_shin",
+        "color": [
+          0.20784313725490197,
+          0.20392156862745098,
+          0.20392156862745098
+        ],
+        "hex": "#353434",
+        "material": "fabric",
+        "roughness": 0.95,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m14",
+        "materialName": "charcoal twill"
+      },
+      {
+        "name": "right_boot",
+        "color": [
+          0.17647058823529413,
+          0.12941176470588237,
+          0.10588235294117647
+        ],
+        "hex": "#2d211b",
+        "material": "leather",
+        "roughness": 0.84,
+        "metalness": 0,
+        "clearcoat": 0,
+        "wear": 0,
+        "dirt": 0,
+        "emission": 0,
+        "materialId": "m15",
+        "materialName": "dark boot hide"
+      }
+    ],
+    "materialsPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final_materials.json",
+    "palettePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final_palette.json",
+    "paintedScadPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final_painted.scad",
+    "paintedObjPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final_painted.obj",
+    "paintedMtlPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/final_painted.mtl",
+    "previewDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/preview_painted",
+    "durationMs": 1637506,
+    "trajectoryPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/_trajectory/run-procedura-mxbxvzbasabd.jsonl",
+    "sessionId": "sess_mxbz8k17"
+  },
+  "motion": {
+    "ok": true,
+    "outputDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny",
+    "usdaPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/final_motion.usda",
+    "urdfPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/urdf/robot.urdf",
+    "planPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan.generated.json",
+    "manifestPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/manifest.json",
+    "planSource": "llm",
+    "planner": {
+      "model": "current-session",
+      "notes": [
+        "one-step motion refine accepted"
+      ],
+      "renderDir": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/render_feedback",
+      "renderViews": [
+        "isometric",
+        "front",
+        "right",
+        "top"
+      ],
+      "designBriefPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_design_brief.json",
+      "contextPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_llm_context.json",
+      "plannerResponsePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan_llm_response.txt",
+      "draftPlanPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan.llm_draft.json",
+      "authorResponsePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_author_llm_response.txt",
+      "refineFeedbackPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_refine_feedback.json",
+      "refinerResponsePath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_refine_llm_response.txt",
+      "refinedPlanPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_plan.refined.json",
+      "finalFeedbackPath": "/home/kondar/Procedura/outputs/mcp/dwalin_rebuild_nkktfvny/motion/motion_final_feedback.json"
+    },
+    "validation": {
+      "ran": false,
+      "skippedReason": "Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+    },
+    "simRefined": false,
+    "linkCount": 15,
+    "jointCount": 14,
+    "warnings": [
+      "urdf: joint torso_to_neck (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "urdf: joint neck_to_head (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "urdf: joint torso_to_left_upper_arm (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "urdf: joint left_forearm_to_left_hand (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "urdf: joint torso_to_left_thigh (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "urdf: joint torso_to_right_upper_arm (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "urdf: joint right_forearm_to_right_hand (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "urdf: joint torso_to_right_thigh (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+      "isaac validation skipped: Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+    ],
+    "errors": [],
+    "durationMs": 210397
+  }
+}

@@ -1,0 +1,9 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+DWALIN_SKIN DwalinBody triangles=38802 blended=10943
+DWALIN_SKIN DwalinLOD1 triangles=19500 blended=6051
+DWALIN_SKIN DwalinLOD2 triangles=5850 blended=2364
+DWALIN_SKIN DwalinLOD3 triangles=1444 blended=900
+DWALIN_SKIN DwalinLOD4 triangles=461 blended=491
+DWALIN_BUDGET tier_triangle_totals=[38802, 19500, 5850, 1444, 461]
+DWALIN_RUNTIME bones=24 bounds=[P: (-0.453013, -0.0, -0.154697), S: (0.906026, 1.480003, 0.309394)] clips=["RigCalibration", "attack", "idle", "walk"] errors=0

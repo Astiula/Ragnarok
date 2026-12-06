@@ -1,0 +1,24 @@
+00:00.305  blend            | Read blend: "/home/kondar/Viking-Production/rebuild/tmp/job.LEcMG2Wb/candidate/near.blend"
+DWALIN_LOD_BUILD tier=1 triangles=19500
+DWALIN_LOD_BUILD tier=2 triangles=5850
+DWALIN_LOD_BUILD tier=3 triangles=1444
+DWALIN_LOD_BUILD tier=4 triangles=461
+Info: Saved as "dwalin.blend"
+INFO Draco is available, use library at /home/kondar/opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/kondar/opt/blender/lib/libbf_intern_meshopt_bridge.so
+17:13:02 | INFO: Starting glTF 2.0 export
+17:13:02 | INFO: Extracting primitive: DwalinBody
+17:13:04 | INFO: Primitives created: 17
+17:13:04 | INFO: Extracting primitive: DwalinLOD1
+17:13:04 | INFO: Primitives created: 17
+17:13:04 | INFO: Extracting primitive: DwalinLOD2
+17:13:04 | INFO: Primitives created: 17
+17:13:04 | INFO: Extracting primitive: DwalinLOD3
+17:13:04 | INFO: Primitives created: 17
+17:13:04 | INFO: Extracting primitive: DwalinLOD4
+17:13:04 | INFO: Primitives created: 17
+17:13:05 | INFO: Finished glTF 2.0 export in 2.8683528900146484 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
