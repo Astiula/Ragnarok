@@ -5,6 +5,9 @@ const LOKI_PRISON := "res://assets/packs/default/landmarks/loki_prison/loki_pris
 const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
 const Factory = preload("res://scripts/character_factory.gd")
 const FX = preload("res://scripts/cinematic_fx.gd")
+const LokiScene = preload("res://scripts/intro_loki.gd")
+const LOKI_SHOTS = [0.0, 3.0, 5.5, 9.0]
+const LOKI_SHOT_NAMES = ["Wejście między skały", "Dłonie i ława", "Twarz Lokiego", "Więzienie wśród drzew"]
 var narration: AudioStreamPlayer
 var page := 0
 var elapsed := 0.0
@@ -14,6 +17,12 @@ var caption: Label
 var heading: Label
 var actors: Array[Node3D] = []
 var sparks: Array[Node3D] = []
+var review_mode := false
+var review_paused := false
+var review_controls: HBoxContainer
+var review_status: Label
+var review_toggle: Button
+var loki_set: Node3D
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
     mouse_filter = Control.MOUSE_FILTER_STOP
@@ -57,6 +66,7 @@ func _ready() -> void:
     skip.offset_top = 25
     skip.offset_bottom = 75
     skip.pressed.connect(queue_free)
+    _build_review_controls()
     _scene()
 func _actor(label: String, team: int, pos: Vector3, factor: float = 1.0) -> void:
     var model := Factory.make_character(label,team)
@@ -71,6 +81,7 @@ func _scene() -> void:
         child.queue_free()
     actors.clear()
     sparks.clear()
+    loki_set = null
     elapsed = 0.0
     heading.text = HEADINGS[page]
     caption.text = PAGES[page]
@@ -131,32 +142,43 @@ func _scene() -> void:
                     Factory.box(stage,Vector3(float(i-3)*2,1,-5),Vector3(1.6,2,1.6),Color("#c5a45e"))
                     Factory.box(stage,Vector3(float(i-3)*1.3,0.15,3),Vector3(1.3,0.3,2),Color.from_hsv(float(i)/7,0.7,0.9))
             4:
-                var prison: PackedScene
-                if ResourceLoader.exists(LOKI_PRISON, "PackedScene"):
-                    prison = load(LOKI_PRISON) as PackedScene
-                if prison != null:
-                    stage.add_child(prison.instantiate())
-                    _actor("Loki",1,Vector3(0,0.55,1.35))
-                    _actor("Fenris",1,Vector3(-4.3,0,3.8))
-                    _actor("Hela",2,Vector3(4.3,0,3.8))
-                else:
-                    Factory.box(stage,Vector3(0,1,-1),Vector3(3,2,2),Color("#494650"))
-                    _actor("Loki",1,Vector3(0,0,1))
-                    _actor("Fenris",1,Vector3(-3,0,0))
-                    _actor("Hela",2,Vector3(3,0,0))
+                loki_set = LokiScene.build(stage, LOKI_PRISON)
+                light.rotation_degrees = Vector3(-32, 38, 0)
+                light.light_color = Color("#a6c4df")
+                light.light_energy = 0.9
+                env.environment.background_color = Color("#101b20")
+                env.environment.ambient_light_color = Color("#90a9bc")
+                env.environment.ambient_light_energy = 0.38
+                env.environment.fog_light_color = Color("#667b81")
+                env.environment.fog_density = 0.035
             5:
                 _actor("Thor",0,Vector3(-5,0,0))
                 _actor("Odin",0,Vector3(-5,0,2))
                 _actor("Surtur",1,Vector3(5,0,0),1.5)
                 _actor("Thrym",1,Vector3(5,0,2),1.5)
                 _actor("Loki",1,Vector3(5,0,-2))
+    _update_camera()
+    _sync_review()
     modulate.a = 0.0
     create_tween().tween_property(self,"modulate:a",1.0,0.8)
+func _update_camera() -> void:
+    if camera == null or not is_instance_valid(camera):
+        return
+    if page == 4:
+        LokiScene.frame_camera(camera, elapsed)
+        return
+    camera.fov = 75.0
+    var angle := 0.25 + elapsed * 0.035
+    camera.position = Vector3(sin(angle) * 12, 5.5, cos(angle) * 12)
+    camera.look_at(Vector3(0, 1.5, 0))
+
 func _process(delta: float) -> void:
+    if review_mode and review_paused:
+        return
     elapsed += delta
-    var angle := 0.25 + elapsed*0.035
-    camera.position = Vector3(sin(angle)*12,5.5,cos(angle)*12)
-    camera.look_at(Vector3(0,1.5,0))
+    _update_camera()
+    if review_mode:
+        _update_review_status()
     for i in range(sparks.size()):
         var obj := sparks[i]
         if page <= 1:
@@ -171,6 +193,10 @@ func _process(delta: float) -> void:
         elif page == 5:
             actor.position.x = move_toward(actor.position.x,0,delta*0.35)
     if elapsed >= TIMES[page] and not narration.playing:
+        if review_mode:
+            elapsed = TIMES[page]
+            _set_review_paused(true)
+            return
         page += 1
         if page >= PAGES.size():
             set_process(false)
@@ -181,3 +207,90 @@ func _input(event: InputEvent) -> void:
     if event.is_action_pressed("ui_cancel"):
         get_viewport().set_input_as_handled()
         queue_free()
+
+# Review mode is opt-in. Normal playback and Esc/Pomiń remain unchanged.
+func _build_review_controls() -> void:
+    review_toggle = Button.new()
+    review_toggle.text = "Przegląd fragmentów"
+    add_child(review_toggle)
+    review_toggle.position = Vector2(40, 100)
+    review_toggle.pressed.connect(_toggle_review)
+    review_controls = HBoxContainer.new()
+    add_child(review_controls)
+    review_controls.position = Vector2(40, 148)
+    review_controls.add_theme_constant_override("separation", 8)
+    _review_button("◀ Fragment", func(): _review_page(-1))
+    _review_button("Fragment ▶", func(): _review_page(1))
+    _review_button("◀ Ujęcie", func(): _review_shot(-1))
+    _review_button("Ujęcie ▶", func(): _review_shot(1))
+    _review_button("Odtwórz / pauza", func(): _set_review_paused(not review_paused))
+    _review_button("Od początku", _replay_fragment)
+    review_status = Label.new()
+    add_child(review_status)
+    review_status.position = Vector2(40, 194)
+    review_status.add_theme_font_size_override("font_size", 21)
+    _sync_review()
+
+func _review_button(label: String, action: Callable) -> void:
+    var button := Button.new()
+    button.text = label
+    review_controls.add_child(button)
+    button.pressed.connect(action)
+
+func _toggle_review() -> void:
+    review_mode = not review_mode
+    _set_review_paused(review_mode)
+
+func _set_review_paused(value: bool) -> void:
+    review_paused = value if review_mode else false
+    narration.stream_paused = review_paused
+    _sync_review()
+
+func _sync_review() -> void:
+    if review_controls == null:
+        return
+    review_controls.visible = review_mode
+    review_status.visible = review_mode
+    review_toggle.text = "Zakończ przegląd" if review_mode else "Przegląd fragmentów"
+    narration.stream_paused = review_mode and review_paused
+    _update_review_status()
+
+func _shot_index() -> int:
+    var index := 0
+    for i in range(LOKI_SHOTS.size()):
+        if elapsed >= LOKI_SHOTS[i]:
+            index = i
+    return index
+
+func _update_review_status() -> void:
+    if review_status == null or not review_mode:
+        return
+    var shot := "Kamera sceny"
+    if page == 4:
+        shot = "%d/4 — %s" % [_shot_index() + 1, LOKI_SHOT_NAMES[_shot_index()]]
+    review_status.text = "Fragment %d/6 · %s · %.1f s%s" % [page + 1, shot, elapsed, " · PAUZA" if review_paused else ""]
+
+func _review_page(direction: int) -> void:
+    if not review_mode:
+        return
+    page = clampi(page + direction, 0, PAGES.size() - 1)
+    review_paused = true
+    _scene()
+
+func _review_shot(direction: int) -> void:
+    if not review_mode or page != 4:
+        return
+    var index := clampi(_shot_index() + direction, 0, LOKI_SHOTS.size() - 1)
+    elapsed = LOKI_SHOTS[index] + 0.1
+    _set_review_paused(true)
+    if narration.playing and narration.stream != null:
+        narration.seek(minf(elapsed, narration.stream.get_length()))
+        narration.stream_paused = true
+    _update_camera()
+    _update_review_status()
+
+func _replay_fragment() -> void:
+    if not review_mode:
+        return
+    review_paused = false
+    _scene()
