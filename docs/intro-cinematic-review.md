@@ -1,19 +1,36 @@
-# Intro — przegląd filmowy v1
-Gałąź niezależna od produkcyjnego main. Zachowano sześć oryginalnych fragmentów, teksty i minimalne czasy (75 s łącznie, dłużej jeśli trwa narracja). Zmiana dotyczy sceny 5 i opcjonalnego interfejsu przeglądu.
-| Fragment | Czas | Obecna treść |
-|---|---:|---|
-| 1 Ginnungagap | 10 s | lód, ogień, otchłań |
-| 2 Narodziny Ymira | 12 s | pojawienie się Ymira |
-| 3 Stworzenie świata | 13 s | góry, Odyn, Wili i We |
-| 4 Asgard | 15 s | Yggdrasill, Asgard i most |
-| 5 Loki | 12 s | uwięzienie, ława, ciasne ujęcia |
-| 6 Ragnarök | 13 s | zbliżające się strony bitwy |
+# Intro v2 — 24 filmowe ujęcia
+Scenariusz zaakceptowany do implementacji na osobnej gałęzi. Czas nominalny 75 s, narracja (jeśli dostępna) może przedłużyć fragment. Nie zmieniono mechaniki ani produkcji main.
+| Ujęcie | Czas globalny | Akcja |
+|---|---|---|
+| 1A | 0–2 | otchłań i mgła |
+| 1B | 2–5 | Niflheim, lodowe formacje |
+| 1C | 5–8 | Muspellheim, ogniste formacje |
+| 1D | 8–10 | żywioły zbliżają się, narasta para |
+| 2A | 10–13 | sylwetka Ymira w oparach |
+| 2B | 13–16 | olbrzym powstaje |
+| 2C | 16–19 | zbliżenie głowy |
+| 2D | 19–22 | Ymir i Audhumla |
+| 3A | 22–25 | Odyn, Wili i We przed Ymirem |
+| 3B | 25–28 | wyrastające góry |
+| 3C | 28–32 | doliny, rzeka, las |
+| 3D | 32–35 | panorama świata |
+| 4A | 35–39 | Asgard |
+| 4B | 39–43 | najazd wzdłuż Bifrostu |
+| 4C | 43–46 | brama i straż |
+| 4D | 46–50 | Yggdrasill, ruch w górę |
+| 5A | 50–53 | Loki siedzący, widok od przodu 3/4 |
+| 5B | 53–55,5 | dłonie, kajdany i ława |
+| 5C | 55,5–59 | twarz, uniesienie głowy |
+| 5D | 59–62 | odjazd kamery, więzienie i las |
+| 6A | 62–65 | armia bogów |
+| 6B | 65–68 | Surtur, Thrym i olbrzymy |
+| 6C | 68–72 | Fenris, Jormungandr, od około 70,7 s przebitka na rozdzielające się kajdany |
+| 6D | 72–75 | strony zbliżają się, tytuł od 73,5 s |
 
-Scena 5: 0–3 s ciasne ujęcie wejścia (przód 3/4), 3–5.5 s dłonie i ława, 5.5–9 s twarz, 9–12 s otoczenie. Używa istniejącego więzienia/łańcuchów i skał oraz drzew V2, z zapasowymi modelami w przypadku braku zasobu. Loki jest tymczasowym, osobnym siedzącym modelem proceduralnym, nie zatwierdzonym docelowym modelem ani gotową animacją. Nie należy go traktować jako finalnego bohatera; po ukończeniu Loki potrzebuje prawidłowej pozy siedzącej, dopasowania kajdan i animacji. Istniejące kajdany więzienia zachowują położenie, nie są automatycznie przypięte do nadgarstków prototypu. Hela i Fenris w tej wersji nie stoją obok ławy; pozostają w narracji, osobne ujęcia potomstwa do uzgodnienia. Nie zmieniano pozostałych scen ani reguł gry.
-
-Przycisk Przegląd fragmentów w intro włącza ręczną nawigację po sześciu scenach, przyciski ujęć działają w scenie Lokiego, od początku odtwarza bieżący fragment, odtwarzanie/pauza zatrzymuje zegar sceny i narrację (nie jest to pełne zatrzymanie wszystkich cząstek i tweenów). Wyjście z przeglądu wraca do automatycznego przebiegu, Esc pomija intro. 
-
-Test do wykonania w osobnym zaimportowanym checkout: godot --headless --path . --script res://tests/visual/intro_review_test.gd. Następnie ręczny przegląd wszystkich sześciu scen w Godot 4.5.1 z kontrolą widoczności twarzy, ławy, skał, lasu, kadrowania i oświetlenia. Nie wykonano testów silnika w środowisku autora poprawki. Nie włączać gałęzi do aktywnej produkcji; integracja po czystej granicy zadania, z zachowaniem nowszych zasobów.
-
-## Eksport podglądów
-W odizolowanym, zaimportowanym checkout po zatrzymaniu ciężkiej produkcji można wykonać: INTRO_PREVIEWS=/absolutna/sciezka/podglady godot --path . --rendering-method gl_compatibility --audio-driver Dummy --script res://tests/visual/capture_intro_review.gd. Skrypt zapisuje dziewięć PNG (pozostałe pięć scen i cztery ujęcia Lokiego) oraz rzeczywiste wymiary obrazów. To podgląd nieruchomych kadrów, nie eksport filmu; w pozostałych scenach nie przewija symulacji animacji i efektów do środka czasu, ustawia tylko kamerę. W scenie Lokiego zmniejszono panel podpisu, aby mniej zasłaniał ławę. Nie wykonano jeszcze renderów ani testów Godot.
+Zaimplementowano osobne trajektorie i FOV kamer, deterministyczne pozy/ruchy z czasu, dedykowane dekoracje dla ujęć, zmianę światła/mgły, prosty tytuł i 6 typów oryginalnych syntetycznych dźwięków roboczych. Nie jest to ukończony film: formacje, para, Asgard, Bifrost, Yggdrasill i zwierzęta/bohaterowie bez docelowych zasobów są blokoutami. Używa istniejących modeli przez Factory i wybranych GLB terenu. Loki siedzący to prototyp, jego metalowe obręcze nie są zatwierdzonymi kajdanami dopasowanymi do szkieletu; przebitka 6C rozdziela wizualne elementy łańcucha, nie symuluje fizyki. Brak gotowej muzyki i narracji .ogg w gałęzi bazowej; robocze efekty nie zastępują miksu. Nie wdrożono jeszcze pełnych animacji ciała, mimiki, skrzydeł, fal, płomieni, śniegu, błyskawic i skomplikowanych efektów z planszy artystycznej. Wymaga ręcznej kontroli kadru (zwłaszcza docelowe modele mogą mieć różne proporcje), oświetlenia, czytelności i optymalizacji.
+ 
+Przegląd fragmentów: nawigacja po wszystkich 24 ujęciach, również między fragmentami, pauza, powtórzenie sceny. Czas ujęcia steruje pozycjami, więc podgląd środka nie zależy od poprzedniego odtwarzania. 
+Test: godot --headless --path . --script res://tests/visual/intro_review_test.gd
+Rzeczywiste 24 kadry + 2 dodatkowe przebitki:
+INTRO_PREVIEWS=/absolutna/sciezka/podglady godot --path . --rendering-method gl_compatibility --audio-driver Dummy --script res://tests/visual/capture_intro_review.gd
+Skrypty testowe dodano, lecz nie uruchomiono silnika w środowisku autora. Przeprowadzić import i test w odizolowanym checkout, poza aktywną ciężką produkcją. Późniejsze scalenie z aktualnym main oraz gałęzią VFX/graphics wymaga zachowania nowszych zasobów i uzgodnienia konfliktów. 

@@ -6,8 +6,9 @@ const TIMES = [10.0,12.0,13.0,15.0,12.0,13.0]
 const Factory = preload("res://scripts/character_factory.gd")
 const FX = preload("res://scripts/cinematic_fx.gd")
 const LokiScene = preload("res://scripts/intro_loki.gd")
-const LOKI_SHOTS = [0.0, 3.0, 5.5, 9.0]
-const LOKI_SHOT_NAMES = ["Wejście między skały", "Dłonie i ława", "Twarz Lokiego", "Więzienie wśród drzew"]
+const Story = preload("res://scripts/intro_story.gd")
+const Sound = preload("res://scripts/intro_sound.gd")
+const SHOT_STARTS = Story.STARTS
 var narration: AudioStreamPlayer
 var page := 0
 var elapsed := 0.0
@@ -23,6 +24,12 @@ var review_controls: HBoxContainer
 var review_status: Label
 var review_toggle: Button
 var loki_set: Node3D
+var shot_root: Node3D
+var active_shot := -1
+var scene_light: DirectionalLight3D
+var scene_environment: Environment
+var sfx: AudioStreamPlayer
+var final_title: Label
 var caption_backdrop: ColorRect
 func _ready() -> void:
     set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -39,6 +46,9 @@ func _ready() -> void:
     vp.add_child(stage)
     narration = AudioStreamPlayer.new()
     add_child(narration)
+    sfx = AudioStreamPlayer.new()
+    sfx.volume_db = -15.0
+    add_child(sfx)
     var overlay := ColorRect.new()
     caption_backdrop = overlay
     add_child(overlay)
@@ -68,113 +78,117 @@ func _ready() -> void:
     skip.offset_top = 25
     skip.offset_bottom = 75
     skip.pressed.connect(queue_free)
+    final_title = Label.new()
+    final_title.text = "RAGNARÖK"
+    final_title.add_theme_font_size_override("font_size", 80)
+    final_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    final_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+    add_child(final_title)
+    final_title.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    final_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+    final_title.hide()
     _build_review_controls()
     _scene()
-func _actor(label: String, team: int, pos: Vector3, factor: float = 1.0) -> void:
-    var model := Factory.make_character(label,team)
-    stage.add_child(model)
-    model.position = pos
-    model.scale = Vector3.ONE*factor
-    actors.append(model)
-    FX.animate(model,["walk","Walk","idle","Idle"])
 func _scene() -> void:
     for child in stage.get_children():
         stage.remove_child(child)
         child.queue_free()
-    actors.clear()
-    sparks.clear()
+    shot_root = null
     loki_set = null
+    active_shot = -1
     elapsed = 0.0
+    final_title.hide()
     caption_backdrop.offset_top = -155 if page == 4 else -220
     caption.offset_top = -140 if page == 4 else -200
     heading.text = HEADINGS[page]
     caption.text = PAGES[page]
     narration.stop()
+    narration.stream = null
     var base := "res://assets/packs/default/intro/scene_%02d" % (page+1)
     if ResourceLoader.exists(base+".ogg"):
         narration.stream = load(base+".ogg") as AudioStream
         narration.play()
+    sfx.stop()
     camera = Camera3D.new()
     stage.add_child(camera)
     camera.current = true
-    var light := DirectionalLight3D.new()
-    stage.add_child(light)
-    light.rotation_degrees = Vector3(-40,-35,0)
-    light.light_energy = 1.6
-    light.shadow_enabled = true
-    var env := WorldEnvironment.new()
-    env.environment = Environment.new()
-    env.environment.background_mode = Environment.BG_COLOR
-    env.environment.background_color = Color("#10192b")
-    env.environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-    env.environment.ambient_light_color = Color("#8794bd")
-    env.environment.ambient_light_energy = 0.6
-    stage.add_child(env)
-    env.environment.fog_enabled = true
-    env.environment.fog_light_color = Color("#8794bd")
-    env.environment.fog_density = 0.025
-    if page <= 1 or page == 5:
-        FX.atmosphere(stage,"snow")
-        FX.atmosphere(stage,"embers")
-    if page <= 1:
-        for i in range(24):
-            var x := -7.0 if i<12 else 7.0
-            var pos := Vector3(x+sin(i*2.0)*2,cos(i*3.0)*2,float(i%6)-3)
-            var block := Node3D.new()
-            stage.add_child(block)
-            block.position = pos
-            Factory.box(block,Vector3.ZERO,Vector3(0.8,1.8,0.8),Color("#8fd6ff") if i<12 else Color("#ff6322"))
-            sparks.append(block)
-        if page == 1:
-            _actor("Ymir",1,Vector3.ZERO,2.0)
-    else:
-        Factory.box(stage,Vector3(0,-0.4,0),Vector3(24,0.8,20),Color("#47533e"))
-        match page:
-            2:
-                for i in range(9):
-                    var mountain := Node3D.new()
-                    stage.add_child(mountain)
-                    mountain.position = Vector3(float(i-4)*2,0,-3)
-                    Factory.box(mountain,Vector3(0,1,0),Vector3(1.7,2.0+sin(i)*1.5,1.8),Color("#817c70"))
-                    sparks.append(mountain)
-                _actor("Odin",0,Vector3(-2,0,1))
-                _actor("Wili",0,Vector3(0,0,1))
-                _actor("We",0,Vector3(2,0,1))
-            3:
-                _actor("Yggdrasill",0,Vector3(0,0,-2),2.5)
-                for i in range(7):
-                    Factory.box(stage,Vector3(float(i-3)*2,1,-5),Vector3(1.6,2,1.6),Color("#c5a45e"))
-                    Factory.box(stage,Vector3(float(i-3)*1.3,0.15,3),Vector3(1.3,0.3,2),Color.from_hsv(float(i)/7,0.7,0.9))
-            4:
-                loki_set = LokiScene.build(stage, LOKI_PRISON)
-                light.rotation_degrees = Vector3(-32, 38, 0)
-                light.light_color = Color("#a6c4df")
-                light.light_energy = 0.9
-                env.environment.background_color = Color("#101b20")
-                env.environment.ambient_light_color = Color("#90a9bc")
-                env.environment.ambient_light_energy = 0.38
-                env.environment.fog_light_color = Color("#667b81")
-                env.environment.fog_density = 0.035
-            5:
-                _actor("Thor",0,Vector3(-5,0,0))
-                _actor("Odin",0,Vector3(-5,0,2))
-                _actor("Surtur",1,Vector3(5,0,0),1.5)
-                _actor("Thrym",1,Vector3(5,0,2),1.5)
-                _actor("Loki",1,Vector3(5,0,-2))
+    camera.near = 0.05
+    camera.far = 150.0
+    scene_light = DirectionalLight3D.new()
+    stage.add_child(scene_light)
+    scene_light.shadow_enabled = true
+    var world_env := WorldEnvironment.new()
+    scene_environment = Environment.new()
+    world_env.environment = scene_environment
+    scene_environment.background_mode = Environment.BG_COLOR
+    scene_environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+    scene_environment.fog_enabled = true
+    stage.add_child(world_env)
     _update_camera()
     _sync_review()
     modulate.a = 0.0
-    create_tween().tween_property(self,"modulate:a",1.0,0.8)
+    create_tween().tween_property(self,"modulate:a",1.0,0.45)
+
+func _load_shot(index: int) -> void:
+    if shot_root != null and is_instance_valid(shot_root):
+        # The four Loki frames share the same bench and enclosure.
+        if page != 4:
+            stage.remove_child(shot_root)
+            shot_root.queue_free()
+            shot_root = null
+    active_shot = index
+    if shot_root == null:
+        shot_root = Story.build(stage,page,index)
+        if page == 4:
+            loki_set = shot_root
+            Factory.box(shot_root,Vector3(0,-0.35,0),Vector3(24,0.7,20),Color("#39463a"))
+    scene_light.rotation_degrees = Vector3(-35,-35,0)
+    scene_light.light_color = Color("#d7e4f2")
+    scene_light.light_energy = 1.4
+    scene_environment.background_color = Story.SKY[page]
+    scene_environment.ambient_light_color = Color("#9ba9bd")
+    scene_environment.ambient_light_energy = 0.6
+    scene_environment.fog_light_color = Story.SKY[page]
+    scene_environment.fog_density = 0.022
+    if page == 0:
+        scene_light.light_color = Color("#ffd097") if index==2 else Color("#9ecdeb")
+        scene_light.light_energy = 1.0
+        scene_environment.fog_density = 0.04
+    elif page == 1 and index==0:
+        scene_environment.fog_density = 0.075
+    elif page == 3:
+        scene_light.light_color = Color("#ffe4aa")
+        scene_light.light_energy = 1.7
+    elif page == 4:
+        scene_light.rotation_degrees = Vector3(-32,38,0)
+        scene_light.light_color = Color("#a6c4df")
+        scene_light.light_energy = 0.9
+        scene_environment.ambient_light_energy = 0.38
+        scene_environment.fog_light_color = Color("#667b81")
+        scene_environment.fog_density = 0.035
+    elif page == 5:
+        scene_light.light_color = Color("#d0d5ed")
+        scene_light.light_energy = 1.15
+        scene_environment.fog_density = 0.028
+    sfx.stop()
+    if not (review_mode and review_paused):
+        sfx.stream = Sound.cue(str(Story.CUES[page][index]))
+        sfx.play()
+
 func _update_camera() -> void:
     if camera == null or not is_instance_valid(camera):
         return
-    if page == 4:
-        LokiScene.frame_camera(camera, elapsed)
-        return
-    camera.fov = 75.0
-    var angle := 0.25 + elapsed * 0.035
-    camera.position = Vector3(sin(angle) * 12, 5.5, cos(angle) * 12)
-    camera.look_at(Vector3(0, 1.5, 0))
+    var index := Story.index_at(page,elapsed)
+    if index != active_shot:
+        _load_shot(index)
+    Story.sample(shot_root,page,index,elapsed)
+    Story.frame_camera(camera,page,index,elapsed)
+    final_title.visible = page==5 and index==3 and elapsed>=11.5
+    final_title.modulate.a = clampf((elapsed-11.5)*2.0,0,1) if final_title.visible else 0.0
+    if page == 0 and index == 3:
+        scene_environment.fog_density = lerpf(0.025,0.15,Story.fraction(page,index,elapsed))
+    elif page == 1 and index == 0:
+        scene_environment.fog_density = lerpf(0.075,0.025,Story.fraction(page,index,elapsed))
 
 func _process(delta: float) -> void:
     if review_mode and review_paused:
@@ -183,19 +197,6 @@ func _process(delta: float) -> void:
     _update_camera()
     if review_mode:
         _update_review_status()
-    for i in range(sparks.size()):
-        var obj := sparks[i]
-        if page <= 1:
-            obj.rotation.y += delta*0.6
-            obj.position.y += sin(elapsed*2+i)*delta*0.4
-        elif page == 2:
-            obj.scale.y = clampf(elapsed*0.4,0.05,1.0)
-    for actor in actors:
-        actor.rotation.y += delta*0.15
-        if page == 1:
-            actor.scale = Vector3.ONE*clampf(elapsed*0.35,0.05,2.0)
-        elif page == 5:
-            actor.position.x = move_toward(actor.position.x,0,delta*0.35)
     if elapsed >= TIMES[page] and not narration.playing:
         if review_mode:
             elapsed = TIMES[page]
@@ -248,6 +249,7 @@ func _toggle_review() -> void:
 func _set_review_paused(value: bool) -> void:
     review_paused = value if review_mode else false
     narration.stream_paused = review_paused
+    sfx.stream_paused = review_paused
     _sync_review()
 
 func _sync_review() -> void:
@@ -257,22 +259,17 @@ func _sync_review() -> void:
     review_status.visible = review_mode
     review_toggle.text = "Zakończ przegląd" if review_mode else "Przegląd fragmentów"
     narration.stream_paused = review_mode and review_paused
+    sfx.stream_paused = review_mode and review_paused
     _update_review_status()
 
 func _shot_index() -> int:
-    var index := 0
-    for i in range(LOKI_SHOTS.size()):
-        if elapsed >= LOKI_SHOTS[i]:
-            index = i
-    return index
+    return Story.index_at(page,elapsed)
 
 func _update_review_status() -> void:
     if review_status == null or not review_mode:
         return
-    var shot := "Kamera sceny"
-    if page == 4:
-        shot = "%d/4 — %s" % [_shot_index() + 1, LOKI_SHOT_NAMES[_shot_index()]]
-    review_status.text = "Fragment %d/6 · %s · %.1f s%s" % [page + 1, shot, elapsed, " · PAUZA" if review_paused else ""]
+    var index := _shot_index()
+    review_status.text = "Fragment %d/6 · %s — %s · %.1f s%s" % [page+1,Story.code(page,index),Story.NAMES[page][index],elapsed," · PAUZA" if review_paused else ""]
 
 func _review_page(direction: int) -> void:
     if not review_mode:
@@ -282,13 +279,25 @@ func _review_page(direction: int) -> void:
     _scene()
 
 func _review_shot(direction: int) -> void:
-    if not review_mode or page != 4:
+    if not review_mode:
         return
-    var index := clampi(_shot_index() + direction, 0, LOKI_SHOTS.size() - 1)
-    elapsed = LOKI_SHOTS[index] + 0.1
+    var index := _shot_index() + direction
+    if index < 0 and page > 0:
+        _review_page(-1)
+        index = 3
+    elif index > 3 and page < PAGES.size()-1:
+        _review_page(1)
+        index = 0
+    index = clampi(index,0,3)
+    _seek_shot(index,0.1)
+
+func _seek_shot(index: int, fraction: float = 0.5) -> void:
+    index = clampi(index,0,3)
+    var start := float(Story.STARTS[page][index])
+    elapsed = lerpf(start,Story.shot_end(page,index),clampf(fraction,0.0,0.999))
     _set_review_paused(true)
     if narration.playing and narration.stream != null:
-        narration.seek(minf(elapsed, narration.stream.get_length()))
+        narration.seek(minf(elapsed,narration.stream.get_length()))
         narration.stream_paused = true
     _update_camera()
     _update_review_status()
