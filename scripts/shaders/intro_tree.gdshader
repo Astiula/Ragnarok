@@ -38,8 +38,9 @@ void fragment(){
     float r=rough_channel==1?rm.g:(rough_channel==2?rm.b:(rough_channel==3?rm.a:(rough_channel==4?dot(rm.rgb,vec3(0.3333)):rm.r)));
     ROUGHNESS=clamp(base_roughness*(has_rough?r:1.0),0.49,1.0);
     METALLIC=0.0;
-    SPECULAR=foliage?0.34:0.23;
+    SPECULAR=foliage?0.40:0.26;
+    if(foliage){ROUGHNESS=clamp(ROUGHNESS*(0.87+0.13*detail),0.48,1.0);}
     RIM=foliage?0.18:0.0;
     RIM_TINT=0.65;
-    BACKLIGHT=foliage?ALBEDO*0.22:vec3(0.0);
+    BACKLIGHT=foliage?ALBEDO*0.32:vec3(0.0);
 }

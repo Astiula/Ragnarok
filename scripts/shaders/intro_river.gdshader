@@ -20,7 +20,10 @@ void fragment(){
     float riffle=0.5+0.5*sin(u+sin(v)*0.45);
     float bank=pow(abs(UV.x*2.0-1.0),5.0);
     ALBEDO=mix(vec3(0.027,0.092,0.105),vec3(0.092,0.18,0.17),bank*0.62+riffle*0.18);
-    ROUGHNESS=0.16+0.18*bank+0.065*riffle;
+    float fresnel=pow(1.0-clamp(dot(normalize(NORMAL),normalize(VIEW)),0.0,1.0),5.0);
+    float ripples=pow(max(0.0,sin(dot(p,vec2(10.2,16.3))-t*8.1+sin(v)*0.4)),10.0);
+    ALBEDO+=vec3(0.024,0.040,0.045)*ripples*(0.3+0.7*bank);
+    ROUGHNESS=clamp(0.075+0.23*bank+0.08*riffle-0.025*fresnel,0.06,0.48);
     METALLIC=0.0;
     SPECULAR=0.78;
 }

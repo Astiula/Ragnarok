@@ -302,8 +302,15 @@ static func _asgard(parent: Node3D, shot: int) -> void:
         island.top_radius = 27.0
         island.bottom_radius = 3.0
         island.height = 15.0
-        island.radial_segments = 16
+        island.radial_segments = 48
         var land := F.part(parent,island,Vector3(0,-7.5,-12),Color("#37433a"))
+        land.name = "FloatingIslandCore"
+        var cliff_rock := L._load_scene(L.ROCK)
+        for i in range(26):
+            var angle := float(i)*TAU/26.0
+            var r := 22.0+sin(angle*5.0)*2.1
+            var p := Vector3(cos(angle)*r,-2.8-float(i%4)*0.75,-12+sin(angle)*r*0.82)
+            L._terrain_prop(parent,cliff_rock,p,2.4+float(i%3)*0.5,angle+0.7,false)
         land.scale.z = 0.82
         var lawn := F.cylinder(parent,Vector3(0,0.05,-12),27.0,0.2,Color("#5a8247"))
         lawn.scale.z = 0.82
@@ -322,18 +329,35 @@ static func _asgard(parent: Node3D, shot: int) -> void:
     for i in range(6):
         for side in [-1.0,1.0]:
             F.cylinder(parent,Vector3(side*2.05,0.75,float(i)*3.0-1),0.14,1.5,Color("#bcaa87"))
+    if shot!=3:
+        var asgard_trees := L._load_scene(L.TREE)
+        for i in range(14):
+            var side := -1.0 if i%2==0 else 1.0
+            L._terrain_prop(parent,asgard_trees,Vector3(side*(18.5+float(i%3)),0.15,-3.0-floorf(float(i)/2.0)*4.0),1.2+float(i%3)*0.13,float(i)*2.39,true)
     if shot == 2:
         for i in range(4):
             _actor(parent,"Einheriar",0,Vector3(-1.35 if i%2==0 else 1.35,0.5,-1.0-floorf(float(i)/2.0)*2.5),0.75,PI)
     if shot == 3:
         var tree := _group(parent,"WorldTree",Vector3(0,0,-27))
         var bark := Color("#554936")
+        var bark_material := StandardMaterial3D.new()
+        bark_material.albedo_texture = preload("res://assets/packs/default/terrain/trees/trees_basecolor.png")
+        bark_material.normal_enabled = true
+        bark_material.normal_texture = preload("res://assets/packs/default/terrain/trees/trees_normal.png")
+        bark_material.roughness_texture = preload("res://assets/packs/default/terrain/trees/trees_roughness.png")
+        bark_material.roughness = 0.95
+        bark_material.uv1_scale = Vector3(3.0,4.0,1.0)
         var foliage := SurfaceTool.new()
         foliage.begin(Mesh.PRIMITIVE_TRIANGLES)
         var rng := RandomNumberGenerator.new()
         rng.seed = 8468
         F.sphere(tree,Vector3(0,6.0,0),Vector3(5.0,13.0,5.2),bark)
         F.cylinder(tree,Vector3(0,11,0),2.1,12.0,bark)
+        for root_index in range(12):
+            var angle := float(root_index)*TAU/12.0
+            var direction := Vector3(cos(angle),0,sin(angle))
+            L._limb(tree,Vector3(0,2.5,0),direction*3.3+Vector3.UP*0.9,0.62,bark)
+            L._limb(tree,direction*3.3+Vector3.UP*0.9,direction*5.8+Vector3.UP*0.18,0.27,bark)
         for i in range(18):
             var a := float(i)*TAU/18.0
             var start := Vector3(0,8.0+float(i%4)*1.2,0)
@@ -348,7 +372,7 @@ static func _asgard(parent: Node3D, shot: int) -> void:
                 L._limb(tree,tip,mid,0.23,bark)
                 L._limb(tree,mid,end,0.15,bark)
                 # Individual broad leaves instead of opaque spherical crowns.
-                for k in range(86):
+                for k in range(132):
                     var offset := Vector3(rng.randf_range(-2.2,2.2),rng.randf_range(-1.15,1.15),rng.randf_range(-2.2,2.2))
                     if (offset/Vector3(2.2,1.15,2.2)).length_squared()>1.0:
                         continue
@@ -356,7 +380,7 @@ static func _asgard(parent: Node3D, shot: int) -> void:
                     var angle := rng.randf_range(0.0,TAU)
                     var axis := Vector3(cos(angle),rng.randf_range(-0.55,0.55),sin(angle)).normalized()
                     var cross_axis := axis.cross(Vector3.UP).normalized()
-                    var leaf_length := rng.randf_range(0.28,0.64)
+                    var leaf_length := rng.randf_range(0.18,0.53)
                     var leaf_width := leaf_length*rng.randf_range(0.38,0.60)
                     var tip_a := center+axis*leaf_length
                     var tip_b := center-axis*leaf_length*0.72
@@ -370,13 +394,13 @@ static func _asgard(parent: Node3D, shot: int) -> void:
                             foliage.set_normal(normal)
                             foliage.set_color(green)
                             foliage.add_vertex(vertex)
+        for branch_mesh in tree.find_children("*","MeshInstance3D",true,false):
+            (branch_mesh as MeshInstance3D).material_override = bark_material
         var canopy := MeshInstance3D.new()
         canopy.name = "BroadleafCanopy"
         canopy.mesh = foliage.commit()
-        var leaf_mat := StandardMaterial3D.new()
-        leaf_mat.vertex_color_use_as_albedo = true
-        leaf_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-        leaf_mat.roughness = 0.88
+        var leaf_mat := ShaderMaterial.new()
+        leaf_mat.shader = preload("res://scripts/shaders/intro_worldtree.gdshader")
         canopy.material_override = leaf_mat
         tree.add_child(canopy)
 
@@ -431,7 +455,11 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
                     _actor(world,"Odin",0,Vector3(-2.2,0,-0.7),1.15,PI)
                     _actor(world,"Thor",0,Vector3(-4.3,0,-2.2),1.15,PI)
                 1:
-                    F.box(world,Vector3(3,0.018,-2),Vector3(32,0.034,29),Color("#8fb5cc"))
+                    var ice_ground := F.box(world,Vector3(3,0.018,-2),Vector3(32,0.034,29),Color("#8fb5cc"))
+                    ice_ground.name = "FrostGround"
+                    var frost_mat := ShaderMaterial.new()
+                    frost_mat.shader = preload("res://scripts/shaders/intro_frost.gdshader")
+                    ice_ground.material_override = frost_mat
                     _actor(world,"Thrym",1,Vector3(6.6,0.035,-0.5),1.8,PI)
                     for i in range(6):
                         _actor(world,"Lodowy gigant",1,Vector3(float(i%3)*3.2-5.0,0.035,-2.5-floorf(float(i)/3.0)*3.5),1.05,PI)

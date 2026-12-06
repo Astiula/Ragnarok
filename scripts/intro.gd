@@ -81,6 +81,16 @@ func _ready() -> void:
     view.stretch = true
     var vp := SubViewport.new()
     vp.size = Vector2i(1440,900)
+    if Story.VFX.volumetric():
+        var quality := OS.get_environment("RAGNAROK_INTRO_QUALITY")
+        if quality=="ultra":
+            RenderingServer.environment_set_volumetric_fog_volume_size(224,128)
+            vp.msaa_3d = Viewport.MSAA_4X
+        elif quality=="balanced":
+            RenderingServer.environment_set_volumetric_fog_volume_size(112,64)
+        else:
+            RenderingServer.environment_set_volumetric_fog_volume_size(192,96)
+        RenderingServer.environment_set_volumetric_fog_filter_active(true)
     vp.own_world_3d = true
     view.add_child(vp)
     stage = Node3D.new()
@@ -182,6 +192,13 @@ func _scene() -> void:
         scene_environment.volumetric_fog_temporal_reprojection_enabled = true
         scene_environment.volumetric_fog_temporal_reprojection_amount = 0.72
         scene_environment.glow_enabled = true
+        scene_environment.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+        scene_environment.volumetric_fog_sky_affect = 0.0 if page==0 or page==3 else 1.0
+        scene_environment.ssao_enabled = page>=2
+        scene_environment.ssao_intensity = 1.4
+        scene_environment.ssr_enabled = page==2 or page==5
+        scene_environment.ssr_max_steps = 64
+        scene_environment.ssil_enabled = OS.get_environment("RAGNAROK_INTRO_QUALITY")=="ultra" and page>=2
     stage.add_child(world_env)
     _update_camera()
     _sync_review()
@@ -217,8 +234,14 @@ func _load_shot(index: int) -> void:
     elif page == 1 and index==0:
         scene_environment.fog_density = 0.075
     elif page == 3:
-        scene_light.light_color = Color("#ffe4aa")
-        scene_light.light_energy = 1.7
+        scene_light.rotation_degrees = Vector3(-28,-49,0)
+        scene_light.light_color = Color("#ffe4ba")
+        scene_light.light_energy = 2.0
+        scene_environment.ambient_light_color = Color("#afc3df")
+        scene_environment.ambient_light_energy = 0.32
+        if Story.VFX.volumetric():
+            scene_environment.volumetric_fog_density = 0.0 if index==0 else 0.008
+            scene_environment.volumetric_fog_length = 135.0
     elif page == 4:
         scene_light.rotation_degrees = Vector3(-32,38,0)
         scene_light.light_color = Color("#a6c4df")
@@ -251,6 +274,8 @@ func _update_camera() -> void:
     sky_mat.set_shader_parameter("cosmic",1.0 if page==0 or (page==3 and index==0) else 0.0)
     sky_mat.set_shader_parameter("divine",1.0 if page==3 else 0.0)
     if page==2:
+        if Story.VFX.volumetric():
+            scene_environment.volumetric_fog_density = lerpf(0.016,0.005,daylight)
         scene_light.light_energy = lerpf(0.28,1.65,daylight)
         scene_light.light_color = Color("#8ba8e9").lerp(Color("#ffe2b0"),daylight)
         scene_environment.ambient_light_energy = lerpf(0.22,0.72,daylight)
@@ -265,6 +290,8 @@ func _update_camera() -> void:
             scene_light.light_energy = 1.1+1.6*maxf(0.0,sin(Story.fraction(page,index,elapsed)*TAU*3.0-0.2))
     elif page==3 and index==0:
         scene_environment.fog_density = 0.004
+    elif page==4 and Story.VFX.volumetric():
+        scene_environment.volumetric_fog_density = 0.009 if index<3 else 0.022
 
 func _process(delta: float) -> void:
     if review_mode and review_paused:

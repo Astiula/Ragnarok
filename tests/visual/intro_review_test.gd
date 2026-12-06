@@ -64,6 +64,9 @@ func _run() -> void:
                     intro._seek_shot(3,0.9)
                     assert(float(mat.get_shader_parameter("density"))>early)
                     assert(intro.shot_root.has_node("CollisionBoltSecond/LightningShader"))
+                    if Story.VFX.volumetric():
+                        assert(intro.shot_root.has_node("CollisionBolt/BoltGeometry"))
+                        assert(intro.shot_root.has_node("CollisionBolt/LightningVolume"))
             if page==2 and shot>=2:
                 var river := intro.shot_root.get_node("River")
                 assert(river.get_child_count()==22)
@@ -76,6 +79,8 @@ func _run() -> void:
                 assert((intro.shot_root.get_node("WorldTree/BroadleafCanopy") as MeshInstance3D).mesh.get_surface_count()==1)
             if page==3 and shot==0:
                 assert(intro.scene_environment.background_mode==Environment.BG_SKY)
+                assert(intro.shot_root.has_node("AbyssDepth"))
+                assert(intro.shot_root.has_node("FloatingIslandCore"))
             if page==4:
                 assert(intro.shot_root.has_node("StoneSeat") and not intro.shot_root.has_node("Bench"))
                 var loki := intro.shot_root.get_node("SeatedLoki") as Node3D
@@ -96,6 +101,15 @@ func _run() -> void:
                         if mat!=null and mat.shader.resource_path.ends_with("intro_tree.gdshader"):
                             found_shader = true
                     assert(found_shader)
+            if page==5 and shot==1:
+                assert(intro.shot_root.has_node("FrostGround"))
+                assert(intro.shot_root.has_node("ColdHaze"))
+            if page==5 and shot==2:
+                assert(intro.shot_root.has_node("SmokeCanopy"))
+                assert(intro.shot_root.has_node("HeatHaze"))
+            if page==5 and shot==3:
+                assert(intro.shot_root.has_node("RainBattle"))
+                assert(intro.shot_root.has_node("BattleBolt"))
             print("INTRO_SHOT ",Story.code(page,shot)," ready")
         if page==5:
             intro._seek_shot(3,0.0)
