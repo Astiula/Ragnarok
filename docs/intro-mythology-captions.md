@@ -6,13 +6,13 @@
 
 - SagaRun, spis mitologii: https://sagarun.pl/spis_mitologia — terminologia, kosmologia, genealogia, Asgard, Einherjar, stworzenia i Ragnarök.
 - SagaRun, Ymir: https://sagarun.pl/ymir — narodziny, Audhumla, kosmogonia.
-- SagaRun, Ragnarök: https://sagarun.pl/ragnarok — motyw zagłady i odnowy, Surtr.
-- Edda poetycka, Þrymskviða i Lokasenna, wydanie angielskie H. A. Bellows (1923): https://www.gutenberg.org/ebooks/73533 — w szczególności śmierć Thryma i uwięzienie Lokiego.
+- SagaRun, Ragnarök: wpis w spisie mitologii. Bezpośrednia podstrona https://sagarun.pl/ragnarok była niedostępna przy ponownej weryfikacji.
+- Edda poetycka, Þrymskviða i Lokasenna, wydanie angielskie H. A. Bellows (1923): https://www.gutenberg.org/ebooks/73533 — tło mitologiczne Thryma i uwięzienia Lokiego.
 - SagaRun zastrzega prawa do swoich współczesnych tekstów. Nie przeniesiono treści artykułów do gry; korzystano z motywów dawnych mitów. Nie jest to gwarancja prawna ani zgoda właściciela strony.
 
 ## Świadome rozróżnienia
 
-- Udział Thryma w Ragnaröku należy do fikcji gry (w Þrymskviða Thor go zabija). Podpis 6B wskazuje to wprost. Zachowano model i nazwę używaną przez mechanikę.
+- Udział Thryma w Ragnaröku jest świadomą adaptacją na potrzeby gry. Podpis 6B przedstawia go jako dowódcę armii; nie przesądza jego losu. Rozstrzygnięcie pozostaje elementem rozgrywki. Zachowano model i nazwę używaną przez mechanikę.
 - Formy Audhumla, Muspelheim, Yggdrasil, Surtr i Einherjar w podpisach nie zmieniają kluczy zasobów.
 - Búri, Sigyn i wąż nad Lokim są wzmiankami narracyjnymi; nie dodano ich modeli. Wizualna obecność Fenrira i Jörmungandra obok Lokiego to skrót inscenizacyjny, nie twierdzenie o ich wspólnym miejscu uwięzienia.
 - Pioruny i wiry są artystycznymi efektami, nie przyczyną narodzin Ymira w mitach.
@@ -53,6 +53,6 @@
 
 ### Fragment 6/6
 - 6A: Brzmi Gjallarhorn Heimdalla. Wojownicy Odyna stają do walki.
-- 6B: W naszej sadze Thrym wiedzie olbrzymów mrozu ku bitwie.
+- 6B: Thrym gromadzi olbrzymów mrozu. Z północy nadciąga jego armia.
 - 6C: Surtr niesie z Muspelheimu ogień, który strawi dawny świat.
 - 6D: Nadchodzi Ragnarök. Bogowie stają do walki z losem, a za kresem świata czeka nowy początek.

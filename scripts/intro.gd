@@ -62,7 +62,7 @@ const SHOT_CAPTIONS = [
     ],
     [
         "Brzmi Gjallarhorn Heimdalla. Wojownicy Odyna stają do walki.",
-        "W naszej sadze Thrym wiedzie olbrzymów mrozu ku bitwie.",
+        "Thrym gromadzi olbrzymów mrozu. Z północy nadciąga jego armia.",
         "Surtr niesie z Muspelheimu ogień, który strawi dawny świat.",
         "Nadchodzi Ragnarök. Bogowie stają do walki z losem, a za kresem świata czeka nowy początek.",
     ],
