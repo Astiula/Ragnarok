@@ -1,0 +1,45 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+OpenGL API 4.6 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: AMD - AMD Radeon Graphics (radeonsi, renoir, ACO, DRM 3.64, 7.0.0-44-generic)
+
+GODOT_GEOMETRY errors=0
+BENCHMARK resolution=(1920, 1080) cap=0 vsync=0
+GPU AMD Radeon Graphics (radeonsi, renoir, ACO, DRM 3.64, 7.0.0-44-generic) CPU AMD Ryzen 5 4500U with Radeon Graphics
+accepted_front ms/frame=1.90633333333333 draw_calls=2 primitives=676
+accepted_side ms/frame=1.63293333333333 draw_calls=2 primitives=676
+accepted_top ms/frame=1.94643333333333 draw_calls=2 primitives=676
+accepted_isometric ms/frame=1.7986 draw_calls=2 primitives=676
+candidate_front ms/frame=1.92513333333333 draw_calls=2 primitives=1757
+candidate_side ms/frame=1.6928 draw_calls=2 primitives=1757
+candidate_top ms/frame=2.1297 draw_calls=2 primitives=1757
+candidate_isometric ms/frame=1.8722 draw_calls=2 primitives=1757
+candidate_fpp ms/frame=3.9141 draw_calls=106 primitives=8797
+candidate_fpp repeat=1 p50_ms=3.754 p95_ms=4.527 p99_ms=4.619 draw_calls=106 static_mem=39951733.0 texture_mem=44596101
+candidate_fpp repeat=2 p50_ms=3.767 p95_ms=4.529 p99_ms=4.608 draw_calls=106 static_mem=39951733.0 texture_mem=44596101
+candidate_fpp repeat=3 p50_ms=3.751 p95_ms=4.515 p99_ms=4.556 draw_calls=106 static_mem=39951733.0 texture_mem=44596101
+candidate_strategic ms/frame=3.17513333333333 draw_calls=50 primitives=13068
+candidate_strategic repeat=1 p50_ms=3.041 p95_ms=3.825 p99_ms=3.937 draw_calls=50 static_mem=39951949.0 texture_mem=44596101
+candidate_strategic repeat=2 p50_ms=3.055 p95_ms=3.506 p99_ms=3.897 draw_calls=50 static_mem=39951949.0 texture_mem=44596101
+candidate_strategic repeat=3 p50_ms=3.038 p95_ms=3.826 p99_ms=3.851 draw_calls=50 static_mem=39951949.0 texture_mem=44596101
+candidate_far ms/frame=2.40463333333333 draw_calls=50 primitives=4380
+candidate_far repeat=1 p50_ms=2.324 p95_ms=3.127 p99_ms=3.182 draw_calls=50 static_mem=39951885.0 texture_mem=44596101
+candidate_far repeat=2 p50_ms=2.33 p95_ms=3.143 p99_ms=3.181 draw_calls=50 static_mem=39951885.0 texture_mem=44596101
+candidate_far repeat=3 p50_ms=2.333 p95_ms=2.78 p99_ms=3.161 draw_calls=50 static_mem=39951885.0 texture_mem=44596101
+accepted_fpp ms/frame=3.67126666666667 draw_calls=106 primitives=3392
+accepted_fpp repeat=1 p50_ms=3.548 p95_ms=4.315 p99_ms=4.385 draw_calls=106 static_mem=39960125.0 texture_mem=44596101
+accepted_fpp repeat=2 p50_ms=3.545 p95_ms=4.297 p99_ms=4.339 draw_calls=106 static_mem=39960125.0 texture_mem=44596101
+accepted_fpp repeat=3 p50_ms=2.544 p95_ms=3.53 p99_ms=3.743 draw_calls=106 static_mem=39960125.0 texture_mem=44596101
+accepted_strategic ms/frame=1.8192 draw_calls=50 primitives=7044
+accepted_strategic repeat=1 p50_ms=1.799 p95_ms=2.131 p99_ms=2.234 draw_calls=50 static_mem=39960189.0 texture_mem=44596101
+accepted_strategic repeat=2 p50_ms=1.787 p95_ms=2.14 p99_ms=2.384 draw_calls=50 static_mem=39960189.0 texture_mem=44596101
+accepted_strategic repeat=3 p50_ms=1.689 p95_ms=2.053 p99_ms=2.212 draw_calls=50 static_mem=39960189.0 texture_mem=44596101
+accepted_far ms/frame=2.00826666666667 draw_calls=50 primitives=4380
+accepted_far repeat=1 p50_ms=2.33 p95_ms=3.068 p99_ms=3.198 draw_calls=50 static_mem=39960125.0 texture_mem=44596101
+accepted_far repeat=2 p50_ms=2.341 p95_ms=2.765 p99_ms=3.16 draw_calls=50 static_mem=39960125.0 texture_mem=44596101
+accepted_far repeat=3 p50_ms=2.327 p95_ms=3.07 p99_ms=3.165 draw_calls=50 static_mem=39960125.0 texture_mem=44596101
+accepted_battle repeat=1 p50_ms=4.962 p95_ms=5.756 p99_ms=5.823 draw_calls=512 static_mem=81098933.0 texture_mem=192635282
+accepted_battle repeat=2 p50_ms=5.003 p95_ms=5.768 p99_ms=5.814 draw_calls=512 static_mem=81099661.0 texture_mem=192635282
+accepted_battle repeat=3 p50_ms=4.95 p95_ms=5.741 p99_ms=5.791 draw_calls=512 static_mem=81099661.0 texture_mem=192635282
+candidate_battle repeat=1 p50_ms=5.247 p95_ms=6.094 p99_ms=6.13 draw_calls=512 static_mem=81099661.0 texture_mem=192635282
+candidate_battle repeat=2 p50_ms=5.31 p95_ms=6.176 p99_ms=6.325 draw_calls=512 static_mem=81099661.0 texture_mem=192635282
+candidate_battle repeat=3 p50_ms=3.384 p95_ms=4.658 p99_ms=5.67 draw_calls=512 static_mem=81099661.0 texture_mem=192635282
+ROCK_VISUAL_DONE errors=0

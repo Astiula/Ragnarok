@@ -1,0 +1,21 @@
+{
+  "source": "/home/kondar/Viking-Production/rebuild/textures/stone",
+  "original": {
+    "generator": "Viking Gods procedural textures",
+    "seed": 1989,
+    "resolution": 1024,
+    "source": "original synthetic noise; not scanned material"
+  },
+  "method": "Original Viking Gods material derivative with periodic warped bedding, mineral grain and coherent height slopes",
+  "seed": 601713,
+  "resolution": [
+    2048,
+    2048
+  ],
+  "directional_lighting": false,
+  "channels": {
+    "basecolor": "sRGB",
+    "roughness": "linear",
+    "normal": "linear OpenGL +Y"
+  }
+}

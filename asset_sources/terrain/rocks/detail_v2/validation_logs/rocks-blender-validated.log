@@ -1,0 +1,27 @@
+00:36:46 | INFO: Data are loaded, start creating Blender stuff
+00:36:46 | INFO: Blender create Mesh node output.002
+00:36:46 | INFO: Blender create Mesh node output.001
+00:36:46 | INFO: Blender create Mesh node output
+00:36:46 | INFO: glTF import finished in 0.03s
+Info: Packed 3 file(s)
+Info: Saved as "rocks_detail.blend"
+INFO Draco is available, use library at /home/kondar/opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/kondar/opt/blender/lib/libbf_intern_meshopt_bridge.so
+00:36:46 | INFO: Starting glTF 2.0 export
+00:36:46 | INFO: Extracting primitive: output.002
+00:36:47 | INFO: Primitives created: 1
+00:36:47 | INFO: Extracting primitive: output.001
+00:36:47 | INFO: Primitives created: 1
+00:36:47 | INFO: Extracting primitive: output
+00:36:47 | INFO: Primitives created: 1
+00:36:47 | INFO: Finished glTF 2.0 export in 1.2208774089813232 s
+
+00:36:48 | INFO: Data are loaded, start creating Blender stuff
+00:36:48 | INFO: Blender create Mesh node output.002
+00:36:48 | INFO: Blender create Mesh node output.001
+00:36:48 | INFO: Blender create Mesh node output
+00:36:48 | INFO: glTF import finished in 0.07s
+ROCKS_VALIDATED [1757, 906, 182] [[-1.3990120887756348, -1.0318242311477661, 0.0, 1.3990120887756348, 1.0318242311477661, 1.3909999132156372], [-1.3990479707717896, -1.0319273471832275, -3.640859858933254e-06, 1.3990758657455444, 1.0319547653198242, 1.3911041021347046], [-1.399115800857544, -1.0319273471832275, -0.0005593029782176018, 1.3992927074432373, 1.0319310426712036, 1.3911733627319336]]
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

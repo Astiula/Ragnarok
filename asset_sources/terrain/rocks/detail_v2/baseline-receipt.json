@@ -1,0 +1,125 @@
+{
+  "job": "terrain/rocks",
+  "base_commit": "e7b84a0736784e575b0f71be4037f555b3c37bf3",
+  "files": [
+    "asset_sources/terrain/rocks/.cx/completion.json",
+    "asset_sources/terrain/rocks/.cx/completion.sha256",
+    "asset_sources/terrain/rocks/.gdignore",
+    "asset_sources/terrain/rocks/_final_build/output.stl",
+    "asset_sources/terrain/rocks/_final_build/output.summary.json",
+    "asset_sources/terrain/rocks/brief.md",
+    "asset_sources/terrain/rocks/export_rocks.py",
+    "asset_sources/terrain/rocks/final.obj",
+    "asset_sources/terrain/rocks/final.scad",
+    "asset_sources/terrain/rocks/final_materials.json",
+    "asset_sources/terrain/rocks/final_painted.mtl",
+    "asset_sources/terrain/rocks/final_painted.obj",
+    "asset_sources/terrain/rocks/final_painted.scad",
+    "asset_sources/terrain/rocks/final_palette.json",
+    "asset_sources/terrain/rocks/motion/final_motion.usda",
+    "asset_sources/terrain/rocks/motion/motion_plan.refined.json",
+    "asset_sources/terrain/rocks/motion/urdf/meshes/outcrop.obj",
+    "asset_sources/terrain/rocks/motion/urdf/robot.urdf",
+    "asset_sources/terrain/rocks/preview_godot/fpp.png",
+    "asset_sources/terrain/rocks/preview_godot/strategic.png",
+    "asset_sources/terrain/rocks/preview_painted/pbr-isometric.png",
+    "assets/packs/default/terrain/rocks/rocks.glb",
+    "assets/packs/default/terrain/rocks/rocks.glb.import",
+    "scripts/world_objects.gd"
+  ],
+  "validation": {
+    "status": "passed",
+    "procedura_run": "/home/kondar/Procedura/outputs/mcp/terrain_rocks_rebuild_20261205_172910",
+    "procedura_receipt": "/home/kondar/Procedura/outputs/mcp/terrain_rocks_rebuild_20261205_172910/.cx/completion.json",
+    "procedura_pack_sha256": "c22e7c6af5267e18be7e59afc7b8c50f45f03639f6b2a3ec73d3e901af998432",
+    "procedura_artifacts_verified": 144,
+    "procedura_parts": "5 of 5",
+    "refinement": "ok",
+    "paint": "passed with per-part colors",
+    "motion_export": "passed, one static link",
+    "isaac": {
+      "ran": false,
+      "ok": null,
+      "strictOk": null,
+      "reason": "Optional Isaac Sim unavailable"
+    },
+    "method": "Fresh text-only Procedura run, metric scale restored from sealed OpenSCAD bounds, Blender GLB export and reimport",
+    "rig_compatibility": "Not applicable for static terrain",
+    "dimensions_m": [
+      2.798024,
+      2.063648,
+      1.391
+    ],
+    "lod_triangles": [
+      676,
+      404,
+      182
+    ],
+    "lod_switch_m": [
+      12,
+      24
+    ],
+    "glb_sha256": "e13eed0a89e88c0d8c886784b12df24b3bfaf8f8ea279f7461077e2e9fa61af6",
+    "glb_bytes": 3867340,
+    "glb_validator": "passed",
+    "reused_textures": {
+      "basecolor": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/stone/basecolor.png",
+        "sha256": "84dd5617de728960889e534ccbcdd79a1f0b8de7ef469ac99aec95a4f585756d",
+        "size_px": [
+          1024,
+          1024
+        ]
+      },
+      "normal": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/stone/normal.png",
+        "sha256": "8b1b67e0dac5129d0e4a2a553e76728a6671a780d7f11074b3a4ac8e9f556576",
+        "size_px": [
+          1024,
+          1024
+        ]
+      },
+      "roughness": {
+        "path": "/home/kondar/Viking-Production/rebuild/textures/stone/roughness.png",
+        "sha256": "334e673b29d7f16019145e2e2d36684bd0445c108bdc5231c868f1cc165bd30c",
+        "size_px": [
+          1024,
+          1024
+        ]
+      }
+    },
+    "texture_provenance": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1989,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material"
+    },
+    "windows_export": "pending final release",
+    "windows_release_size": {
+      "status": "pending final release",
+      "max_bytes": 9000000000
+    }
+  },
+  "godot_test": {
+    "status": "passed",
+    "version": "4.5.1",
+    "headless": [
+      "isolated editor import",
+      "main scene startup",
+      "glacier battle integration",
+      "hill terrain LOD and convex collision raycast",
+      "three compressed mipmapped maps",
+      "missing-model sphere fallback"
+    ],
+    "visual": [
+      "first-person terrain",
+      "strategic terrain"
+    ],
+    "visual_backend": "Xvfb X11 OpenGL compatibility",
+    "notes": [
+      "The sandbox blocked editor TCP listeners during import; asset import and scene loading succeeded.",
+      "Main scene startup emitted an ObjectDB exit warning."
+    ]
+  },
+  "commit": "71c8c1497f191685355f99aa720fdc7473d28856"
+}

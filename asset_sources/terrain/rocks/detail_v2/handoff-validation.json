@@ -1,0 +1,528 @@
+{
+  "validation": {
+    "status": "passed for asset handoff",
+    "glb_sha256": "7aeb8845a17beda812dab17121671660c69116de44729a395bf1c34d8c3b7600",
+    "baseline_sha256": "e13eed0a89e88c0d8c886784b12df24b3bfaf8f8ea279f7461077e2e9fa61af6",
+    "method": "Reused the exact validated Blender repair with beveled near and mid edges, cleaned triangulation, protected ground contact and retained far collision geometry.",
+    "source_receipt": "Original terrain/rocks completion seal and 144 artifact hashes verified, along with three original stone maps.",
+    "blender_reimport": "passed in saved Blender 5.3.0 evidence",
+    "glb_validator": "passed for baseline and candidate",
+    "dimensions_m": [
+      2.798,
+      2.064,
+      1.391
+    ],
+    "lod_triangles": [
+      1757,
+      906,
+      182
+    ],
+    "lod_ceilings": [
+      12000,
+      3000,
+      500
+    ],
+    "lod_switch_m": [
+      12,
+      24
+    ],
+    "materials": "One shared nonmetallic stone material using three 2048 × 2048 PBR maps derived from the verified original stone set. Provenance archived.",
+    "rig_compatibility": "Inapplicable for static terrain",
+    "visual_limitation": "Bedding direction changes at projection seams on broad faces, particularly in front and top views.",
+    "hardware_performance": {
+      "status": "pending",
+      "reason": "The requested 1280 × 720 and 1920 × 1080 runs captured root viewport textures at 1152 × 720 and 1564 × 978 respectively. The battle subviewport size was not recorded. Exact-resolution and full-game release acceptance remain pending.",
+      "adapter": "AMD Radeon Graphics (Renoir, radeonsi, ACO), Ryzen 5 4500U",
+      "driver": "OpenGL 4.6 Compatibility, Mesa 25.2.8-0ubuntu0.24.04.5, DRM 3.64, kernel 7.0.0-44-generic",
+      "measured_partial_evidence": {
+        "1280x720-uncapped": {
+          "captured_root_px": [
+            1152,
+            720
+          ],
+          "fps_cap": 0,
+          "vsync": 0,
+          "scenes": {
+            "accepted_fpp": {
+              "p95_ms_range": [
+                2.282,
+                2.392
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40321745
+              ]
+            },
+            "candidate_fpp": {
+              "p95_ms_range": [
+                2.462,
+                2.627
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40313353
+              ]
+            },
+            "accepted_strategic": {
+              "p95_ms_range": [
+                2.007,
+                2.071
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40321809
+              ]
+            },
+            "candidate_strategic": {
+              "p95_ms_range": [
+                2.066,
+                2.084
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40313569
+              ]
+            },
+            "accepted_far": {
+              "p95_ms_range": [
+                1.662,
+                1.745
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40321745
+              ]
+            },
+            "candidate_far": {
+              "p95_ms_range": [
+                1.655,
+                1.812
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40313505
+              ]
+            },
+            "accepted_battle": {
+              "p95_ms_range": [
+                4.748,
+                4.755
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                186640850
+              ],
+              "static_memory_bytes": [
+                81068401
+              ]
+            },
+            "candidate_battle": {
+              "p95_ms_range": [
+                4.993,
+                5.071
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                186640850
+              ],
+              "static_memory_bytes": [
+                81068401
+              ]
+            }
+          }
+        },
+        "1280x720-capped": {
+          "captured_root_px": [
+            1152,
+            720
+          ],
+          "fps_cap": 60,
+          "vsync": 0,
+          "scenes": {
+            "accepted_fpp": {
+              "p95_ms_range": [
+                16.807,
+                17.265
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40322081
+              ]
+            },
+            "candidate_fpp": {
+              "p95_ms_range": [
+                16.947,
+                17.067
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40313689
+              ]
+            },
+            "accepted_strategic": {
+              "p95_ms_range": [
+                17.042,
+                17.129
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40322145
+              ]
+            },
+            "candidate_strategic": {
+              "p95_ms_range": [
+                16.848,
+                16.886
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40313905
+              ]
+            },
+            "accepted_far": {
+              "p95_ms_range": [
+                17.052,
+                17.109
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40322081
+              ]
+            },
+            "candidate_far": {
+              "p95_ms_range": [
+                16.936,
+                17.111
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                38994885
+              ],
+              "static_memory_bytes": [
+                40313841
+              ]
+            },
+            "accepted_battle": {
+              "p95_ms_range": [
+                17.248,
+                17.399
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                186640850
+              ],
+              "static_memory_bytes": [
+                81069589,
+                81076261
+              ]
+            },
+            "candidate_battle": {
+              "p95_ms_range": [
+                17.079,
+                17.528
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                186640850
+              ],
+              "static_memory_bytes": [
+                81069589
+              ]
+            }
+          }
+        },
+        "1920x1080-uncapped": {
+          "captured_root_px": [
+            1564,
+            978
+          ],
+          "fps_cap": 0,
+          "vsync": 0,
+          "scenes": {
+            "accepted_fpp": {
+              "p95_ms_range": [
+                3.53,
+                4.315
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39960125
+              ]
+            },
+            "candidate_fpp": {
+              "p95_ms_range": [
+                4.515,
+                4.529
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39951733
+              ]
+            },
+            "accepted_strategic": {
+              "p95_ms_range": [
+                2.053,
+                2.14
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39960189
+              ]
+            },
+            "candidate_strategic": {
+              "p95_ms_range": [
+                3.506,
+                3.826
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39951949
+              ]
+            },
+            "accepted_far": {
+              "p95_ms_range": [
+                2.765,
+                3.07
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39960125
+              ]
+            },
+            "candidate_far": {
+              "p95_ms_range": [
+                2.78,
+                3.143
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39951885
+              ]
+            },
+            "accepted_battle": {
+              "p95_ms_range": [
+                5.741,
+                5.768
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                192635282
+              ],
+              "static_memory_bytes": [
+                81098933,
+                81099661
+              ]
+            },
+            "candidate_battle": {
+              "p95_ms_range": [
+                4.658,
+                6.176
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                192635282
+              ],
+              "static_memory_bytes": [
+                81099661
+              ]
+            }
+          }
+        },
+        "1920x1080-capped": {
+          "captured_root_px": [
+            1564,
+            978
+          ],
+          "fps_cap": 60,
+          "vsync": 0,
+          "scenes": {
+            "accepted_fpp": {
+              "p95_ms_range": [
+                16.99,
+                17.193
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39962225,
+                40323737
+              ]
+            },
+            "candidate_fpp": {
+              "p95_ms_range": [
+                16.973,
+                17.112
+              ],
+              "draw_calls": 106,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39955537
+              ]
+            },
+            "accepted_strategic": {
+              "p95_ms_range": [
+                17.217,
+                17.344
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                40323801
+              ]
+            },
+            "candidate_strategic": {
+              "p95_ms_range": [
+                16.927,
+                16.977
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39955753
+              ]
+            },
+            "accepted_far": {
+              "p95_ms_range": [
+                16.908,
+                17.011
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                40323737
+              ]
+            },
+            "candidate_far": {
+              "p95_ms_range": [
+                17.009,
+                17.382
+              ],
+              "draw_calls": 50,
+              "texture_memory_bytes": [
+                44596101
+              ],
+              "static_memory_bytes": [
+                39955689
+              ]
+            },
+            "accepted_battle": {
+              "p95_ms_range": [
+                17.341,
+                17.708
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                192635282
+              ],
+              "static_memory_bytes": [
+                81463181
+              ]
+            },
+            "candidate_battle": {
+              "p95_ms_range": [
+                17.097,
+                17.41
+              ],
+              "draw_calls": 512,
+              "texture_memory_bytes": [
+                192635282
+              ],
+              "static_memory_bytes": [
+                81463181
+              ]
+            }
+          }
+        }
+      },
+      "notes": "Scene-specific wall-clock timing. Three 120-frame samples after a 60-frame warm-up. Both models reside in the same process, limiting per-model memory attribution. At the larger captured size, uncapped strategic p95 increased from 2.053–2.140 ms to 3.506–3.826 ms. Capped candidate battle p95 was 17.097–17.410 ms. Draw calls matched in all four scenes.",
+      "test_plan": "On the reference Radeon desktop, verify settled root render target and battle subviewport pixel sizes at actual 1280 × 720 and 1920 × 1080. Compare identical baseline and candidate bytes in uncapped and 60 FPS capped modes with VSync disabled. Repeat warm-up and samples in FPP, strategic, far and a representative populated battle, recording frame percentiles, draw calls and memory. Validate representative full-game performance at final integration."
+    },
+    "windows_export": {
+      "status": "pending final release"
+    },
+    "windows_release_size": {
+      "status": "pending final release",
+      "target_bytes": 12000000000,
+      "max_bytes": 14000000000
+    }
+  },
+  "godot_test": {
+    "status": "passed for asset checks using saved exact-byte results",
+    "version": "4.5.1",
+    "headless": [
+      "isolated import and startup",
+      "hill and glacier placement including 24 battle rocks",
+      "collider point equality and raycasts",
+      "compressed mipmapped textures",
+      "12/24 metre LOD settings",
+      "missing-model fallback with import remap removed"
+    ],
+    "visual": [
+      "matched front, side, top, isometric, FPP, strategic and far views",
+      "actual LOD selection at 10, 16 and 27 metres",
+      "four matched Radeon benchmark modes completed with zero geometry and visual errors"
+    ],
+    "notes": "The editor TCP listener was blocked by the sandbox during headless import. Startup logged an ObjectDB exit warning. Saved import, startup and runtime geometry results passed."
+  }
+}
