@@ -1,0 +1,274 @@
+{
+  "materials": {
+    "Blue_gray_woven_wool": {
+      "Kd": [
+        0.2431,
+        0.3216,
+        0.3804
+      ],
+      "Pr": [
+        0.92
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "wool"
+    },
+    "Deep_blue_wool_edge_binding": {
+      "Kd": [
+        0.1608,
+        0.2314,
+        0.2902
+      ],
+      "Pr": [
+        0.88
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "wool"
+    },
+    "Dark_brown_belt_leather": {
+      "Kd": [
+        0.21176,
+        0.1451,
+        0.11373
+      ],
+      "Pr": [
+        0.77
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "leather"
+    },
+    "Hammered_dark_iron": {
+      "Kd": [
+        0.3922,
+        0.4235,
+        0.4431
+      ],
+      "Pr": [
+        0.54
+      ],
+      "Pm": [
+        1.0
+      ],
+      "family": "iron"
+    },
+    "Weathered_warm_skin": {
+      "Kd": [
+        0.67843,
+        0.47451,
+        0.37255
+      ],
+      "Pr": [
+        0.62
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "skin"
+    },
+    "Ash_brown_coarse_hair": {
+      "Kd": [
+        0.31373,
+        0.24314,
+        0.2
+      ],
+      "Pr": [
+        0.87
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "hair"
+    },
+    "Umber_beard_hair": {
+      "Kd": [
+        0.27451,
+        0.21961,
+        0.18431
+      ],
+      "Pr": [
+        0.87
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "hair"
+    },
+    "Oiled_bracer_leather": {
+      "Kd": [
+        0.34902,
+        0.26667,
+        0.22353
+      ],
+      "Pr": [
+        0.73
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "leather"
+    },
+    "Charcoal_undyed_wool": {
+      "Kd": [
+        0.2863,
+        0.2784,
+        0.2824
+      ],
+      "Pr": [
+        0.96
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "wool"
+    },
+    "Walnut_boot_leather": {
+      "Kd": [
+        0.31373,
+        0.21569,
+        0.15686
+      ],
+      "Pr": [
+        0.81
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "leather"
+    },
+    "Blackened_sole_leather": {
+      "Kd": [
+        0.149,
+        0.1373,
+        0.1333
+      ],
+      "Pr": [
+        0.95
+      ],
+      "Pm": [
+        0.0
+      ],
+      "family": "leather"
+    },
+    "Hammered_dark_iron_2": {
+      "Kd": [
+        0.40784,
+        0.41961,
+        0.41176
+      ],
+      "Pr": [
+        0.64
+      ],
+      "Pm": [
+        1.0
+      ],
+      "family": "iron"
+    },
+    "Burnished_iron_highlights": {
+      "Kd": [
+        0.5373,
+        0.5647,
+        0.5843
+      ],
+      "Pr": [
+        0.42
+      ],
+      "Pm": [
+        1.0
+      ],
+      "family": "iron"
+    },
+    "Burnished_clasp_bronze": {
+      "Kd": [
+        0.6,
+        0.45882,
+        0.29412
+      ],
+      "Pr": [
+        0.53
+      ],
+      "Pm": [
+        1.0
+      ],
+      "family": "bronze"
+    }
+  },
+  "inputs": {
+    "wool": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1988,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material",
+      "sha256": {
+        "basecolor": "0023d9d902e65d9398355112d4aa62ab2cb25913cb44278dded064934b1a3e53",
+        "roughness": "4b46bb89dff323b86b6fef961052dc1934cbd36e779320658ac447ce4afc48fa",
+        "normal": "fe18fecc632b8fd7b040f071eb671abaab6707c003df423f67c6f87610cd2650",
+        "metallic": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665"
+      }
+    },
+    "leather": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1987,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material",
+      "sha256": {
+        "basecolor": "58be422804ac1454caedc8da78744fb889d3a881180745a15389794f2fb7d140",
+        "roughness": "bbd8e421ff59a01c3aa98c90b98f7b0e06f28f716943d864f3d87ef4de25e9ff",
+        "normal": "603d0dcec54dca4b4a5fdcb8519ffbae46124b08b4cb11836892e928f82f7482",
+        "metallic": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665"
+      }
+    },
+    "iron": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1985,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material",
+      "sha256": {
+        "basecolor": "9c2f69e75d28707b4d6b632095ebb9d16433e052fc81e7830a50f8035134e6c8",
+        "roughness": "ab8328777bda4fa11bba7a33a2d5fac3b7a2ceb7fadc98cc0e2b6c752452bcc3",
+        "normal": "8a90160d499dba1c022f9e338e5cbe00528742fd972093f02335259737879c61",
+        "metallic": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3"
+      }
+    },
+    "skin": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1996,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material",
+      "sha256": {
+        "basecolor": "a9b7eeb526e6e8d458bf6d7623033634dce774f0c53097f9bca8c0c438c50838",
+        "roughness": "4bf99ec200d34da121c78d7e7c82379730eaa4cabeb235072062669efdf4364b",
+        "normal": "6210e2b9e2144ecfaf0232a531082879b9dcef545bdb81c419b6c8fecb0176e1",
+        "metallic": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665"
+      }
+    },
+    "hair": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1997,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material",
+      "sha256": {
+        "basecolor": "42e65f862bedfcf74004e8ac176ea9d4a057ecba125686a6d5042c8a9b59f828",
+        "roughness": "c63fa075199299db858b52c9e00e02a725f957fe4251da447c8106421de86517",
+        "normal": "6b5c3556a7188c512ef82f8c31f96fa5261aadd348b25fea5171d308736c4580",
+        "metallic": "c8b6bb3e837f846489438b47ae42f3960b820a17095ea66df3c5fa00fcd60665"
+      }
+    },
+    "bronze": {
+      "generator": "Viking Gods procedural textures",
+      "seed": 1983,
+      "resolution": 1024,
+      "source": "original synthetic noise; not scanned material",
+      "sha256": {
+        "basecolor": "b1c84bedf299f7cb4345d37e09c026de1768464267519378dec51e5c2796f383",
+        "roughness": "24c7695c34625b6a76ec8b2c092592da8099bcd35e5c144975c8ff03c2cad72b",
+        "normal": "d97488ad74e6b7c237c5e98f9fce51afc1654effb0be2ec86e3d41bdf0035b9c",
+        "metallic": "5ed11e3dfe2f8a33a3cdd51e872a3db1a2fbbdab553aeea946ef9273a9f3e3f3"
+      }
+    }
+  }
+}

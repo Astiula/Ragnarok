@@ -64,7 +64,8 @@ static func cylinder(parent: Node3D, pos: Vector3, radius: float, height: float,
 static func make_character(label: String, team: int) -> Node3D:
     var aliases := {"Dvalin":"Dwalin","Yggdrasil":"Yggdrasill","Valkyries":"Walkirie","Einheriar":"Wojownicy","Fire Giants":"Plomienny gigant","Frost Giants":"Lodowy gigant","Thyrm":"Thrym","Forsetti":"Forseti"}
     label = str(aliases.get(label,label))
-    var custom: PackedScene = preload("res://scripts/asset_registry.gd").model("default", label.to_lower().replace("/", "_").replace(" ", "_"))
+    var asset_label := "Einheriar" if label == "Wojownicy" else label
+    var custom: PackedScene = preload("res://scripts/asset_registry.gd").model("default", asset_label.to_lower().replace("/", "_").replace(" ", "_"))
     if custom != null:
         var instance := custom.instantiate()
         if instance is Node3D:

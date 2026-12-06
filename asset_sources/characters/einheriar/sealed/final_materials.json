@@ -1,0 +1,674 @@
+{
+  "stem": "final",
+  "palette": [
+    {
+      "id": "m1",
+      "name": "Blue-gray woven wool",
+      "color": [
+        0.24313725490196078,
+        0.3215686274509804,
+        0.3803921568627451
+      ],
+      "hex": "#3e5261",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.1,
+      "dirt": 0.09,
+      "emission": 0,
+      "where": "tunic body and sleeves"
+    },
+    {
+      "id": "m2",
+      "name": "Deep blue wool edge binding",
+      "color": [
+        0.1607843137254902,
+        0.23137254901960785,
+        0.2901960784313726
+      ],
+      "hex": "#293b4a",
+      "material": "fabric",
+      "roughness": 0.88,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.08,
+      "emission": 0,
+      "where": "collar, cuffs and tunic hem"
+    },
+    {
+      "id": "m3",
+      "name": "Charcoal undyed wool",
+      "color": [
+        0.28627450980392155,
+        0.2784313725490196,
+        0.2823529411764706
+      ],
+      "hex": "#494748",
+      "material": "fabric",
+      "roughness": 0.96,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.14,
+      "dirt": 0.12,
+      "emission": 0,
+      "where": "trousers and knee folds"
+    },
+    {
+      "id": "m4",
+      "name": "Dark brown belt leather",
+      "color": [
+        0.21176470588235294,
+        0.1450980392156863,
+        0.11372549019607843
+      ],
+      "hex": "#36251d",
+      "material": "leather",
+      "roughness": 0.77,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.25,
+      "dirt": 0.12,
+      "emission": 0,
+      "where": "waist belt"
+    },
+    {
+      "id": "m5",
+      "name": "Walnut boot leather",
+      "color": [
+        0.3137254901960784,
+        0.21568627450980393,
+        0.1568627450980392
+      ],
+      "hex": "#503728",
+      "material": "leather",
+      "roughness": 0.81,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.27,
+      "dirt": 0.15,
+      "emission": 0,
+      "where": "boots and gathered shafts"
+    },
+    {
+      "id": "m6",
+      "name": "Blackened sole leather",
+      "color": [
+        0.14901960784313725,
+        0.13725490196078433,
+        0.13333333333333333
+      ],
+      "hex": "#262322",
+      "material": "leather",
+      "roughness": 0.95,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.28,
+      "dirt": 0.18,
+      "emission": 0,
+      "where": "boot soles"
+    },
+    {
+      "id": "m7",
+      "name": "Oiled bracer leather",
+      "color": [
+        0.34901960784313724,
+        0.26666666666666666,
+        0.2235294117647059
+      ],
+      "hex": "#594439",
+      "material": "leather",
+      "roughness": 0.73,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.19,
+      "dirt": 0.09,
+      "emission": 0,
+      "where": "forearm guards"
+    },
+    {
+      "id": "m8",
+      "name": "Burnished clasp bronze",
+      "color": [
+        0.6470588235294118,
+        0.49411764705882355,
+        0.2823529411764706
+      ],
+      "hex": "#a57e48",
+      "material": "metal",
+      "roughness": 0.46,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.21,
+      "dirt": 0.08,
+      "emission": 0,
+      "where": "chest clasp face and rim"
+    },
+    {
+      "id": "m9",
+      "name": "Dark recessed bronze",
+      "color": [
+        0.4,
+        0.3137254901960784,
+        0.20784313725490197
+      ],
+      "hex": "#665035",
+      "material": "metal",
+      "roughness": 0.65,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.08,
+      "dirt": 0.14,
+      "emission": 0,
+      "where": "engraved clasp grooves"
+    },
+    {
+      "id": "m10",
+      "name": "Hammered dark iron",
+      "color": [
+        0.39215686274509803,
+        0.4235294117647059,
+        0.44313725490196076
+      ],
+      "hex": "#646c71",
+      "material": "metal",
+      "roughness": 0.54,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.23,
+      "dirt": 0.09,
+      "emission": 0,
+      "where": "shoulder plates"
+    },
+    {
+      "id": "m11",
+      "name": "Burnished iron highlights",
+      "color": [
+        0.5372549019607843,
+        0.5647058823529412,
+        0.5843137254901961
+      ],
+      "hex": "#899095",
+      "material": "metal",
+      "roughness": 0.42,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.25,
+      "dirt": 0.05,
+      "emission": 0,
+      "where": "shoulder edges and rivets"
+    },
+    {
+      "id": "m12",
+      "name": "Weathered warm skin",
+      "color": [
+        0.6784313725490196,
+        0.4745098039215686,
+        0.37254901960784315
+      ],
+      "hex": "#ad795f",
+      "material": "leather",
+      "roughness": 0.62,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "face, neck and hands"
+    },
+    {
+      "id": "m13",
+      "name": "Warm skin at cheeks",
+      "color": [
+        0.7411764705882353,
+        0.5019607843137255,
+        0.42745098039215684
+      ],
+      "hex": "#bd806d",
+      "material": "leather",
+      "roughness": 0.63,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "cheeks and ears"
+    },
+    {
+      "id": "m14",
+      "name": "Ash brown coarse hair",
+      "color": [
+        0.3137254901960784,
+        0.24313725490196078,
+        0.2
+      ],
+      "hex": "#503e33",
+      "material": "fabric",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "hair and braids"
+    },
+    {
+      "id": "m15",
+      "name": "Umber beard hair",
+      "color": [
+        0.2235294117647059,
+        0.17254901960784313,
+        0.14901960784313725
+      ],
+      "hex": "#392c26",
+      "material": "fabric",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "beard roots and braids"
+    },
+    {
+      "id": "m16",
+      "name": "Gray beard strands",
+      "color": [
+        0.4745098039215686,
+        0.45098039215686275,
+        0.4196078431372549
+      ],
+      "hex": "#79736b",
+      "material": "fabric",
+      "roughness": 0.88,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "where": "beard tips"
+    }
+  ],
+  "parts": [
+    {
+      "name": "torso",
+      "color": [
+        0.24313725490196078,
+        0.3215686274509804,
+        0.3803921568627451
+      ],
+      "hex": "#3e5261",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.1,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "Blue-gray woven wool"
+    },
+    {
+      "name": "pelvis",
+      "color": [
+        0.21176470588235294,
+        0.1450980392156863,
+        0.11372549019607843
+      ],
+      "hex": "#36251d",
+      "material": "leather",
+      "roughness": 0.77,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.25,
+      "dirt": 0.12,
+      "emission": 0,
+      "materialId": "m4",
+      "materialName": "Dark brown belt leather"
+    },
+    {
+      "name": "neck",
+      "color": [
+        0.6784313725490196,
+        0.4745098039215686,
+        0.37254901960784315
+      ],
+      "hex": "#ad795f",
+      "material": "leather",
+      "roughness": 0.62,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m12",
+      "materialName": "Weathered warm skin"
+    },
+    {
+      "name": "head",
+      "color": [
+        0.6784313725490196,
+        0.4745098039215686,
+        0.37254901960784315
+      ],
+      "hex": "#ad795f",
+      "material": "leather",
+      "roughness": 0.62,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m12",
+      "materialName": "Weathered warm skin"
+    },
+    {
+      "name": "hair",
+      "color": [
+        0.3137254901960784,
+        0.24313725490196078,
+        0.2
+      ],
+      "hex": "#503e33",
+      "material": "fabric",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m14",
+      "materialName": "Ash brown coarse hair"
+    },
+    {
+      "name": "beard",
+      "color": [
+        0.27450980392156865,
+        0.2196078431372549,
+        0.1843137254901961
+      ],
+      "hex": "#46382f",
+      "material": "fabric",
+      "roughness": 0.87,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m15",
+      "materialName": "Umber beard hair"
+    },
+    {
+      "name": "left_upper_arm",
+      "color": [
+        0.24313725490196078,
+        0.3215686274509804,
+        0.3803921568627451
+      ],
+      "hex": "#3e5261",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.1,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "Blue-gray woven wool"
+    },
+    {
+      "name": "left_forearm",
+      "color": [
+        0.34901960784313724,
+        0.26666666666666666,
+        0.2235294117647059
+      ],
+      "hex": "#594439",
+      "material": "leather",
+      "roughness": 0.73,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.19,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m7",
+      "materialName": "Oiled bracer leather"
+    },
+    {
+      "name": "left_hand",
+      "color": [
+        0.6784313725490196,
+        0.4745098039215686,
+        0.37254901960784315
+      ],
+      "hex": "#ad795f",
+      "material": "leather",
+      "roughness": 0.62,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m12",
+      "materialName": "Weathered warm skin"
+    },
+    {
+      "name": "right_upper_arm",
+      "color": [
+        0.24313725490196078,
+        0.3215686274509804,
+        0.3803921568627451
+      ],
+      "hex": "#3e5261",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.1,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m1",
+      "materialName": "Blue-gray woven wool"
+    },
+    {
+      "name": "right_forearm",
+      "color": [
+        0.34901960784313724,
+        0.26666666666666666,
+        0.2235294117647059
+      ],
+      "hex": "#594439",
+      "material": "leather",
+      "roughness": 0.73,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.19,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m7",
+      "materialName": "Oiled bracer leather"
+    },
+    {
+      "name": "right_hand",
+      "color": [
+        0.6784313725490196,
+        0.4745098039215686,
+        0.37254901960784315
+      ],
+      "hex": "#ad795f",
+      "material": "leather",
+      "roughness": 0.62,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0,
+      "emission": 0,
+      "materialId": "m12",
+      "materialName": "Weathered warm skin"
+    },
+    {
+      "name": "left_thigh",
+      "color": [
+        0.28627450980392155,
+        0.2784313725490196,
+        0.2823529411764706
+      ],
+      "hex": "#494748",
+      "material": "fabric",
+      "roughness": 0.96,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.14,
+      "dirt": 0.12,
+      "emission": 0,
+      "materialId": "m3",
+      "materialName": "Charcoal undyed wool"
+    },
+    {
+      "name": "left_calf",
+      "color": [
+        0.3137254901960784,
+        0.21568627450980393,
+        0.1568627450980392
+      ],
+      "hex": "#503728",
+      "material": "leather",
+      "roughness": 0.81,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.27,
+      "dirt": 0.15,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "Walnut boot leather"
+    },
+    {
+      "name": "left_boot",
+      "color": [
+        0.3137254901960784,
+        0.21568627450980393,
+        0.1568627450980392
+      ],
+      "hex": "#503728",
+      "material": "leather",
+      "roughness": 0.81,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.27,
+      "dirt": 0.15,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "Walnut boot leather"
+    },
+    {
+      "name": "right_thigh",
+      "color": [
+        0.28627450980392155,
+        0.2784313725490196,
+        0.2823529411764706
+      ],
+      "hex": "#494748",
+      "material": "fabric",
+      "roughness": 0.96,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.14,
+      "dirt": 0.12,
+      "emission": 0,
+      "materialId": "m3",
+      "materialName": "Charcoal undyed wool"
+    },
+    {
+      "name": "right_calf",
+      "color": [
+        0.3137254901960784,
+        0.21568627450980393,
+        0.1568627450980392
+      ],
+      "hex": "#503728",
+      "material": "leather",
+      "roughness": 0.81,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.27,
+      "dirt": 0.15,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "Walnut boot leather"
+    },
+    {
+      "name": "right_boot",
+      "color": [
+        0.3137254901960784,
+        0.21568627450980393,
+        0.1568627450980392
+      ],
+      "hex": "#503728",
+      "material": "leather",
+      "roughness": 0.81,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0.27,
+      "dirt": 0.15,
+      "emission": 0,
+      "materialId": "m5",
+      "materialName": "Walnut boot leather"
+    },
+    {
+      "name": "left_shoulder_plate",
+      "color": [
+        0.40784313725490196,
+        0.4196078431372549,
+        0.4117647058823529
+      ],
+      "hex": "#686b69",
+      "material": "metal",
+      "roughness": 0.64,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.18,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "Hammered dark iron"
+    },
+    {
+      "name": "right_shoulder_plate",
+      "color": [
+        0.40784313725490196,
+        0.4196078431372549,
+        0.4117647058823529
+      ],
+      "hex": "#686b69",
+      "material": "metal",
+      "roughness": 0.64,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.18,
+      "dirt": 0.09,
+      "emission": 0,
+      "materialId": "m10",
+      "materialName": "Hammered dark iron"
+    },
+    {
+      "name": "clasp",
+      "color": [
+        0.6,
+        0.4588235294117647,
+        0.29411764705882354
+      ],
+      "hex": "#99754b",
+      "material": "metal",
+      "roughness": 0.53,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.21,
+      "dirt": 0.08,
+      "emission": 0,
+      "materialId": "m8",
+      "materialName": "Burnished clasp bronze"
+    }
+  ],
+  "subpartModules": 6
+}

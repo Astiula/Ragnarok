@@ -1,0 +1,17 @@
+00:00.380  blend            | Read blend: "/home/kondar/Viking-Production/rebuild/tmp/job.wo2mxS6k/candidate/einheriar.blend"
+21:28:41 | INFO: Data are loaded, start creating Blender stuff
+21:28:41 | INFO: Blender create Mesh node EinheriarBody
+21:28:41 | INFO: Blender create Mesh node EinheriarLOD1
+21:28:41 | INFO: Blender create Mesh node EinheriarLOD2
+21:28:41 | INFO: Blender create Mesh node EinheriarLOD3
+21:28:41 | INFO: Blender create Mesh node EinheriarFarSilhouette
+21:28:41 | INFO: glTF import finished in 0.45s
+EINHERIAR_REIMPORT frame=0 point_error=0.0000022 max_motion=0.0000
+EINHERIAR_REIMPORT frame=12 point_error=0.0000018 max_motion=0.3948
+EINHERIAR_REIMPORT frame=24 point_error=0.0000017 max_motion=0.5271
+EINHERIAR_REIMPORT frame=36 point_error=0.0000019 max_motion=0.3189
+EINHERIAR_REIMPORT frame=48 point_error=0.0000022 max_motion=0.0000
+EINHERIAR_REIMPORT bones=24 triangles=38806 mixed_vertices=11557 errors=0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

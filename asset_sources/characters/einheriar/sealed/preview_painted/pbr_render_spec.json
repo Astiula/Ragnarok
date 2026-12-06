@@ -1,0 +1,228 @@
+{
+ "parts": [
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c0/output.stl",
+   "name": "Blue_gray_woven_wool",
+   "color": [
+    0.2431,
+    0.3216,
+    0.3804
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.92,
+   "clearcoat": 0,
+   "wear": 0.1,
+   "dirt": 0.09,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c1/output.stl",
+   "name": "Deep_blue_wool_edge_binding",
+   "color": [
+    0.1608,
+    0.2314,
+    0.2902
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.88,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.08,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c2/output.stl",
+   "name": "Dark_brown_belt_leather",
+   "color": [
+    0.21176470588235294,
+    0.1450980392156863,
+    0.11372549019607843
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.77,
+   "clearcoat": 0,
+   "wear": 0.25,
+   "dirt": 0.12,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c3/output.stl",
+   "name": "Hammered_dark_iron",
+   "color": [
+    0.3922,
+    0.4235,
+    0.4431
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.54,
+   "clearcoat": 0,
+   "wear": 0.23,
+   "dirt": 0.09,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c4/output.stl",
+   "name": "Weathered_warm_skin",
+   "color": [
+    0.6784313725490196,
+    0.4745098039215686,
+    0.37254901960784315
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.62,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c5/output.stl",
+   "name": "Ash_brown_coarse_hair",
+   "color": [
+    0.3137254901960784,
+    0.24313725490196078,
+    0.2
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.87,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c6/output.stl",
+   "name": "Umber_beard_hair",
+   "color": [
+    0.27450980392156865,
+    0.2196078431372549,
+    0.1843137254901961
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.87,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c7/output.stl",
+   "name": "Oiled_bracer_leather",
+   "color": [
+    0.34901960784313724,
+    0.26666666666666666,
+    0.2235294117647059
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.73,
+   "clearcoat": 0,
+   "wear": 0.19,
+   "dirt": 0.09,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c8/output.stl",
+   "name": "Charcoal_undyed_wool",
+   "color": [
+    0.2863,
+    0.2784,
+    0.2824
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.96,
+   "clearcoat": 0,
+   "wear": 0.14,
+   "dirt": 0.12,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c9/output.stl",
+   "name": "Walnut_boot_leather",
+   "color": [
+    0.3137254901960784,
+    0.21568627450980393,
+    0.1568627450980392
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.81,
+   "clearcoat": 0,
+   "wear": 0.27,
+   "dirt": 0.15,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c10/output.stl",
+   "name": "Blackened_sole_leather",
+   "color": [
+    0.149,
+    0.1373,
+    0.1333
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.95,
+   "clearcoat": 0,
+   "wear": 0.28,
+   "dirt": 0.18,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c11/output.stl",
+   "name": "Hammered_dark_iron_2",
+   "color": [
+    0.40784313725490196,
+    0.4196078431372549,
+    0.4117647058823529
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.64,
+   "clearcoat": 0,
+   "wear": 0.18,
+   "dirt": 0.09,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c12/output.stl",
+   "name": "Burnished_iron_highlights",
+   "color": [
+    0.5373,
+    0.5647,
+    0.5843
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.42,
+   "clearcoat": 0,
+   "wear": 0.25,
+   "dirt": 0.05,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/einheriar_rebuild_wo2mxs6k/_paint_color/c13/output.stl",
+   "name": "Burnished_clasp_bronze",
+   "color": [
+    0.6,
+    0.4588235294117647,
+    0.29411764705882354
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.53,
+   "clearcoat": 0,
+   "wear": 0.21,
+   "dirt": 0.08,
+   "emission": 0
+  }
+ ]
+}

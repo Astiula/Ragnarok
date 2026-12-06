@@ -1,0 +1,667 @@
+{
+  "version": 1,
+  "name": "einheriar",
+  "rootLink": "torso",
+  "fixedBase": false,
+  "metersPerUnit": 0.001,
+  "selfCollision": false,
+  "defaultCollision": "convexHull",
+  "links": [
+    {
+      "name": "torso",
+      "parts": [
+        "torso",
+        "clasp"
+      ],
+      "mass": 26,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "pelvis",
+      "parts": [
+        "pelvis"
+      ],
+      "mass": 11,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "neck",
+      "parts": [
+        "neck"
+      ],
+      "mass": 1,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "head",
+      "parts": [
+        "head",
+        "hair",
+        "beard"
+      ],
+      "mass": 5,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "left_upper_arm",
+      "parts": [
+        "left_upper_arm",
+        "left_shoulder_plate"
+      ],
+      "mass": 2.7,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "left_forearm",
+      "parts": [
+        "left_forearm"
+      ],
+      "mass": 1.65,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "left_hand",
+      "parts": [
+        "left_hand"
+      ],
+      "mass": 0.55,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "left_thigh",
+      "parts": [
+        "left_thigh"
+      ],
+      "mass": 8,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "left_calf",
+      "parts": [
+        "left_calf"
+      ],
+      "mass": 3.9,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "left_boot",
+      "parts": [
+        "left_boot"
+      ],
+      "mass": 1.4,
+      "material": {
+        "staticFriction": 1,
+        "dynamicFriction": 0.85,
+        "restitution": 0.03
+      },
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "right_upper_arm",
+      "parts": [
+        "right_upper_arm",
+        "right_shoulder_plate"
+      ],
+      "mass": 2.7,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "right_forearm",
+      "parts": [
+        "right_forearm"
+      ],
+      "mass": 1.65,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "right_hand",
+      "parts": [
+        "right_hand"
+      ],
+      "mass": 0.55,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "right_thigh",
+      "parts": [
+        "right_thigh"
+      ],
+      "mass": 8,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "right_calf",
+      "parts": [
+        "right_calf"
+      ],
+      "mass": 3.9,
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    },
+    {
+      "name": "right_boot",
+      "parts": [
+        "right_boot"
+      ],
+      "mass": 1.4,
+      "material": {
+        "staticFriction": 1,
+        "dynamicFriction": 0.85,
+        "restitution": 0.03
+      },
+      "rigidBody": "dynamic",
+      "collision": "convexHull"
+    }
+  ],
+  "joints": [
+    {
+      "name": "torso_to_pelvis",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "pelvis",
+      "axis": "Z",
+      "localPos0": [
+        0,
+        3,
+        1049
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        0,
+        3,
+        1049
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 20,
+        "angle1": 25
+      }
+    },
+    {
+      "name": "torso_to_neck",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "neck",
+      "axis": "Z",
+      "localPos0": [
+        0,
+        4,
+        1500
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        0,
+        4,
+        1500
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 20,
+        "angle1": 20
+      }
+    },
+    {
+      "name": "neck_to_head",
+      "type": "spherical",
+      "parent": "neck",
+      "child": "head",
+      "axis": "Z",
+      "localPos0": [
+        0,
+        -10,
+        1566
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        0,
+        -10,
+        1566
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 30,
+        "angle1": 32
+      }
+    },
+    {
+      "name": "torso_to_left_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "left_upper_arm",
+      "axis": "Y",
+      "localPos0": [
+        -175,
+        -5,
+        1424
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        -175,
+        -5,
+        1424
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 65,
+        "angle1": 65
+      }
+    },
+    {
+      "name": "left_upper_arm_to_left_forearm",
+      "type": "revolute",
+      "parent": "left_upper_arm",
+      "child": "left_forearm",
+      "axis": "X",
+      "localPos0": [
+        -325,
+        -3,
+        1157
+      ],
+      "localRot0": [
+        0.9762959252079245,
+        0,
+        0.21643998341896634,
+        0
+      ],
+      "localPos1": [
+        -325,
+        -3,
+        1157
+      ],
+      "localRot1": [
+        0.9762959252079245,
+        0,
+        0.21643998341896634,
+        0
+      ],
+      "limit": {
+        "lower": -4,
+        "upper": 135
+      }
+    },
+    {
+      "name": "left_forearm_to_left_hand",
+      "type": "spherical",
+      "parent": "left_forearm",
+      "child": "left_hand",
+      "axis": "Y",
+      "localPos0": [
+        -431,
+        -12,
+        934
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        -431,
+        -12,
+        934
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 45,
+        "angle1": 35
+      }
+    },
+    {
+      "name": "pelvis_to_left_thigh",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "left_thigh",
+      "axis": "Y",
+      "localPos0": [
+        -102,
+        2,
+        928
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        -102,
+        2,
+        928
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 55,
+        "angle1": 45
+      }
+    },
+    {
+      "name": "left_thigh_to_left_calf",
+      "type": "revolute",
+      "parent": "left_thigh",
+      "child": "left_calf",
+      "axis": "X",
+      "localPos0": [
+        -135,
+        -9,
+        505
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        -135,
+        -9,
+        505
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "limit": {
+        "lower": -125,
+        "upper": 4
+      }
+    },
+    {
+      "name": "left_calf_to_left_boot",
+      "type": "revolute",
+      "parent": "left_calf",
+      "child": "left_boot",
+      "axis": "X",
+      "localPos0": [
+        -146,
+        0,
+        124
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        -146,
+        0,
+        124
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "limit": {
+        "lower": -35,
+        "upper": 30
+      }
+    },
+    {
+      "name": "torso_to_right_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "right_upper_arm",
+      "axis": "Y",
+      "localPos0": [
+        175,
+        -5,
+        1424
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        175,
+        -5,
+        1424
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 65,
+        "angle1": 65
+      }
+    },
+    {
+      "name": "right_upper_arm_to_right_forearm",
+      "type": "revolute",
+      "parent": "right_upper_arm",
+      "child": "right_forearm",
+      "axis": "X",
+      "localPos0": [
+        325,
+        -3,
+        1157
+      ],
+      "localRot0": [
+        0.9762959252079245,
+        0,
+        -0.21643998341896634,
+        0
+      ],
+      "localPos1": [
+        325,
+        -3,
+        1157
+      ],
+      "localRot1": [
+        0.9762959252079245,
+        0,
+        -0.21643998341896634,
+        0
+      ],
+      "limit": {
+        "lower": -4,
+        "upper": 135
+      }
+    },
+    {
+      "name": "right_forearm_to_right_hand",
+      "type": "spherical",
+      "parent": "right_forearm",
+      "child": "right_hand",
+      "axis": "Y",
+      "localPos0": [
+        431,
+        -12,
+        934
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        431,
+        -12,
+        934
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 45,
+        "angle1": 35
+      }
+    },
+    {
+      "name": "pelvis_to_right_thigh",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "right_thigh",
+      "axis": "Y",
+      "localPos0": [
+        102,
+        2,
+        928
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        102,
+        2,
+        928
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "cone": {
+        "angle0": 55,
+        "angle1": 45
+      }
+    },
+    {
+      "name": "right_thigh_to_right_calf",
+      "type": "revolute",
+      "parent": "right_thigh",
+      "child": "right_calf",
+      "axis": "X",
+      "localPos0": [
+        135,
+        -9,
+        505
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        135,
+        -9,
+        505
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "limit": {
+        "lower": -125,
+        "upper": 4
+      }
+    },
+    {
+      "name": "right_calf_to_right_boot",
+      "type": "revolute",
+      "parent": "right_calf",
+      "child": "right_boot",
+      "axis": "X",
+      "localPos0": [
+        146,
+        0,
+        124
+      ],
+      "localRot0": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "localPos1": [
+        146,
+        0,
+        124
+      ],
+      "localRot1": [
+        1,
+        0,
+        0,
+        0
+      ],
+      "limit": {
+        "lower": -35,
+        "upper": 30
+      }
+    }
+  ]
+}

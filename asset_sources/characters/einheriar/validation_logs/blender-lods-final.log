@@ -1,0 +1,21 @@
+00:00.404  blend            | Read blend: "/home/kondar/Viking-Production/rebuild/tmp/job.wo2mxS6k/candidate/einheriar.blend"
+EINHERIAR_LOD_BUILD tier=4 triangles=284
+Info: Saved as "einheriar.blend"
+INFO Draco is available, use library at /home/kondar/opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/kondar/opt/blender/lib/libbf_intern_meshopt_bridge.so
+21:28:36 | INFO: Starting glTF 2.0 export
+21:28:36 | INFO: Extracting primitive: EinheriarBody
+21:28:38 | INFO: Primitives created: 14
+21:28:38 | INFO: Extracting primitive: EinheriarLOD1
+21:28:38 | INFO: Primitives created: 14
+21:28:38 | INFO: Extracting primitive: EinheriarLOD2
+21:28:38 | INFO: Primitives created: 14
+21:28:38 | INFO: Extracting primitive: EinheriarLOD3
+21:28:38 | INFO: Primitives created: 14
+21:28:38 | INFO: Extracting primitive: EinheriarFarSilhouette
+21:28:38 | INFO: Primitives created: 7
+21:28:39 | INFO: Finished glTF 2.0 export in 3.8770875930786133 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

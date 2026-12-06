@@ -1,0 +1,9 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+EINHERIAR_SKIN EinheriarBody triangles=38806 blended=11557
+EINHERIAR_SKIN EinheriarLOD1 triangles=19500 blended=5647
+EINHERIAR_SKIN EinheriarLOD2 triangles=5848 blended=2035
+EINHERIAR_SKIN EinheriarLOD3 triangles=1437 blended=575
+EINHERIAR_SKIN EinheriarLOD4 triangles=284 blended=188
+EINHERIAR_BUDGET tier_triangle_totals=[38806, 19500, 5848, 1437, 284]
+EINHERIAR_RUNTIME bones=24 bounds=[P: (-0.491318, 0.0, -0.209343), S: (0.982636, 1.798875, 0.330345)] clips=["RigCalibration", "attack", "idle", "walk"] errors=0
