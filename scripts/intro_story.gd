@@ -44,7 +44,7 @@ const CAM = [
     [[Vector3(32,16,42),Vector3(26,12,34),Vector3(0,5,-12),70.0],
      [Vector3(0,2.5,32),Vector3(0,2.3,5),Vector3(0,3,-7),65.0],
      [Vector3(-2,1.9,6),Vector3(1.5,2.1,1.5),Vector3(0,2.7,-8),61.0],
-     [Vector3(20,2,26),Vector3(22,11,30),Vector3(0,15,-9),76.0]],
+     [Vector3(0,2,-15),Vector3(0,8,-11.8),Vector3(0,15,-27),76.0]],
     [],
     [[Vector3(-8,2.0,13),Vector3(-4,1.7,10),Vector3(-4,1.5,-1),60.0],
      [Vector3(5,1.8,14),Vector3(3,2,10),Vector3(3,3,0),62.0],
@@ -250,12 +250,24 @@ static func _hall(parent: Node3D, pos: Vector3, size: Vector3) -> void:
     for side in [-1.0,1.0]:
         var cap := F.box(hall,Vector3(float(side)*half*0.5,size.y+rise*0.5,0),Vector3(roof_length,0.14,size.z*1.12),Color("#866839"))
         cap.rotation.z = -float(side)*atan2(rise,half)
-    for z in [-1.0,1.0]:
+    for z_value in [-1.0,1.0]:
+        var z: float = float(z_value)
         var gable := ImmediateMesh.new()
         gable.surface_begin(Mesh.PRIMITIVE_TRIANGLES,F.material(Color("#a99878")))
-        gable.surface_add_vertex(Vector3(-size.x*0.5,size.y,float(z)*size.z*0.5))
-        gable.surface_add_vertex(Vector3(0,size.y+rise,float(z)*size.z*0.5))
-        gable.surface_add_vertex(Vector3(size.x*0.5,size.y,float(z)*size.z*0.5))
+        var normal := Vector3(0,0,z)
+        var left := Vector3(-size.x*0.5,size.y,z*size.z*0.5)
+        var top := Vector3(0,size.y+rise,z*size.z*0.5)
+        var right := Vector3(size.x*0.5,size.y,z*size.z*0.5)
+        # Godot front faces are clockwise. Reverse the rear triangle.
+        gable.surface_set_normal(normal)
+        gable.surface_set_uv(Vector2(0,1))
+        gable.surface_add_vertex(left if z>0 else right)
+        gable.surface_set_normal(normal)
+        gable.surface_set_uv(Vector2(0.5,0))
+        gable.surface_add_vertex(top)
+        gable.surface_set_normal(normal)
+        gable.surface_set_uv(Vector2(1,1))
+        gable.surface_add_vertex(right if z>0 else left)
         gable.surface_end()
         var g := MeshInstance3D.new()
         g.mesh = gable
@@ -273,9 +285,6 @@ static func _asgard(parent: Node3D, shot: int) -> void:
         var column := floori(float(i%6)/2.0)
         _hall(parent,Vector3(side*(4.8+column*5.5),0.5,-2.0-row*7.0),Vector3(3.2,2.4+float(i%3)*0.45,3.2))
     _hall(parent,Vector3(0,0.5,-9),Vector3(5.8,4.6,4.4))
-    for side in [-1.0,1.0]:
-        _hall(parent,Vector3(side*5.4,0.5,-10),Vector3(3.2,3.2,3.0))
-        _hall(parent,Vector3(side*7.0,0.5,-5),Vector3(2.2,2.8,2.4))
     var colors: Array[Color] = [Color("#bd6265"),Color("#dbab62"),Color("#ded78d"),Color("#79b499"),Color("#75a6db"),Color("#a68cc5")]
     for i in range(6):
         F.box(parent,Vector3((i-2.5)*0.58,0.10,15.0),Vector3(0.58,0.20,45.0),colors[i])
@@ -286,7 +295,7 @@ static func _asgard(parent: Node3D, shot: int) -> void:
         for i in range(4):
             _actor(parent,"Einheriar",0,Vector3(-3.1 if i%2==0 else 3.1,0.2,-2.0-float(i)*1.5),0.75,PI)
     if shot == 3:
-        var tree := _group(parent,"WorldTree",Vector3(0,0,-12))
+        var tree := _group(parent,"WorldTree",Vector3(0,0,-27))
         F.cylinder(tree,Vector3(0,10.5,0),1.65,21.0,Color("#554936"))
         for i in range(14):
             var a := float(i)*TAU/14.0
@@ -353,7 +362,7 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
         3:
             _asgard(world,shot)
         5:
-            _floor(world,Color("#56514a"),80.0)
+            _floor(world,Color("#56514a"),240.0 if shot==3 else 80.0)
             var rock := L._load_scene(L.ROCK)
             for i in range(16):
                 L._terrain_prop(world,rock,Vector3(float(i%8-4)*5.2,0,-8.5-floorf(float(i)/8.0)*7.0),1.4,i*1.2,false)
@@ -378,8 +387,15 @@ static func build(stage: Node3D, page: int, shot: int) -> Node3D:
                     for i in range(8):
                         _peak(world,Vector3(float(i-4)*4,0,-13),2.5,3.5+float(i%3)*1.6,Color("#392d30"),i*0.55)
                 3:
-                    _army(world,0,-1.0,8)
-                    _army(world,1,1.0,8)
+                    _army(world,0,-1.0,12)
+                    _army(world,1,1.0,12)
+                    (world.get_node("Gods") as Node3D).scale = Vector3(1.0,1.0,1.4)
+                    (world.get_node("Giants") as Node3D).scale = Vector3(1.0,1.0,1.4)
+                    var tree_scene := L._load_scene(L.TREE)
+                    for i in range(16):
+                        L._terrain_prop(world,tree_scene,Vector3(float(i%8-4)*9.0,0,-22.0-floorf(float(i)/8.0)*12.0),1.4,i*2.39,true)
+                    for i in range(12):
+                        _peak(world,Vector3(float(i-6)*11.0,0,-50.0-float(i%3)*8.0),9.0,12.0+float(i%5)*3.0,Color("#5c6269"),i*0.8)
                     _actor(world,"Odin",0,Vector3(-2.2,0,0),1.10,PI*0.5,"OdinLeader")
                     _actor(world,"Surtur",1,Vector3(3.2,0,0),1.25,-PI*0.5,"SurturLeader")
     VFX.decorate(world,page,shot)

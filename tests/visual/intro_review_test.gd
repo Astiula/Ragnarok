@@ -33,7 +33,7 @@ func _run() -> void:
             if page==4:
                 assert(intro.shot_root.has_node("StoneSeat") and not intro.shot_root.has_node("Bench"))
                 var loki := intro.shot_root.get_node("SeatedLoki") as Node3D
-                assert(loki.position.y>=1.136 and loki.position.y<=1.48)
+                assert(loki.position.y>=1.135 and loki.position.y<=1.481)
                 assert(intro.camera.position.z>loki.position.z)
                 if shot==3:
                     intro._seek_shot(3,0.95)

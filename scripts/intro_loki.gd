@@ -30,19 +30,19 @@ static func build(stage: Node3D, prison_path: String) -> Node3D:
                     chain.hide()
     var loki := _seated_loki()
     set_root.add_child(loki)
-    loki.position = stone.position + Vector3(0,0,0.32)
+    loki.position = stone.position + Vector3(0,0,0.90)
     loki.rotation.y = PI
     var beasts := Node3D.new()
     beasts.name = "Portents"
     set_root.add_child(beasts)
     var wolf := F.make_character("Fenris",1)
     beasts.add_child(wolf)
-    wolf.position = Vector3(-5.4,0,2.8)
+    wolf.position = Vector3(-5.0,0,5.3)
     wolf.scale = Vector3.ONE*2.15
     wolf.rotation.y = PI*0.85
     var serpent := F.make_character("Jormungandr",1)
     beasts.add_child(serpent)
-    serpent.position = Vector3(5.8,0,1.1)
+    serpent.position = Vector3(5.2,0,3.8)
     serpent.scale = Vector3.ONE*2.9
     serpent.rotation.y = PI*0.8
     beasts.hide()
@@ -182,7 +182,7 @@ static func _segment(root: Node3D, name: String, a: Vector3, b: Vector3) -> void
     segment.scale = Vector3(1,a.distance_to(b),1)
 
 static func _pose(root: Node3D, rise: float, spread: float, broken: float) -> void:
-    root.position = Vector3(-0.26,lerpf(1.136,1.48,rise),lerpf(-0.13,0.91,rise))
+    root.position = Vector3(-0.26,lerpf(1.136,1.48,rise),lerpf(0.45,1.15,rise))
     for side_value in [-1.0,1.0]:
         var side: float = float(side_value)
         var suffix := "L" if side<0 else "R"
@@ -229,7 +229,7 @@ static func frame_camera(camera: Camera3D, seconds: float) -> void:
     var lengths: Array[float] = [4.0,4.0,4.0,8.0]
     var positions: Array[Vector3] = [Vector3(1.5,2.0,4.0),Vector3(0.9,1.55,2.0),Vector3(0.65,2.3,2.15),Vector3(-1.6,2.2,4.6)]
     var ends: Array[Vector3] = [Vector3(1.2,1.85,3.5),Vector3(0.7,1.52,1.75),Vector3(0.5,2.25,1.9),Vector3(-2.8,3.4,12.0)]
-    var targets: Array[Vector3] = [Vector3(-0.26,1.65,-0.10),Vector3(-0.26,1.24,-0.10),Vector3(-0.26,2.15,-0.10),Vector3(-0.26,1.95,0.3)]
+    var targets: Array[Vector3] = [Vector3(-0.26,1.65,0.45),Vector3(-0.26,1.24,0.45),Vector3(-0.26,2.15,0.45),Vector3(-0.26,1.95,0.8)]
     var index := 0
     for i in range(starts.size()):
         if seconds>=starts[i]:
