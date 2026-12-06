@@ -1,0 +1,4 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+
+RIG_LODS triangles=[1024, 512, 256, 128, 63, 31, 16]
+RIG_RUNTIME bones=24 triangles=2180 blended_vertices=778 clip=RigCalibration errors=0

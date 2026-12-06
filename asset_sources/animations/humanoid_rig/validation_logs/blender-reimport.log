@@ -1,0 +1,11 @@
+00:00.302  blend            | Read blend: "/home/kondar/Viking-Production/rebuild/tmp/job.daT3lgzo/candidate/humanoid_rig.blend"
+01:22:29 | INFO: Data are loaded, start creating Blender stuff
+01:22:29 | INFO: Blender create Mesh node CalibrationMesh
+01:22:29 | INFO: glTF import finished in 0.03s
+BLENDER_SKIN frame=0 maximum_vertex_difference_m=0.000000
+BLENDER_SKIN frame=24 maximum_vertex_difference_m=0.000001
+BLENDER_SKIN frame=48 maximum_vertex_difference_m=0.000000
+BLENDER_REIMPORT bones=24 triangles=2180 embedded_maps=3 errors=0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

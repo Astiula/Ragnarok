@@ -17,3 +17,12 @@ static func texture(pack: String, category: String, asset_id: String) -> Texture
         if ResourceLoader.exists(path,"Texture2D"):
             return load(path) as Texture2D
     return null
+
+static func humanoid_rig(pack: String) -> PackedScene:
+    if not pack.is_valid_filename():
+        return null
+    for folder in [pack, "default"]:
+        var path: String = ROOT + folder + "/animations/humanoid_rig/humanoid_rig.tscn"
+        if ResourceLoader.exists(path, "PackedScene"):
+            return load(path) as PackedScene
+    return null

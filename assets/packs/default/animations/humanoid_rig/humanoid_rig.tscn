@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/packs/default/animations/humanoid_rig/humanoid_rig.glb" id="1"]
+[ext_resource type="Script" path="res://assets/packs/default/animations/humanoid_rig/humanoid_rig.gd" id="2"]
+
+[node name="HumanoidRig" type="Node3D"]
+script = ExtResource("2")
+
+[node name="ImportedRig" parent="." instance=ExtResource("1")]
