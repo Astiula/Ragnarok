@@ -1,0 +1,420 @@
+{
+  "source_commit": "9528d68f768fae97d42b4ac524bc28ed28c8c2dd",
+  "jobs": [
+    {
+      "job": "board/die",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "board/counters",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "repairs/die",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "equipment/accessories",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/ability_markers",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "weapons/arrows",
+      "source_status": "deferred",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "weapons/gungnir",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "weapons/mjolnir",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "repairs/mjolnir",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "weapons/shield",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "repairs/shield",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "weapons/sword",
+      "source_status": "deferred",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "weapons/axe",
+      "source_status": "deferred",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "weapons/bow",
+      "source_status": "deferred",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "equipment/helmet",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "equipment/clothing",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "equipment/armor",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "terrain/rocks",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "terrain/trees",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "landmarks/loki_prison",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "landmarks/loki_chains",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "repairs/rocks_detail",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "repairs/trees_detail",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "animations/humanoid_rig",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/dwalin",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/einheriar",
+      "source_status": "published",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/walkirie",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/odin",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/thor",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/loki",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/heimdall",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/frey",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/magni",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/modi",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/tyr",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/vidar",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/forseti",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/sif",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/uller",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/hela",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/vili",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/ve",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "animations/creature_rig",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/freke",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "characters/gere",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/fenris",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/garm",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/audhumla",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/fire_giant",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/frost_giant",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/surtur",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/thrym",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/ymir",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "creatures/jormungandr",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "landmarks/heimdall_tower",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "landmarks/yggdrasill",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "landmarks/asgard",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "landmarks/bifrost",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "terrain/mountains",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "terrain/glacier",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "terrain/river",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/hela_death_zone",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/curse_fog",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/cursed_hex",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/bridge_cracks",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/bridge_collapse",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/hammer_shock",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/forest_fire",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/burned_forest",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/frozen_river",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/blizzard",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/rain",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/fog",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/lightning",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/frey_storm",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/teleport",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/loki_illusion",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/healing",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "effects/wounds",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "animations/combat",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "integration/board",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "integration/intro",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    },
+    {
+      "job": "integration/battle_fpp_tpp",
+      "source_status": "pending",
+      "unreal_status": "pending"
+    }
+  ]
+}
