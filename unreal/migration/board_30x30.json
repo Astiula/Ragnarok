@@ -1,0 +1,202 @@
+{
+  "schema": 1,
+  "source_commit": "98bd413b55148ed45ee3aff31573fb49b245c24c",
+  "source_dimensions": [
+    16,
+    11
+  ],
+  "columns": 30,
+  "rows": 30,
+  "cell_count": 900,
+  "layout": "pointy_top_odd_r",
+  "mapping": "source=floor((target+0.5)*source_size/30); start=floor((source+0.5)*30/source_size)",
+  "terrain_symbols": {
+    "P": "rownina",
+    "F": "las",
+    "M": "wzgorza",
+    "I": "lodowiec",
+    "R": "rzeka",
+    "B": "most"
+  },
+  "source_terrain_rows": [
+    "PPPMMMPPPIIIIPPP",
+    "PPPMMMPPPIIIIPPP",
+    "PPPMMMPPPIIIIPPP",
+    "PPPMMMPPPPPPFFFF",
+    "PPPPRPPPPPPPFFFF",
+    "PPPFFFFPPPPPFFFF",
+    "PPRFFFFPPPPPFFFF",
+    "PPRFFFFPPPPPPPPP",
+    "PPPRPPMMMMMPPPPP",
+    "PPPRPPMMMMMBBBBB",
+    "PPPPRPMMMMMBBBBB"
+  ],
+  "terrain_rows": [
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPIIIIIIIPPPPPP",
+    "PPPPPPMMMMMPPPPPPPPPPPFFFFFFFF",
+    "PPPPPPMMMMMPPPPPPPPPPPFFFFFFFF",
+    "PPPPPPMMMMMPPPPPPPPPPPFFFFFFFF",
+    "PPPPPPPRRPPPPPPPPPPPPPFFFFFFFF",
+    "PPPPPPPRRPPPPPPPPPPPPPFFFFFFFF",
+    "PPPPPPPRRPPPPPPPPPPPPPFFFFFFFF",
+    "PPPPPPFFFFFFFPPPPPPPPPFFFFFFFF",
+    "PPPPPPFFFFFFFPPPPPPPPPFFFFFFFF",
+    "PPPPRRFFFFFFFPPPPPPPPPFFFFFFFF",
+    "PPPPRRFFFFFFFPPPPPPPPPFFFFFFFF",
+    "PPPPRRFFFFFFFPPPPPPPPPFFFFFFFF",
+    "PPPPRRFFFFFFFPPPPPPPPPPPPPPPPP",
+    "PPPPRRFFFFFFFPPPPPPPPPPPPPPPPP",
+    "PPPPRRFFFFFFFPPPPPPPPPPPPPPPPP",
+    "PPPPPPRPPPPMMMMMMMMMMPPPPPPPPP",
+    "PPPPPPRPPPPMMMMMMMMMMPPPPPPPPP",
+    "PPPPPPRPPPPMMMMMMMMMMPPPPPPPPP",
+    "PPPPPPRPPPPMMMMMMMMMMBBBBBBBBB",
+    "PPPPPPRPPPPMMMMMMMMMMBBBBBBBBB",
+    "PPPPPPPRRPPMMMMMMMMMMBBBBBBBBB",
+    "PPPPPPPRRPPMMMMMMMMMMBBBBBBBBB",
+    "PPPPPPPRRPPMMMMMMMMMMBBBBBBBBB"
+  ],
+  "starts": [
+    {
+      "label": "Odin",
+      "team": 0,
+      "power": 4,
+      "source_q": 1,
+      "source_r": 7,
+      "q": 2,
+      "r": 20
+    },
+    {
+      "label": "Thor",
+      "team": 0,
+      "power": 5,
+      "source_q": 3,
+      "source_r": 8,
+      "q": 6,
+      "r": 23
+    },
+    {
+      "label": "Dwalin",
+      "team": 0,
+      "power": 2,
+      "source_q": 2,
+      "source_r": 6,
+      "q": 4,
+      "r": 17
+    },
+    {
+      "label": "Freke/Gere",
+      "team": 0,
+      "power": 2,
+      "source_q": 5,
+      "source_r": 8,
+      "q": 10,
+      "r": 23
+    },
+    {
+      "label": "Wojownicy",
+      "team": 0,
+      "power": 1,
+      "source_q": 4,
+      "source_r": 9,
+      "q": 8,
+      "r": 25
+    },
+    {
+      "label": "Wojownicy",
+      "team": 0,
+      "power": 1,
+      "source_q": 1,
+      "source_r": 9,
+      "q": 2,
+      "r": 25
+    },
+    {
+      "label": "Yggdrasill",
+      "team": 0,
+      "power": 4,
+      "source_q": 2,
+      "source_r": 9,
+      "q": 4,
+      "r": 25
+    },
+    {
+      "label": "Loki",
+      "team": 1,
+      "power": 4,
+      "source_q": 13,
+      "source_r": 7,
+      "q": 25,
+      "r": 20
+    },
+    {
+      "label": "Fenris",
+      "team": 1,
+      "power": 4,
+      "source_q": 12,
+      "source_r": 8,
+      "q": 23,
+      "r": 23
+    },
+    {
+      "label": "Garm",
+      "team": 1,
+      "power": 4,
+      "source_q": 14,
+      "source_r": 8,
+      "q": 27,
+      "r": 23
+    },
+    {
+      "label": "Lodowy gigant",
+      "team": 1,
+      "power": 2,
+      "source_q": 12,
+      "source_r": 1,
+      "q": 23,
+      "r": 4
+    },
+    {
+      "label": "Plomienny gigant",
+      "team": 1,
+      "power": 2,
+      "source_q": 14,
+      "source_r": 6,
+      "q": 27,
+      "r": 17
+    },
+    {
+      "label": "Plomienny gigant",
+      "team": 1,
+      "power": 2,
+      "source_q": 13,
+      "source_r": 9,
+      "q": 25,
+      "r": 25
+    },
+    {
+      "label": "Hela",
+      "team": 2,
+      "power": 0,
+      "source_q": 8,
+      "source_r": 5,
+      "q": 15,
+      "r": 15
+    }
+  ],
+  "world_radius_cm": 150,
+  "world_radius_status": "proposed_for_unreal",
+  "topology_status": "resampled_current_16x11_prototype_not_final_A6",
+  "notes": [
+    "River remains prototype tile terrain, not final edge-river graph.",
+    "Bridge remains the prototype orange region; final isolated Asgard/bridge/abyss connectivity is not inferred.",
+    "Rules and movement ranges unchanged; balance requires playtesting."
+  ]
+}

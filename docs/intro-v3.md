@@ -1,0 +1,13 @@
+# Intro V3 — staging changes (not final art acceptance)
+- Nominal 120 s, 24 shots. 6D target (0,1,0), distance 5–40 m, vertical FOV 70–120°, height 1.6–8 m.
+- GPU particles only using basic GPUParticles3D and ParticleProcessMaterial on Compatibility. No external packs. Automatic conservative particle counts for Intel/GTX/Vega; software/unknown headless uses fixed transparent quads. RAGNAROK_PARTICLES=off|low|high overrides budget, software remains off. Hardware compatibility is a target, not a guarantee: requires renderer support. Steam November 2026 https://store.steampowered.com/hwsurvey/videocard/; Godot 4.5 docs https://docs.godotengine.org/en/4.5/classes/class_gpuparticles3d.html.
+- 1A–D no foreground rocks; cosmic particles, rotating icy and fiery layers, meeting vortices, arcs and sparks; captions per shot. 2A–D both figures, mist and arcs, thinning on 2D.
+- 3A grounded actors and larger prone Ymir; wider mountain rows, 64 tree positions, river extends toward camera, night-to-day in 3D.
+- 4A floating green island and cosmic background, aura; 4C guards moved into central aisle; 4D thicker trunk and bent branched silhouette.
+- 5A/B raise chain links and anchors; 5D sparks/arc geometry around cuffs; beasts visible from start and repositioned; more trees and rocks.
+- 6A–D ground visible actor bounds relative to surface, offset leaders, reverse incorrect army yaw to face opponents, full-width mountain backdrop. 
+- Prevent unwanted glimpse of gameplay board between shots/pages by opaque intro cover and removing whole-control fade. Interpreted "plansza pojawia się między fragmentami" as a visual defect, not requested insert.
+- Still blockout: actual foot grounding and asset orientation require visual review, especially imported models with different pivots; chain lightning is visual mesh plus particles; cloud vortex layers rotate as groups, not full fluid simulation. No validated A6-3D scene in main yet; final still proxy terrain. Original wordmark retained as internal placeholder pending trademark clearance. No claim of physics collision, GPU benchmark, actual Godot render or release acceptance. Test with Godot 4.5.1 and inspect all shots.
+- Run `godot --headless --path . --script res://tests/visual/intro_review_test.gd`; for actual rendering use Compatibility with native hardware and RAGNAROK_PARTICLES=low then high. No CPU particle fallback.
+
+GPU profile is a conservative heuristic, not a measured capability certification. `high` explicitly requests full emitter amounts; `low` lowers them. Original 120-second cut duration is preserved. The old CPU-based effects on other development branches are not migrated by this intro-only commit.

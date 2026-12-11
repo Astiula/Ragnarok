@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "source_commit": "98bd413b55148ed45ee3aff31573fb49b245c24c",
+  "assets": [
+    {
+      "source": "assets/packs/default/animations/humanoid_rig/humanoid_rig.glb",
+      "git_blob": "2a10bf70e09c90096be011581ca64fd177fc5afa",
+      "bytes": 3933700,
+      "destination": "/Game/Ragnarok/animations/humanoid_rig/humanoid_rig",
+      "kind": "skeletal"
+    },
+    {
+      "source": "assets/packs/default/board/counters/counter.glb",
+      "git_blob": "46057a2ff52cdca08dc6c87b18cd8a49c0e3fb40",
+      "bytes": 893032,
+      "destination": "/Game/Ragnarok/board/counters/counter",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/board/die/die.glb",
+      "git_blob": "e280e8d7754fffe34a92975a01e37213fe5d7bf6",
+      "bytes": 7312096,
+      "destination": "/Game/Ragnarok/board/die/die",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/characters/dwalin/dwalin.glb",
+      "git_blob": "5b9eae02d5f2173ef0dfc6898db92a56939fa1f6",
+      "bytes": 21505172,
+      "destination": "/Game/Ragnarok/characters/dwalin/dwalin",
+      "kind": "skeletal"
+    },
+    {
+      "source": "assets/packs/default/characters/einheriar/einheriar.glb",
+      "git_blob": "e5befaeb278267452e5df98ee06d523332e9c328",
+      "bytes": 23108304,
+      "destination": "/Game/Ragnarok/characters/einheriar/einheriar",
+      "kind": "skeletal"
+    },
+    {
+      "source": "assets/packs/default/equipment/accessories/cloak_brooch.glb",
+      "git_blob": "754cccf66a3c1cecb6b2faf45604c6ea3cc29c3e",
+      "bytes": 4427932,
+      "destination": "/Game/Ragnarok/equipment/accessories/cloak_brooch",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/equipment/armor/torso_armor.glb",
+      "git_blob": "6a8c4ed7ce084d01be32a959ffb4e136a2a171f8",
+      "bytes": 12128960,
+      "destination": "/Game/Ragnarok/equipment/armor/torso_armor",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/equipment/clothing/wool_tunic.glb",
+      "git_blob": "fbdbf47b1506bc41e08ec5ec265f7808beb60788",
+      "bytes": 4547320,
+      "destination": "/Game/Ragnarok/equipment/clothing/wool_tunic",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/landmarks/loki_chains/loki_chains.glb",
+      "git_blob": "8ac339de90a98ea84cd5c8811e8f517dddc1d54f",
+      "bytes": 13444332,
+      "destination": "/Game/Ragnarok/landmarks/loki_chains/loki_chains",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/landmarks/loki_prison/loki_prison.glb",
+      "git_blob": "3d5f7ad2944138573573b2e603102bd93cafd6a3",
+      "bytes": 8193632,
+      "destination": "/Game/Ragnarok/landmarks/loki_prison/loki_prison",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/terrain/rocks/rocks.glb",
+      "git_blob": "e15e554f082319e7560f496b5fe97cb2a871ea86",
+      "bytes": 11282392,
+      "destination": "/Game/Ragnarok/terrain/rocks/rocks",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/terrain/trees/trees.glb",
+      "git_blob": "ebf6cf1bb53e9b26fa4a7e331f63eebd38821f52",
+      "bytes": 6042464,
+      "destination": "/Game/Ragnarok/terrain/trees/trees",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/weapons/gungnir/gungnir.glb",
+      "git_blob": "570a58165337f52e7f096c79dbfb11c14196fb7d",
+      "bytes": 16393980,
+      "destination": "/Game/Ragnarok/weapons/gungnir/gungnir",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/weapons/mjolnir/mjolnir.glb",
+      "git_blob": "c7d4b4c6162125b47869776a3b784f57715096e0",
+      "bytes": 19470084,
+      "destination": "/Game/Ragnarok/weapons/mjolnir/mjolnir",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/weapons/mjolnir/mjolnir_distant.glb",
+      "git_blob": "d0da28b4b1eff1b0123a1fde37821a17548c8812",
+      "bytes": 129132,
+      "destination": "/Game/Ragnarok/weapons/mjolnir/mjolnir_distant",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/weapons/shield/shield.glb",
+      "git_blob": "882dc5d6033615eacafc26ee46aa6e55aacb5d22",
+      "bytes": 12303880,
+      "destination": "/Game/Ragnarok/weapons/shield/shield",
+      "kind": "static"
+    },
+    {
+      "source": "assets/packs/default/characters/walkirie/walkirie.glb",
+      "git_blob": "095ea33237d32816e5b88a85515b08cf3783081a",
+      "bytes": 27357588,
+      "destination": "/Game/Ragnarok/characters/walkirie/walkirie",
+      "kind": "skeletal"
+    }
+  ],
+  "exceptions": [
+    "Legacy mjolnir_v5.glb excluded; primary runtime GLB selected.",
+    "Helmet: accepted tar.gz source requires inspection/export; no regeneration.",
+    "Ability markers: Godot shader/scene requires Unreal reconstruction."
+  ]
+}

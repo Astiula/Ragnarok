@@ -1,8 +1,9 @@
 extends Node2D
-
+## Neon follows the occupied hex, not the unit's circular base.
 var selection := Vector2.ZERO
 var moves := PackedVector2Array()
 var targets := PackedVector2Array()
+var hex_radius := 36.0
 
 func show_cells(origin: Vector2, movement: PackedVector2Array, attack: PackedVector2Array) -> void:
     selection = origin
@@ -14,22 +15,21 @@ func show_cells(origin: Vector2, movement: PackedVector2Array, attack: PackedVec
 func _draw() -> void:
     if not visible:
         return
-    _ring(selection, 30.0, Color("#ffe39a"))
     for center in moves:
-        var diamond := PackedVector2Array([
-            center + Vector2(0, -11), center + Vector2(9, 0),
-            center + Vector2(0, 11), center + Vector2(-9, 0),
-            center + Vector2(0, -11)
-        ])
-        draw_colored_polygon(diamond.slice(0, 4), Color("#153a33"))
-        draw_polyline(diamond, Color("#92ffd7"), 2.0, true)
+        _hex(center, Color("#49c6ff"), 0.40, 0.12)
     for center in targets:
-        var tint := Color("#ffa0a0")
-        for quadrant in range(4):
-            var angle := float(quadrant) * PI / 2.0
-            draw_arc(center, 27.0, angle + 0.14, angle + PI / 2.0 - 0.14, 12, Color("#401519"), 6.0, true)
-            draw_arc(center, 27.0, angle + 0.14, angle + PI / 2.0 - 0.14, 12, tint, 2.5, true)
+        _hex(center, Color("#ff5555"), 0.9, 0.08)
+    _hex(selection, Color("#56e5ff"), 1.0, 0.0)
 
-func _ring(center: Vector2, radius: float, tint: Color) -> void:
-    draw_arc(center, radius, 0.0, TAU, 48, Color("#302617"), 6.0, true)
-    draw_arc(center, radius, 0.0, TAU, 48, tint, 2.5, true)
+func _hex(center: Vector2, tint: Color, intensity: float, fill_alpha: float) -> void:
+    var points := PackedVector2Array()
+    for k in range(6):
+        var angle := deg_to_rad(float(k * 60 - 90))
+        points.append(center + Vector2(cos(angle), sin(angle)) * hex_radius * 0.94)
+    if fill_alpha > 0.0:
+        draw_colored_polygon(points, Color(tint, fill_alpha))
+    points.append(points[0])
+    var width := maxf(1.0, hex_radius / 13.0)
+    draw_polyline(points, Color(tint, 0.12 * intensity), 5.0 * width, true)
+    draw_polyline(points, Color(tint, 0.38 * intensity), 2.8 * width, true)
+    draw_polyline(points, Color(tint, intensity), 1.25 * width, true)

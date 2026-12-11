@@ -1,11 +1,15 @@
 extends Control
 ## Grywalny prototyp. Reguly walki i rozmieszczenie SA TYMCZASOWE.
-const COLS := 16
-const ROWS := 11
-const RADIUS := 36.0
-const DX := 62.35
-const DY := 54.0
-const ORIGIN := Vector2(42, 116)
+const BoardData = preload("res://scripts/board_30x30.gd")
+const COLS := BoardData.COLS
+const ROWS := BoardData.ROWS
+# Fit all 900 regular pointy-top hexes above the existing game log.
+const RADIUS := 13.0
+const DX := RADIUS * 1.7320508075688772
+const DY := RADIUS * 1.5
+const ORIGIN := Vector2(192, 116)
+const SAVE_PATH := "user://viking_save_30x30.json"
+var intro_overlay: Control
 const BLUE := Color("#6ab9e8")
 const GOLD := Color("#f0be59")
 const COUNTER_TOP := "res://assets/packs/default/board/counters/counter_top.png"
@@ -47,16 +51,22 @@ func _ready() -> void:
         var marker_scene := load(ABILITY_MARKERS) as PackedScene
         if marker_scene != null:
             ability_markers = marker_scene.instantiate() as Node2D
+            ability_markers.set("hex_radius", RADIUS)
             add_child(ability_markers)
     _setup_controls()
     var music := AudioStreamPlayer.new()
     add_child(music)
     music.stream = preload("res://scripts/audio_factory.gd").sound("music")
     music.volume_db = -14
-    music.play()
     new_game()
-    var intro = preload("res://scripts/intro.gd").new()
-    add_child(intro)
+    if DisplayServer.get_name() != "headless" and OS.get_environment("RAGNAROK_SKIP_INTRO") != "1":
+        intro_overlay = preload("res://scripts/intro.gd").new()
+        intro_overlay.tree_exited.connect(func():
+            if is_instance_valid(music) and music.is_inside_tree():
+                music.play())
+        add_child(intro_overlay)
+    else:
+        music.play()
 
 func _setup_controls() -> void:
     var panel := PanelContainer.new()
@@ -71,7 +81,7 @@ func _setup_controls() -> void:
     title.add_theme_font_size_override("font_size", 25)
     stack.add_child(title)
     var subtitle := Label.new()
-    subtitle.text = "Wersja 0.1  |  prototyp zasad"
+    subtitle.text = "Plansza 30 × 30  |  prototyp zasad"
     stack.add_child(subtitle)
     status_label = Label.new()
     status_label.custom_minimum_size.y = 95
@@ -108,7 +118,7 @@ func _setup_controls() -> void:
     var terrain_help := _new_button(stack, "Legenda")
     terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: most\nNiebieskie zetony: Odin\nZlote zetony: Loki"
     var note := Label.new()
-    note.text = "KLIKNIJ ZETON, POTEM HEKS.\nZielony = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nEncore: czesciowa implementacja."
+    note.text = "KLIKNIJ ZETON, POTEM HEKS.\nNiebieski = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nEncore: czesciowa implementacja."
     note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
     stack.add_child(note)
 
@@ -130,20 +140,8 @@ func new_game() -> void:
     turn_number = 1
     chosen = -1
     game_over = false
-    _add_piece("Odin", 0, 4, Vector2i(1, 7))
-    _add_piece("Thor", 0, 5, Vector2i(3, 8))
-    _add_piece("Dwalin", 0, 2, Vector2i(2, 6))
-    _add_piece("Freke/Gere", 0, 2, Vector2i(5, 8))
-    _add_piece("Wojownicy", 0, 1, Vector2i(4, 9))
-    _add_piece("Wojownicy", 0, 1, Vector2i(1, 9))
-    _add_piece("Yggdrasill", 0, 4, Vector2i(2, 9))
-    _add_piece("Loki", 1, 4, Vector2i(13, 7))
-    _add_piece("Fenris", 1, 4, Vector2i(12, 8))
-    _add_piece("Garm", 1, 4, Vector2i(14, 8))
-    _add_piece("Lodowy gigant", 1, 2, Vector2i(12, 1))
-    _add_piece("Plomienny gigant", 1, 2, Vector2i(14, 6))
-    _add_piece("Plomienny gigant", 1, 2, Vector2i(13, 9))
-    _add_piece("Hela", 2, 0, Vector2i(8, 5))
+    for spawn in BoardData.STARTS:
+        _add_piece(str(spawn.label), int(spawn.team), int(spawn.power), Vector2i(int(spawn.q), int(spawn.r)))
     log_lines = ["Nowa gra. Ruch Chaosu.", "Rozstawienie jest pogladowe."]
     _refresh()
 
@@ -162,9 +160,23 @@ func _hex_at(mouse: Vector2) -> Vector2i:
             if d < dist:
                 dist = d
                 best = Vector2i(q, r)
-    if dist <= RADIUS:
+    if best.x >= 0 and Geometry2D.is_point_in_polygon(mouse, _hex_corners(_center(best), RADIUS)):
         return best
     return Vector2i(-1, -1)
+
+func _hex_corners(center: Vector2, radius: float) -> PackedVector2Array:
+    var corners := PackedVector2Array()
+    for k in range(6):
+        var angle := deg_to_rad(float(60 * k - 90))
+        corners.append(center + Vector2(cos(angle), sin(angle)) * radius)
+    return corners
+
+func _neon_hex(center: Vector2, tint: Color, strength: float = 1.0) -> void:
+    var corners := _hex_corners(center, RADIUS * 0.94)
+    corners.append(corners[0])
+    draw_polyline(corners, Color(tint, 0.15 * strength), 5.0, true)
+    draw_polyline(corners, Color(tint, 0.45 * strength), 2.8, true)
+    draw_polyline(corners, Color(tint, strength), 1.25, true)
 
 func _axial(cell: Vector2i) -> Vector2i:
     return Vector2i(cell.x - (cell.y - (cell.y & 1)) / 2, cell.y)
@@ -183,19 +195,7 @@ func _occupied(cell: Vector2i) -> int:
     return -1
 
 func _terrain(cell: Vector2i) -> String:
-    if cell.y <= 2 and cell.x >= 9 and cell.x <= 12:
-        return "lodowiec"
-    if cell.x >= 12 and cell.y >= 3 and cell.y <= 6:
-        return "las"
-    if cell.x >= 3 and cell.x <= 6 and cell.y >= 5 and cell.y <= 7:
-        return "las"
-    if (cell.x >= 3 and cell.x <= 5 and cell.y <= 3) or (cell.y >= 8 and cell.x >= 6 and cell.x <= 10):
-        return "wzgorza"
-    if cell.x >= 11 and cell.y >= 9:
-        return "most"
-    if absf(float(cell.x) - (3.3 + sin(float(cell.y) * 0.7) * 1.1)) < 0.42:
-        return "rzeka"
-    return "rownina"
+    return BoardData.terrain(cell)
 
 func _movement_cells(piece_index: int) -> Array[Vector2i]:
     var result: Array[Vector2i] = []
@@ -239,6 +239,8 @@ func _show_lore(index: int) -> void:
     lore_popup.popup_centered(Vector2i(580,240))
 
 func _input(event: InputEvent) -> void:
+    if is_instance_valid(intro_overlay):
+        return
     if battle_active or (solo and current_side == 1):
         return
     if is_instance_valid(lore_popup) and lore_popup.visible:
@@ -392,7 +394,7 @@ func end_turn() -> void:
     _refresh()
 
 func _process(_delta: float) -> void:
-    if not solo or current_side != 1 or game_over or battle_active or ai_busy:
+    if is_instance_valid(intro_overlay) or not solo or current_side != 1 or game_over or battle_active or ai_busy:
         return
     ai_busy = true
     await get_tree().create_timer(0.35).timeout
@@ -412,7 +414,7 @@ func _process(_delta: float) -> void:
                     _combat(idx,pieces.find(d))
                     break
         else:
-            var goal := Vector2i(2,9)
+            var goal := BoardData.map_legacy(Vector2i(2,9))
             for d in pieces:
                 if d.label == "Yggdrasill":
                     goal = _pos(d)
@@ -462,8 +464,8 @@ func _refresh() -> void:
     queue_redraw()
 
 func save_game() -> void:
-    var data := {"pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase}
-    var file := FileAccess.open("user://viking_save.json", FileAccess.WRITE)
+    var data := {"board_columns": COLS, "board_rows": ROWS, "pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase}
+    var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
         return
@@ -473,11 +475,11 @@ func save_game() -> void:
     _refresh()
 
 func load_game() -> void:
-    if not FileAccess.file_exists("user://viking_save.json"):
-        _add_log("Nie znaleziono zapisu.")
+    if not FileAccess.file_exists(SAVE_PATH):
+        _add_log("Brak zapisu planszy 30×30. Stary zapis 16×11 zachowano osobno.")
         _refresh()
         return
-    var file := FileAccess.open("user://viking_save.json", FileAccess.READ)
+    var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
     if file == null:
         return
     var parsed: Variant = JSON.parse_string(file.get_as_text())
@@ -485,11 +487,26 @@ func load_game() -> void:
         _add_log("Bledny zapis.")
         _refresh()
         return
+    if int(parsed.get("board_columns", 0)) != COLS or int(parsed.get("board_rows", 0)) != ROWS or not parsed["pieces"] is Array:
+        _add_log("Zapis nie odpowiada planszy 30×30.")
+        _refresh()
+        return
     var loaded: Array = parsed["pieces"]
-    pieces.clear()
+    var checked: Array[Dictionary] = []
+    var occupied := {}
     for p in loaded:
-        if p is Dictionary and p.has("label") and p.has("q") and p.has("r") and p.has("power") and p.has("team"):
-            pieces.append(p)
+        if not (p is Dictionary and p.has("label") and p.has("q") and p.has("r") and p.has("power") and p.has("team")):
+            _add_log("Bledny zapis jednostek.")
+            _refresh()
+            return
+        var cell := Vector2i(int(p.q), int(p.r))
+        if not BoardData.valid(cell) or occupied.has(cell):
+            _add_log("Bledne pole jednostki w zapisie.")
+            _refresh()
+            return
+        occupied[cell] = true
+        checked.append(p)
+    pieces = checked
     current_side = int(parsed.get("side", 0))
     turn_number = int(parsed.get("turn", 1))
     game_over = bool(parsed.get("over", false))
@@ -509,15 +526,12 @@ func load_game() -> void:
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
     draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
-    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "1 lub 2 graczy — zasady Encore w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
+    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "30 × 30 • 900 pól — zasady prototypowe, w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
         for col in range(COLS):
             var cell := Vector2i(col, row)
             var center := _center(cell)
-            var corners := PackedVector2Array()
-            for k in range(6):
-                var angle := deg_to_rad(float(60 * k - 90))
-                corners.append(center + Vector2(cos(angle), sin(angle)) * RADIUS)
+            var corners := _hex_corners(center, RADIUS)
             var type := _terrain(cell)
             var base := Color("#cba85b")
             match type:
@@ -528,44 +542,51 @@ func _draw() -> void:
                 "most": base = Color("#c77735")
             draw_colored_polygon(corners, base)
             for k in range(6):
-                draw_line(corners[k], corners[(k + 1) % 6], Color("#27353a"), 1.2)
+                draw_line(corners[k], corners[(k + 1) % 6], Color("#27353a"), 0.8)
             if type == "las":
-                draw_circle(center + Vector2(0, -4), 12, Color("#244b38"))
-                draw_circle(center + Vector2(-7, 0), 8, Color("#2d6943"))
+                draw_circle(center + Vector2(0, -1.5), 4.5, Color("#244b38"))
+                draw_circle(center + Vector2(-2.5, 0), 3.0, Color("#2d6943"))
             elif type == "lodowiec":
-                draw_line(center + Vector2(-13, 12), center + Vector2(1, -13), Color("#ecfaff"), 3)
-                draw_line(center + Vector2(1, -13), center + Vector2(13, 12), Color("#ecfaff"), 3)
+                draw_line(center + Vector2(-5, 4), center + Vector2(0, -5), Color("#ecfaff"), 1.2)
+                draw_line(center + Vector2(0, -5), center + Vector2(5, 4), Color("#ecfaff"), 1.2)
             elif type == "wzgorza":
-                draw_line(center + Vector2(-16, 10), center + Vector2(-3, -9), Color("#dfc59c"), 3)
-                draw_line(center + Vector2(-3, -9), center + Vector2(15, 10), Color("#dfc59c"), 3)
+                draw_line(center + Vector2(-6, 4), center + Vector2(-1, -4), Color("#dfc59c"), 1.2)
+                draw_line(center + Vector2(-1, -4), center + Vector2(6, 4), Color("#dfc59c"), 1.2)
+    # Coordinate ticks confirm actual 30 columns and 30 rows.
+    for q in range(COLS):
+        draw_string(ThemeDB.fallback_font, _center(Vector2i(q, 0)) + Vector2(-5, -17), str(q+1), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color("#b5bfd0"))
+    for r in range(ROWS):
+        draw_string(ThemeDB.fallback_font, Vector2(156, _center(Vector2i(0, r)).y + 3), str(r+1), HORIZONTAL_ALIGNMENT_LEFT, -1, 10, Color("#b5bfd0"))
     if ability_markers == null and _show_board_markers():
         var selected := pieces[chosen]
-        draw_arc(_center(_pos(selected)), 30, 0, TAU, 48, Color("#fff9a4"), 4)
+        _neon_hex(_center(_pos(selected)), Color("#4cdeff"))
         for cell in _movement_cells(chosen):
-            draw_circle(_center(cell), 13, Color(0.33, 1.0, 0.56, 0.45))
+            _neon_hex(_center(cell), Color("#4cdeff"), 0.45)
         for defender in pieces:
             if _can_attack(selected, defender):
-                draw_arc(_center(_pos(defender)), 27, 0, TAU, 42, Color("#ff5555"), 4)
+                _neon_hex(_center(_pos(defender)), Color("#ff5555"))
     for p in pieces:
         var team: int = int(p.team)
         var location := _center(Vector2i(int(p.q), int(p.r)))
         var tint := BLUE if team == 0 else (GOLD if team == 1 else Color("#bc9cc7"))
         if counter_top != null:
-            var footprint := Rect2(location - Vector2(21, 21), Vector2(42, 42))
-            draw_texture_rect(counter_top, Rect2(footprint.position + Vector2(3, 4), footprint.size), false, Color(0, 0, 0, 0.42))
+            var footprint := Rect2(location - Vector2(9, 9), Vector2(18, 18))
+            draw_texture_rect(counter_top, Rect2(footprint.position + Vector2(1, 1), footprint.size), false, Color(0, 0, 0, 0.42))
             draw_texture_rect(counter_top, footprint, false, tint.darkened(0.38))
         else:
-            draw_circle(location + Vector2(3, 5), 23, Color(0, 0, 0, 0.42))
-            draw_circle(location, 23, Color("#1b2834"))
-            draw_arc(location, 23, 0, TAU, 40, tint, 4)
-            draw_circle(location, 17, tint.darkened(0.55))
+            draw_circle(location + Vector2(1, 2), 9.5, Color(0, 0, 0, 0.42))
+            draw_circle(location, 9.5, Color("#1b2834"))
+            draw_arc(location, 9.5, 0, TAU, 24, tint, 1.2)
+            draw_circle(location, 7.0, tint.darkened(0.55))
         var letter := str(p.label).substr(0, 2).to_upper()
-        draw_string(ThemeDB.fallback_font, location + Vector2(-12, 3), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color.WHITE)
-        draw_string(ThemeDB.fallback_font, location + Vector2(-4, 18), str(p.power) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#fff1bb"))
+        draw_string(ThemeDB.fallback_font, location + Vector2(-6, 0), letter, HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color.WHITE)
+        draw_string(ThemeDB.fallback_font, location + Vector2(-2.5, 8), str(p.power) if team != 2 else "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 8, Color("#fff1bb"))
         if p.acted:
-            draw_line(location + Vector2(-16, -16), location + Vector2(16, 16), Color(0.8, 0.8, 0.8, 0.65), 2)
+            draw_line(location + Vector2(-6, -6), location + Vector2(6, 6), Color(0.8, 0.8, 0.8, 0.65), 1)
     if hover_hex.x >= 0:
-        draw_arc(_center(hover_hex), 30, 0, TAU, 40, Color(1, 1, 1, 0.35), 2)
+        var outline := _hex_corners(_center(hover_hex), RADIUS * 0.95)
+        outline.append(outline[0])
+        draw_polyline(outline, Color(1, 1, 1, 0.55), 1.0, true)
     draw_rect(Rect2(24, 704, 1000, 170), Color("#152235"), true)
     draw_string(ThemeDB.fallback_font, Vector2(40, 740), "DZIENNIK ROZGRYWKI", HORIZONTAL_ALIGNMENT_LEFT, -1, 18, Color("#e8cb85"))
     for n in range(log_lines.size()):
