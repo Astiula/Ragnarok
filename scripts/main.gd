@@ -60,11 +60,21 @@ func _ready() -> void:
     music.volume_db = -14
     new_game()
     if DisplayServer.get_name() != "headless" and OS.get_environment("RAGNAROK_SKIP_INTRO") != "1":
-        intro_overlay = preload("res://scripts/intro.gd").new()
-        intro_overlay.tree_exited.connect(func():
-            if is_instance_valid(music) and music.is_inside_tree():
-                music.play())
-        add_child(intro_overlay)
+        # Load the only cinematic on demand so headless art checks need not
+        # initialize its Forward+ resources. Never fall back to the old intro.
+        var cinematic := load("res://scripts/intro.gd") as Script
+        if cinematic != null and cinematic.can_instantiate():
+            intro_overlay = cinematic.new() as Control
+        if intro_overlay != null:
+            intro_overlay.tree_exited.connect(func():
+                if is_instance_valid(music) and music.is_inside_tree():
+                    music.play())
+            add_child(intro_overlay)
+        else:
+            push_error("Latest cinematic cannot be instantiated; check Godot 4.7.2 and import log.")
+            _add_log("Błąd nowego intro — sprawdź log Godot.")
+            _refresh()
+            music.play()
     else:
         music.play()
 
@@ -487,7 +497,7 @@ func load_game() -> void:
         _add_log("Bledny zapis.")
         _refresh()
         return
-    if int(parsed.get("board_columns", 0)) != COLS or int(parsed.get("board_rows", 0)) != ROWS or not parsed["pieces"] is Array:
+    if int(parsed.get("board_columns", 0)) != COLS or int(parsed.get("board_rows", 0)) != ROWS or not (parsed["pieces"] is Array):
         _add_log("Zapis nie odpowiada planszy 30×30.")
         _refresh()
         return
