@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Sequential production supervisor. Never bypass Codex approvals."""
-import os, json, subprocess, sys, time
+import os, json, subprocess, sys, time, hashlib
 from pathlib import Path
 import fcntl
 R=Path(os.environ.get("VIKING_REPO",Path.home()/"Viking-Gods"))
@@ -33,6 +33,15 @@ def main():
     external_art_jobs={"weapons/sword","weapons/axe","weapons/bow","weapons/arrows"}
     repairs={"repairs/die":"board/die","repairs/shield":"weapons/shield","repairs/mjolnir":"weapons/mjolnir","repairs/rocks_detail":"terrain/rocks","repairs/trees_detail":"terrain/trees"}
     jobs=[j for j in Path(os.environ.get("VIKING_JOBS",T/"jobs.txt")).read_text().splitlines() if j.strip()]
+    # Keep the canonical 83-job file unchanged. These additional repairs have
+    # their own receipts and do not invalidate historical production receipts.
+    anatomy_repairs={"repairs/anatomy_dwalin":"characters/dwalin",
+                     "repairs/anatomy_einheriar":"characters/einheriar",
+                     "repairs/anatomy_walkirie":"characters/walkirie"}
+    repairs.update(anatomy_repairs)
+    if "characters/odin" in jobs:
+        at=jobs.index("characters/odin")
+        jobs[at:at]=[j for j in anatomy_repairs if j not in jobs]
     # One verified handoff can coexist with earlier explicitly deferred jobs.
     # Do not relax the normal dirty-worktree gate for new work.
     resume_job=None
@@ -49,6 +58,10 @@ def main():
         if not job.strip(): continue
         key=job.replace("/","__")
         asset_job=repairs.get(job,job)
+        anatomy_job=asset_job.startswith(("characters/","creatures/"))
+        anatomy_repair=job in anatomy_repairs
+        anatomy_glb="assets/packs/default/"+asset_job+"/"+asset_job.split("/")[-1]+".glb"
+        review_path="asset_sources/"+asset_job+"/anatomy_v1/review.json"
         receipt=W/"completed"/(key+".json")
         manifest=W/"staging"/(key+".json")
         pending=W/"staging"/(key+".pending.json")
@@ -81,6 +94,41 @@ def main():
                 record(job,"running")
                 prompt=f"""Execute ONLY job {job}, runtime asset path {asset_job}. In rebuild mode an older runtime model alone is not evidence of completion. Inspect existing verified source artifacts and receipts first; reuse compatible materials, rigs and passing stages as specified in the cost-aware execution section of PRODUCTION.md. Repair only the defective stage when the installed workflow permits it, then run all required downstream checks. Preserve the old runtime version until the replacement passes validation. Repair jobs use the original asset paths and a separate job receipt; follow the exact correction in PRODUCTION.md, never replace an accepted model merely to increase texture resolution. Terrain detail repairs are explicitly authorized: preserve old evidence and compare the improved geometry, materials and runtime behavior before replacement. For equipment/helmet use the verified accepted archive in workspace references; do not generate again. Effects, rigs and animations require their actual engine/Blender deliverables, not a static placeholder. Mjolnir remains explicitly included in rebuild mode; preserve its original source. Never skip mandatory checks, hooks or approvals. Keep one worker and one expensive operation at a time; do not enable optional 512 control previews without explicit workflow support and recorded approval. Using {T/'PRODUCTION.md'} and {T/'quality-budget.json'}. Follow the latest Unattended production continuation section: for rocks use the existing exact candidate and saved four-mode host evidence, not regeneration; for later independent art, document pending hardware acceptance when no physical GPU is available, while retaining all mandatory non-hardware checks and final release gates. The newest Final override section controls: rocks actual captured sizes differ from the requested sizes; this is explicitly a pending RELEASE test, not a reason to block the art handoff. First read the existing job.mQymaqJj evidence review and verify the exact saved evidence; reuse passed stages, do not repeat imports, geometry generation or host benchmarks for unchanged bytes. Record measured actual sizes and pending exact-resolution validation. Publish only after all other applicable checks pass and proceed normally.
 Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume only this job; an aborted run requires a fresh unique run name. Use explicit text-only mode unless a reference PNG exists. Use existing textures. Follow all hooks and approvals. Generate, validate and integrate actual assets. Test Godot if available, otherwise report pending. Do not stage, commit, push or modify .git; the outer supervisor handles publication. Do not modify the production manager or unrelated files. After successful preparation write a handoff manifest {manifest} with keys job, base_commit (must equal {before}), files (all changed repository-relative deliverables), validation, godot_test. This is not a Procedura receipt or a completion receipt. Do not write it for unfinished work. Stop after this job."""
+                if anatomy_job:
+                    prompt += f"""
+MANDATORY newest Character anatomy standard (PRODUCTION.md and character-anatomy.md).
+Read it in full. Apply it to actual editable geometry, not an illustration, scene
+offset, or a head-scale trick. For humanoid characters fix the neck-to-skull and
+neck-to-shoulder contour; shorten/lower only as anatomy warrants. For other creatures
+adapt the standard to their species. All new characters and creatures need a
+documented anatomy assessment before handoff.
+For the three anatomy repair jobs, reuse the published blend/source and material maps.
+The runtime target is {anatomy_glb}. Preserve old runtime/source in Git history,
+never edit sealed artifacts or historic receipts. Do not remove prior files.
+For Odin, inspect the existing sealed 20-part candidate at
+{P/'outputs/mcp/odin_rebuild_bzad3afm'} and official finish receipt first.
+If verified, repair a derived editable copy, giving the silver beard a readable
+three-strand braid and preserving its bronze tie and accepted separate helmet.
+Do not start a new full run merely for the beard or neck. Do not change the pinned
+Procedura engine; if the installed protocol disallows a derived repair, stop and
+report. Close any interrupted non-final prior run through the official abort
+command only when no worker is active and its identity is verified.
+Produce actual matched before/after renders (front, profile, three-quarter,
+close game/FPP and LODs as applicable), animation checks and GLB reimport plus
+isolated Godot import/runtime checks. Refit rest bones and sockets, preserve
+skin weights and motion, verify no seams or clipping. Record source and candidate
+hashes, measured anatomy changes and limitations. Publish only after all applicable
+checks pass. Required review file {review_path}: JSON with
+status="passed", geometry_sha256 (actual final runtime GLB SHA-256),
+visual_review="passed", rig_check="passed", godot_check="passed",
+and evidence (list of repo-relative nonempty PNG paths under
+asset_sources/{asset_job}/anatomy_v1/; at least front, side and three-quarter).
+For repair jobs also record baseline_sha256 (original GLB SHA-256 at base HEAD)
+and matched before views, and include the actual modified GLB in the handoff.
+Use runtime mesh path from the existing registry for creatures if different;
+record runtime_glb in review.json. All review/evidence files must be part of the
+handoff. Never fabricate a pass. If any required check fails, stop with no handoff.
+"""
                 log=W/"logs"/(key+".log")
                 with log.open("a") as out:
                     proc=subprocess.Popen(["codex","exec","--add-dir",str(R),"--add-dir",str(W),prompt],cwd=P,stdout=subprocess.PIPE,stderr=subprocess.STDOUT,text=True)
@@ -93,10 +141,36 @@ Repository {R}; workspace {W}; Procedura {P}. Inspect workflow first. Resume onl
             files=d.get("files")
             if d.get("job")!=job or d.get("base_commit")!=git("rev-parse","HEAD") or not isinstance(files,list) or not files or not all(isinstance(f,str) for f in files) or not d.get("validation") or not d.get("godot_test") or set(files)!=changed() or git("diff","--cached","--name-only"):
                 record(job,"invalid_manifest");return 1
+            if anatomy_job:
+                try:
+                    review=json.loads((R/review_path).read_text())
+                    assert review_path in files
+                    assert all(review[k]=="passed" for k in ("status","visual_review","rig_check","godot_check"))
+                    runtime=review.get("runtime_glb",anatomy_glb)
+                    assert isinstance(runtime,str) and runtime.startswith("assets/packs/default/"+asset_job+"/") and runtime.endswith(".glb")
+                    assert not Path(runtime).is_absolute() and ".." not in Path(runtime).parts
+                    assert runtime in files and (R/runtime).is_file()
+                    assert review["geometry_sha256"]==hashlib.sha256((R/runtime).read_bytes()).hexdigest()
+                    evidence=review["evidence"]
+                    assert isinstance(evidence,list) and len(set(evidence))>=3
+                    for image in evidence:
+                        assert isinstance(image,str) and image.startswith("asset_sources/"+asset_job+"/anatomy_v1/") and image.endswith(".png")
+                        assert ".." not in Path(image).parts and image in files
+                        assert (R/image).is_file() and (R/image).stat().st_size>8
+                        with (R/image).open("rb") as png:
+                            assert png.read(8)==b"\\x89PNG\\r\\n\\x1a\\n"
+                    if anatomy_repair:
+                        assert runtime==anatomy_glb
+                        old=subprocess.check_output(["git","show","HEAD:"+runtime],cwd=R)
+                        assert review["baseline_sha256"]==hashlib.sha256(old).hexdigest()
+                        assert review["baseline_sha256"]!=review["geometry_sha256"]
+                        assert len(set(evidence))>=6
+                except (AssertionError, KeyError, TypeError, ValueError, OSError, subprocess.CalledProcessError) as error:
+                    record(job,"anatomy_evidence_failed",error=str(error));return 1
             for f in files:
                 rel=Path(f)
                 path=R/rel
-                allowed=f.startswith("assets/packs/default/"+asset_job+"/") or f.startswith("asset_sources/"+asset_job+"/") or f.startswith("scripts/") or f.startswith("tests/") or (job.startswith(("characters/","creatures/")) and f.startswith("assets/packs/default/characters/") and f.endswith(".tscn"))
+                allowed=f.startswith("assets/packs/default/"+asset_job+"/") or f.startswith("asset_sources/"+asset_job+"/") or f.startswith("scripts/") or f.startswith("tests/") or (anatomy_job and f.startswith("assets/packs/default/characters/") and f.endswith(".tscn"))
                 # Only this exact companion script is permitted for the chains integration.
                 allowed=allowed or (job=="landmarks/loki_chains" and f=="assets/packs/default/landmarks/loki_prison/loki_prison.gd")
                 if not allowed or rel.is_absolute() or ".." in rel.parts or not path.resolve().is_relative_to(R.resolve()) or path.is_symlink() or not path.is_file() or path.stat().st_size>=100_000_000:
