@@ -102,6 +102,7 @@ offset, or a head-scale trick. For humanoid characters fix the neck-to-skull and
 neck-to-shoulder contour; shorten/lower only as anatomy warrants. For other creatures
 adapt the standard to their species. All new characters and creatures need a
 documented anatomy assessment before handoff.
+The user's latest explicit authorization permits these independent Blender-derived repairs of accepted or sealed source copies; this is not resuming or editing a frozen Procedura run. The older fresh-run policy still applies to unfinished Procedura runs.
 For the three anatomy repair jobs, reuse the published blend/source and material maps.
 The runtime target is {anatomy_glb}. Preserve old runtime/source in Git history,
 never edit sealed artifacts or historic receipts. Do not remove prior files.
@@ -143,6 +144,7 @@ handoff. Never fabricate a pass. If any required check fails, stop with no hando
                 record(job,"invalid_manifest");return 1
             if anatomy_job:
                 try:
+                    assert not sys.flags.optimize, "Anatomy evidence checks require Python without -O"
                     review=json.loads((R/review_path).read_text())
                     assert review_path in files
                     assert all(review[k]=="passed" for k in ("status","visual_review","rig_check","godot_check"))
@@ -158,7 +160,7 @@ handoff. Never fabricate a pass. If any required check fails, stop with no hando
                         assert ".." not in Path(image).parts and image in files
                         assert (R/image).is_file() and (R/image).stat().st_size>8
                         with (R/image).open("rb") as png:
-                            assert png.read(8)==b"\\x89PNG\\r\\n\\x1a\\n"
+                            assert png.read(8)==bytes.fromhex("89504e470d0a1a0a")
                     if anatomy_repair:
                         assert runtime==anatomy_glb
                         old=subprocess.check_output(["git","show","HEAD:"+runtime],cwd=R)
