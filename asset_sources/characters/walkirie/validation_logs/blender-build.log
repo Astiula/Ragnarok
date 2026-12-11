@@ -1,0 +1,112 @@
+00:00.337  blend            | Read blend: "/home/kondar/Viking-Gods/asset_sources/animations/humanoid_rig/humanoid_rig.blend"
+/home/kondar/Viking-Production/rebuild/tmp/job.Fj5HC75k/candidate/build_walkirie.py:92: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  material.use_nodes = True
+00:02.997  geom.mesh        | ERROR Edge 10073 has equal vertex indices 13567
+00:02.997  geom.mesh        | ERROR Edge 10593 has equal vertex indices 14149
+00:02.997  geom.mesh        | ERROR Edge 10723 has equal vertex indices 14308
+00:02.997  geom.mesh        | ERROR Edge 11411 has equal vertex indices 15243
+00:02.997  geom.mesh        | ERROR Edge 11641 has equal vertex indices 15585
+00:02.997  geom.mesh        | ERROR Edge 13253 has equal vertex indices 17682
+00:02.997  geom.mesh        | ERROR Edge 13471 has equal vertex indices 17970
+00:02.997  geom.mesh        | ERROR Edge 15836 has equal vertex indices 1754
+00:02.997  geom.mesh        | ERROR Edge 16434 has equal vertex indices 2586
+00:02.997  geom.mesh        | ERROR Edge 17157 has equal vertex indices 3564
+00:02.997  geom.mesh        | ERROR Edge 17454 has equal vertex indices 3917
+00:02.997  geom.mesh        | ERROR Edge 17485 has equal vertex indices 4067
+00:02.997  geom.mesh        | ERROR Edge 18357 has equal vertex indices 5234
+00:02.997  geom.mesh        | ERROR Edge 18473 has equal vertex indices 5406
+00:02.997  geom.mesh        | ERROR Edge 18847 has equal vertex indices 5929
+00:02.997  geom.mesh        | ERROR Edge 19739 has equal vertex indices 7115
+00:02.997  geom.mesh        | ERROR Edge 19904 has equal vertex indices 7337
+00:02.997  geom.mesh        | ERROR Edge 20031 has equal vertex indices 7476
+00:02.997  geom.mesh        | ERROR Edge 20157 has equal vertex indices 7617
+00:02.997  geom.mesh        | ERROR Edge 21801 has equal vertex indices 9901
+00:02.997  geom.mesh        | ERROR Edge 22023 has equal vertex indices 9924
+00:02.997  geom.mesh        | ERROR Edge 22619 has equal vertex indices 10478
+00:02.997  geom.mesh        | ERROR Edge 23162 has equal vertex indices 11695
+00:02.997  geom.mesh        | ERROR Edge 23465 has equal vertex indices 12101
+00:02.997  geom.mesh        | ERROR Edge 24226 has equal vertex indices 13118
+00:02.997  geom.mesh        | ERROR Edge 24564 has equal vertex indices 13558
+00:02.997  geom.mesh        | ERROR Edge 25519 has equal vertex indices 14826
+00:02.997  geom.mesh        | ERROR Edge 25551 has equal vertex indices 14858
+00:02.997  geom.mesh        | ERROR Edge 26122 has equal vertex indices 15586
+00:02.997  geom.mesh        | ERROR Edge 26429 has equal vertex indices 15996
+00:02.997  geom.mesh        | ERROR Edge 2673 has equal vertex indices 3652
+00:02.997  geom.mesh        | ERROR Edge 2678 has equal vertex indices 3649
+00:02.997  geom.mesh        | ERROR Edge 2754 has equal vertex indices 3795
+00:02.997  geom.mesh        | ERROR Edge 31683 has equal vertex indices 3534
+00:02.997  geom.mesh        | ERROR Edge 31731 has equal vertex indices 3568
+00:02.997  geom.mesh        | ERROR Edge 32030 has equal vertex indices 3925
+00:02.997  geom.mesh        | ERROR Edge 32263 has equal vertex indices 4310
+00:02.997  geom.mesh        | ERROR Edge 32607 has equal vertex indices 4767
+00:02.997  geom.mesh        | ERROR Edge 32694 has equal vertex indices 4862
+00:02.997  geom.mesh        | ERROR Edge 32804 has equal vertex indices 4972
+00:02.997  geom.mesh        | ERROR Edge 32863 has equal vertex indices 5043
+00:02.997  geom.mesh        | ERROR Edge 33284 has equal vertex indices 5610
+00:02.997  geom.mesh        | ERROR Edge 33618 has equal vertex indices 6096
+00:02.997  geom.mesh        | ERROR Edge 33657 has equal vertex indices 6157
+00:02.997  geom.mesh        | ERROR Edge 33836 has equal vertex indices 6414
+00:02.997  geom.mesh        | ERROR Edge 3391 has equal vertex indices 4654
+00:02.997  geom.mesh        | ERROR Edge 34130 has equal vertex indices 6799
+00:02.997  geom.mesh        | ERROR Edge 34358 has equal vertex indices 7116
+00:02.997  geom.mesh        | ERROR Edge 34515 has equal vertex indices 7338
+00:02.997  geom.mesh        | ERROR Edge 35197 has equal vertex indices 7831
+00:02.997  geom.mesh        | ERROR Edge 36006 has equal vertex indices 9121
+00:02.997  geom.mesh        | ERROR Edge 37023 has equal vertex indices 10541
+00:02.997  geom.mesh        | ERROR Edge 37125 has equal vertex indices 10652
+00:02.997  geom.mesh        | ERROR Edge 37862 has equal vertex indices 11619
+00:02.997  geom.mesh        | ERROR Edge 38013 has equal vertex indices 11860
+00:02.997  geom.mesh        | ERROR Edge 38394 has equal vertex indices 12331
+00:02.997  geom.mesh        | ERROR Edge 38445 has equal vertex indices 12437
+00:02.997  geom.mesh        | ERROR Edge 38449 has equal vertex indices 12478
+00:02.997  geom.mesh        | ERROR Edge 38564 has equal vertex indices 12631
+00:02.997  geom.mesh        | ERROR Edge 38726 has equal vertex indices 12855
+00:02.997  geom.mesh        | ERROR Edge 38943 has equal vertex indices 13150
+00:02.997  geom.mesh        | ERROR Edge 39183 has equal vertex indices 13491
+00:02.997  geom.mesh        | ERROR Edge 39986 has equal vertex indices 14570
+00:02.997  geom.mesh        | ERROR Edge 40282 has equal vertex indices 14577
+00:02.997  geom.mesh        | ERROR Edge 40904 has equal vertex indices 15813
+00:02.997  geom.mesh        | ERROR Edge 41041 has equal vertex indices 15997
+00:02.997  geom.mesh        | ERROR Edge 41137 has equal vertex indices 16135
+00:02.997  geom.mesh        | ERROR Edge 44696 has equal vertex indices 1535
+00:02.997  geom.mesh        | ERROR Edge 4535 has equal vertex indices 6149
+00:02.997  geom.mesh        | ERROR Edge 46387 has equal vertex indices 3761
+00:02.997  geom.mesh        | ERROR Edge 46752 has equal vertex indices 4313
+00:02.997  geom.mesh        | ERROR Edge 48105 has equal vertex indices 6155
+00:02.997  geom.mesh        | ERROR Edge 48307 has equal vertex indices 6415
+00:02.997  geom.mesh        | ERROR Edge 48615 has equal vertex indices 6780
+00:02.997  geom.mesh        | ERROR Edge 48630 has equal vertex indices 6800
+00:02.997  geom.mesh        | ERROR Edge 50728 has equal vertex indices 9559
+00:02.997  geom.mesh        | ERROR Edge 51580 has equal vertex indices 10739
+00:02.997  geom.mesh        | ERROR Edge 52823 has equal vertex indices 12366
+00:02.997  geom.mesh        | ERROR Edge 53647 has equal vertex indices 13489
+00:02.997  geom.mesh        | ERROR Edge 53893 has equal vertex indices 13810
+00:02.997  geom.mesh        | ERROR Edge 53984 has equal vertex indices 13929
+00:02.997  geom.mesh        | ERROR Edge 54386 has equal vertex indices 14462
+00:02.997  geom.mesh        | ERROR Edge 54547 has equal vertex indices 14684
+00:02.997  geom.mesh        | ERROR Edge 54599 has equal vertex indices 14746
+00:02.997  geom.mesh        | ERROR Edge 54657 has equal vertex indices 14829
+00:02.997  geom.mesh        | ERROR Edge 55405 has equal vertex indices 15814
+00:02.997  geom.mesh        | ERROR Edge 56297 has equal vertex indices 16952
+00:02.997  geom.mesh        | ERROR Edge 5853 has equal vertex indices 7924
+00:02.997  geom.mesh        | ERROR Edge 6710 has equal vertex indices 8434
+00:02.997  geom.mesh        | ERROR Edge 6770 has equal vertex indices 9188
+00:02.997  geom.mesh        | ERROR Edge 6882 has equal vertex indices 9325
+00:02.997  geom.mesh        | ERROR Edge 7838 has equal vertex indices 10624
+00:02.997  geom.mesh        | ERROR Edge 9157 has equal vertex indices 12333
+00:02.997  geom.mesh        | ERROR Edge 9342 has equal vertex indices 12568
+00:02.997  geom.mesh        | ERROR Edge 9538 has equal vertex indices 12852
+00:03.001  geom.mesh        | ERROR Face 15435 is a duplicate of 15434
+00:04.333  image.write      | ERROR OpenImageIO write failed: Could not open file "/home/kondar/.cache/thumbnails/large/blender_9_239a0d3bb6d574a78330941a95e82f98.png.png"
+Info: Saved as "walkirie.blend"
+INFO Draco is available, use library at /home/kondar/opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/kondar/opt/blender/lib/libbf_intern_meshopt_bridge.so
+00:58:07 | INFO: Starting glTF 2.0 export
+00:58:07 | INFO: Extracting primitive: WalkirieBody
+00:58:09 | INFO: Primitives created: 24
+00:58:10 | INFO: Finished glTF 2.0 export in 2.7713773250579834 s
+
+WALKIRIE_BUILD vertices=19392 triangles=38799 bones=24
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

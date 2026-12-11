@@ -1,0 +1,314 @@
+{
+  "usdaPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/final_motion.usda",
+  "urdfPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/urdf/robot.urdf",
+  "planPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_plan.generated.json",
+  "sourceScadPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/final.scad",
+  "metersPerUnit": 0.001,
+  "fixedBase": false,
+  "planSource": "llm",
+  "planner": {
+    "model": "current-session",
+    "notes": [
+      "one-step motion refine accepted"
+    ],
+    "renderDir": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/render_feedback",
+    "renderViews": [
+      "isometric",
+      "front",
+      "right",
+      "top"
+    ],
+    "designBriefPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_design_brief.json",
+    "contextPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_llm_context.json",
+    "plannerResponsePath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_plan_llm_response.txt",
+    "draftPlanPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_plan.llm_draft.json",
+    "authorResponsePath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_author_llm_response.txt",
+    "refineFeedbackPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_refine_feedback.json",
+    "refinerResponsePath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_refine_llm_response.txt",
+    "refinedPlanPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_plan.refined.json",
+    "finalFeedbackPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/motion_final_feedback.json"
+  },
+  "validation": {
+    "ran": false,
+    "skippedReason": "Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+  },
+  "simRefined": false,
+  "incrementalPriors": 15,
+  "incrementalStale": 0,
+  "incrementalDrifted": 0,
+  "seedUsedAsFallback": false,
+  "links": [
+    {
+      "name": "pelvis",
+      "parts": [
+        "pelvis"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/pelvis/pelvis.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/pelvis/pelvis.obj",
+      "pointCount": 9766,
+      "faceCount": 19528
+    },
+    {
+      "name": "torso",
+      "parts": [
+        "torso"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/torso/torso.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/torso/torso.obj",
+      "pointCount": 3765,
+      "faceCount": 7526
+    },
+    {
+      "name": "neck",
+      "parts": [
+        "neck"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/neck/neck.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/neck/neck.obj",
+      "pointCount": 762,
+      "faceCount": 1520
+    },
+    {
+      "name": "head",
+      "parts": [
+        "head",
+        "braided_hair",
+        "brow_band"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/head/head.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/head/head.obj",
+      "pointCount": 11931,
+      "faceCount": 23882
+    },
+    {
+      "name": "left_upper_arm",
+      "parts": [
+        "left_upper_arm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_upper_arm/left_upper_arm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_upper_arm/left_upper_arm.obj",
+      "pointCount": 1438,
+      "faceCount": 2872
+    },
+    {
+      "name": "left_forearm",
+      "parts": [
+        "left_forearm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_forearm/left_forearm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_forearm/left_forearm.obj",
+      "pointCount": 2584,
+      "faceCount": 5164
+    },
+    {
+      "name": "left_hand",
+      "parts": [
+        "left_hand"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_hand/left_hand.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_hand/left_hand.obj",
+      "pointCount": 2652,
+      "faceCount": 5300
+    },
+    {
+      "name": "left_thigh",
+      "parts": [
+        "left_thigh"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_thigh/left_thigh.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_thigh/left_thigh.obj",
+      "pointCount": 1177,
+      "faceCount": 2350
+    },
+    {
+      "name": "left_calf",
+      "parts": [
+        "left_calf"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_calf/left_calf.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_calf/left_calf.obj",
+      "pointCount": 1564,
+      "faceCount": 3124
+    },
+    {
+      "name": "left_foot",
+      "parts": [
+        "left_foot"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_foot/left_foot.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/left_foot/left_foot.obj",
+      "pointCount": 554,
+      "faceCount": 1104
+    },
+    {
+      "name": "right_upper_arm",
+      "parts": [
+        "right_upper_arm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_upper_arm/right_upper_arm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_upper_arm/right_upper_arm.obj",
+      "pointCount": 1438,
+      "faceCount": 2872
+    },
+    {
+      "name": "right_forearm",
+      "parts": [
+        "right_forearm"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_forearm/right_forearm.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_forearm/right_forearm.obj",
+      "pointCount": 2584,
+      "faceCount": 5164
+    },
+    {
+      "name": "right_hand",
+      "parts": [
+        "right_hand"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_hand/right_hand.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_hand/right_hand.obj",
+      "pointCount": 2652,
+      "faceCount": 5300
+    },
+    {
+      "name": "right_thigh",
+      "parts": [
+        "right_thigh"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_thigh/right_thigh.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_thigh/right_thigh.obj",
+      "pointCount": 1177,
+      "faceCount": 2350
+    },
+    {
+      "name": "right_calf",
+      "parts": [
+        "right_calf"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_calf/right_calf.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_calf/right_calf.obj",
+      "pointCount": 1564,
+      "faceCount": 3124
+    },
+    {
+      "name": "right_foot",
+      "parts": [
+        "right_foot"
+      ],
+      "stlPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_foot/right_foot.stl",
+      "objPath": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/motion/links/right_foot/right_foot.obj",
+      "pointCount": 554,
+      "faceCount": 1104
+    }
+  ],
+  "joints": [
+    {
+      "name": "pelvis_to_torso",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "torso"
+    },
+    {
+      "name": "torso_to_neck",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "neck"
+    },
+    {
+      "name": "neck_to_head",
+      "type": "spherical",
+      "parent": "neck",
+      "child": "head"
+    },
+    {
+      "name": "torso_to_left_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "left_upper_arm"
+    },
+    {
+      "name": "left_upper_arm_to_left_forearm",
+      "type": "revolute",
+      "parent": "left_upper_arm",
+      "child": "left_forearm"
+    },
+    {
+      "name": "left_forearm_to_left_hand",
+      "type": "spherical",
+      "parent": "left_forearm",
+      "child": "left_hand"
+    },
+    {
+      "name": "pelvis_to_left_thigh",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "left_thigh"
+    },
+    {
+      "name": "left_thigh_to_left_calf",
+      "type": "revolute",
+      "parent": "left_thigh",
+      "child": "left_calf"
+    },
+    {
+      "name": "left_calf_to_left_foot",
+      "type": "spherical",
+      "parent": "left_calf",
+      "child": "left_foot"
+    },
+    {
+      "name": "torso_to_right_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "right_upper_arm"
+    },
+    {
+      "name": "right_upper_arm_to_right_forearm",
+      "type": "revolute",
+      "parent": "right_upper_arm",
+      "child": "right_forearm"
+    },
+    {
+      "name": "right_forearm_to_right_hand",
+      "type": "spherical",
+      "parent": "right_forearm",
+      "child": "right_hand"
+    },
+    {
+      "name": "pelvis_to_right_thigh",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "right_thigh"
+    },
+    {
+      "name": "right_thigh_to_right_calf",
+      "type": "revolute",
+      "parent": "right_thigh",
+      "child": "right_calf"
+    },
+    {
+      "name": "right_calf_to_right_foot",
+      "type": "spherical",
+      "parent": "right_calf",
+      "child": "right_foot"
+    }
+  ],
+  "warnings": [
+    "urdf: joint pelvis_to_torso (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint torso_to_neck (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint neck_to_head (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint torso_to_left_upper_arm (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint left_forearm_to_left_hand (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint pelvis_to_left_thigh (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint left_calf_to_left_foot (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint torso_to_right_upper_arm (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint right_forearm_to_right_hand (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint pelvis_to_right_thigh (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint right_calf_to_right_foot (spherical) degraded to fixed in URDF: URDF cannot express spherical joints",
+    "urdf: joint left_upper_arm_to_left_forearm: no effortLimit or drive.maxForce; defaulting URDF effort to 1000",
+    "urdf: joint left_thigh_to_left_calf: no effortLimit or drive.maxForce; defaulting URDF effort to 1000",
+    "urdf: joint right_upper_arm_to_right_forearm: no effortLimit or drive.maxForce; defaulting URDF effort to 1000",
+    "urdf: joint right_thigh_to_right_calf: no effortLimit or drive.maxForce; defaulting URDF effort to 1000",
+    "isaac validation skipped: Isaac Sim not found (set PROCEDURA_ISAACSIM_PATH)"
+  ]
+}

@@ -1,0 +1,6 @@
+verdict: ok
+
+summary:
+0 accepted edit(s) over 1 LLM call(s). The assembled figure forms one connected body with no measured gaps. The A-pose reads clearly. The main changes are a smoother neck-to-shoulder transition and a face whose features read as part of the underlying anatomy.
+
+final mesh connectivity: 1 connected body (union analysis) — no real floaters

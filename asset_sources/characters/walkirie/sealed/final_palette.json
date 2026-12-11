@@ -1,0 +1,544 @@
+{
+  "materials": [
+    {
+      "id": "m1",
+      "name": "skin warm neutral",
+      "color": [
+        0.7254901960784313,
+        0.5568627450980392,
+        0.4588235294117647
+      ],
+      "hex": "#b98e75",
+      "material": "painted",
+      "roughness": 0.56,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "face neck ears"
+    },
+    {
+      "id": "m2",
+      "name": "skin cheek tone",
+      "color": [
+        0.7294117647058823,
+        0.4745098039215686,
+        0.4235294117647059
+      ],
+      "hex": "#ba796c",
+      "material": "painted",
+      "roughness": 0.64,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "cheeks"
+    },
+    {
+      "id": "m3",
+      "name": "lip rose umber",
+      "color": [
+        0.5725490196078431,
+        0.35294117647058826,
+        0.3333333333333333
+      ],
+      "hex": "#925a55",
+      "material": "painted",
+      "roughness": 0.53,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "lips"
+    },
+    {
+      "id": "m4",
+      "name": "eye ivory",
+      "color": [
+        0.8705882352941177,
+        0.8196078431372549,
+        0.7372549019607844
+      ],
+      "hex": "#ded1bc",
+      "material": "painted",
+      "roughness": 0.39,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "sclera"
+    },
+    {
+      "id": "m5",
+      "name": "iris gray green",
+      "color": [
+        0.3843137254901961,
+        0.4549019607843137,
+        0.40784313725490196
+      ],
+      "hex": "#627468",
+      "material": "painted",
+      "roughness": 0.36,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "irises"
+    },
+    {
+      "id": "m6",
+      "name": "pupil",
+      "color": [
+        0.1411764705882353,
+        0.14901960784313725,
+        0.15294117647058825
+      ],
+      "hex": "#242627",
+      "material": "painted",
+      "roughness": 0.39,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "pupils"
+    },
+    {
+      "id": "m7",
+      "name": "ash blond hair",
+      "color": [
+        0.6392156862745098,
+        0.5764705882352941,
+        0.4235294117647059
+      ],
+      "hex": "#a3936c",
+      "material": "fabric",
+      "roughness": 0.62,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "hair cap and braids"
+    },
+    {
+      "id": "m8",
+      "name": "hair shadow",
+      "color": [
+        0.4470588235294118,
+        0.38823529411764707,
+        0.2627450980392157
+      ],
+      "hex": "#726343",
+      "material": "fabric",
+      "roughness": 0.68,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "braid roots"
+    },
+    {
+      "id": "m9",
+      "name": "hair light strands",
+      "color": [
+        0.7686274509803922,
+        0.6823529411764706,
+        0.5137254901960784
+      ],
+      "hex": "#c4ae83",
+      "material": "fabric",
+      "roughness": 0.56,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "braid crowns"
+    },
+    {
+      "id": "m10",
+      "name": "brow bronze",
+      "color": [
+        0.596078431372549,
+        0.44313725490196076,
+        0.2627450980392157
+      ],
+      "hex": "#987143",
+      "material": "metal",
+      "roughness": 0.44,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "brow band"
+    },
+    {
+      "id": "m11",
+      "name": "band center aged gold bronze",
+      "color": [
+        0.7607843137254902,
+        0.592156862745098,
+        0.3333333333333333
+      ],
+      "hex": "#c29755",
+      "material": "metal",
+      "roughness": 0.35,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "center mount"
+    },
+    {
+      "id": "m12",
+      "name": "warm bronze edging",
+      "color": [
+        0.6823529411764706,
+        0.5098039215686274,
+        0.3333333333333333
+      ],
+      "hex": "#ae8255",
+      "material": "metal",
+      "roughness": 0.45,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "armor edge binding"
+    },
+    {
+      "id": "m13",
+      "name": "bronze rivets",
+      "color": [
+        0.5490196078431373,
+        0.3764705882352941,
+        0.21176470588235294
+      ],
+      "hex": "#8c6036",
+      "material": "metal",
+      "roughness": 0.42,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "rivets and buckles"
+    },
+    {
+      "id": "m14",
+      "name": "burnished steel",
+      "color": [
+        0.4666666666666667,
+        0.49019607843137253,
+        0.5019607843137255
+      ],
+      "hex": "#777d80",
+      "material": "metal",
+      "roughness": 0.41,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "cuirass plates and pauldrons"
+    },
+    {
+      "id": "m15",
+      "name": "steel edge",
+      "color": [
+        0.6470588235294118,
+        0.6666666666666666,
+        0.6784313725490196
+      ],
+      "hex": "#a5aaad",
+      "material": "metal",
+      "roughness": 0.34,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "plate borders"
+    },
+    {
+      "id": "m16",
+      "name": "recessed gunmetal",
+      "color": [
+        0.30980392156862746,
+        0.33725490196078434,
+        0.34901960784313724
+      ],
+      "hex": "#4f5659",
+      "material": "metal",
+      "roughness": 0.58,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "overlap recesses"
+    },
+    {
+      "id": "m17",
+      "name": "forged knee steel",
+      "color": [
+        0.4,
+        0.43137254901960786,
+        0.4470588235294118
+      ],
+      "hex": "#666e72",
+      "material": "metal",
+      "roughness": 0.48,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "knee plates"
+    },
+    {
+      "id": "m18",
+      "name": "muted teal wool",
+      "color": [
+        0.25882352941176473,
+        0.403921568627451,
+        0.403921568627451
+      ],
+      "hex": "#426767",
+      "material": "fabric",
+      "roughness": 0.9,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "chest backing and sleeves"
+    },
+    {
+      "id": "m19",
+      "name": "teal weave binding",
+      "color": [
+        0.33725490196078434,
+        0.49411764705882355,
+        0.4745098039215686
+      ],
+      "hex": "#567e79",
+      "material": "fabric",
+      "roughness": 0.83,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "wool hems"
+    },
+    {
+      "id": "m20",
+      "name": "teal dark wool",
+      "color": [
+        0.19215686274509805,
+        0.30980392156862746,
+        0.3137254901960784
+      ],
+      "hex": "#314f50",
+      "material": "fabric",
+      "roughness": 0.93,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "skirt wool panels"
+    },
+    {
+      "id": "m21",
+      "name": "natural thread",
+      "color": [
+        0.6862745098039216,
+        0.6274509803921569,
+        0.5215686274509804
+      ],
+      "hex": "#afa085",
+      "material": "fabric",
+      "roughness": 0.83,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "visible seam thread"
+    },
+    {
+      "id": "m22",
+      "name": "dark brown leather",
+      "color": [
+        0.2980392156862745,
+        0.21176470588235294,
+        0.17647058823529413
+      ],
+      "hex": "#4c362d",
+      "material": "leather",
+      "roughness": 0.8,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "skirt staves and bracers"
+    },
+    {
+      "id": "m23",
+      "name": "burnished leather",
+      "color": [
+        0.43529411764705883,
+        0.28627450980392155,
+        0.20784313725490197
+      ],
+      "hex": "#6f4935",
+      "material": "leather",
+      "roughness": 0.63,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "belt and boot uppers"
+    },
+    {
+      "id": "m24",
+      "name": "glove hide",
+      "color": [
+        0.34901960784313724,
+        0.2235294117647059,
+        0.17647058823529413
+      ],
+      "hex": "#59392d",
+      "material": "leather",
+      "roughness": 0.75,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "gloves"
+    },
+    {
+      "id": "m25",
+      "name": "leather edge",
+      "color": [
+        0.5333333333333333,
+        0.35294117647058826,
+        0.26666666666666666
+      ],
+      "hex": "#885a44",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "finished leather edging"
+    },
+    {
+      "id": "m26",
+      "name": "sole leather",
+      "color": [
+        0.18823529411764706,
+        0.1450980392156863,
+        0.12156862745098039
+      ],
+      "hex": "#30251f",
+      "material": "leather",
+      "roughness": 0.91,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "boot soles"
+    },
+    {
+      "id": "m27",
+      "name": "trouser twill",
+      "color": [
+        0.23921568627450981,
+        0.2549019607843137,
+        0.2549019607843137
+      ],
+      "hex": "#3d4141",
+      "material": "fabric",
+      "roughness": 0.92,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "trousers and joint gussets"
+    },
+    {
+      "id": "m28",
+      "name": "leather strap shadow",
+      "color": [
+        0.24313725490196078,
+        0.1803921568627451,
+        0.1411764705882353
+      ],
+      "hex": "#3e2e24",
+      "material": "leather",
+      "roughness": 0.84,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "boot straps"
+    },
+    {
+      "id": "m29",
+      "name": "boot toggles",
+      "color": [
+        0.5254901960784314,
+        0.44313725490196076,
+        0.3607843137254902
+      ],
+      "hex": "#86715c",
+      "material": "metal",
+      "roughness": 0.51,
+      "metalness": 1,
+      "clearcoat": 0,
+      "wear": 0.12,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "small boot hardware"
+    },
+    {
+      "id": "m30",
+      "name": "braid band",
+      "color": [
+        0.396078431372549,
+        0.3137254901960784,
+        0.26666666666666666
+      ],
+      "hex": "#655044",
+      "material": "leather",
+      "roughness": 0.72,
+      "metalness": 0,
+      "clearcoat": 0,
+      "wear": 0,
+      "dirt": 0.03,
+      "emission": 0,
+      "where": "braid binding"
+    }
+  ]
+}

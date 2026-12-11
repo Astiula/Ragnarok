@@ -1,0 +1,1075 @@
+{
+  "validator": {
+    "ok": true,
+    "errors": [],
+    "warnings": []
+  },
+  "coverage": {
+    "totalParts": 18,
+    "assignedParts": 18,
+    "missingParts": [],
+    "duplicateParts": [],
+    "unknownParts": []
+  },
+  "topology": {
+    "rootLink": "pelvis",
+    "linkCount": 16,
+    "jointCount": 15,
+    "nonFixedJointCount": 15,
+    "orphanLinks": [],
+    "multipleParentLinks": [],
+    "cycles": []
+  },
+  "links": [
+    {
+      "name": "pelvis",
+      "parts": [
+        "pelvis"
+      ],
+      "bbox": {
+        "min": [
+          -199.9422149658203,
+          -139.51910400390625,
+          834.0818481445312
+        ],
+        "max": [
+          199.9422149658203,
+          139.51910400390625,
+          1086
+        ],
+        "size": [
+          399.8844299316406,
+          279.0382080078125,
+          251.91815185546875
+        ]
+      }
+    },
+    {
+      "name": "torso",
+      "parts": [
+        "torso"
+      ],
+      "bbox": {
+        "min": [
+          -172,
+          -123.86517333984375,
+          1068
+        ],
+        "max": [
+          172,
+          111,
+          1494
+        ],
+        "size": [
+          344,
+          234.86517333984375,
+          426
+        ]
+      }
+    },
+    {
+      "name": "neck",
+      "parts": [
+        "neck"
+      ],
+      "bbox": {
+        "min": [
+          -48,
+          -46,
+          1483
+        ],
+        "max": [
+          48,
+          46,
+          1598.96142578125
+        ],
+        "size": [
+          96,
+          92,
+          115.96142578125
+        ]
+      }
+    },
+    {
+      "name": "head",
+      "parts": [
+        "head",
+        "braided_hair",
+        "brow_band"
+      ],
+      "bbox": {
+        "min": [
+          -82.95185089111328,
+          -103.95185089111328,
+          1578.1396484375
+        ],
+        "max": [
+          82.95185089111328,
+          102.91813659667969,
+          1799.6484375
+        ],
+        "size": [
+          165.90370178222656,
+          206.86998748779297,
+          221.5087890625
+        ]
+      }
+    },
+    {
+      "name": "left_upper_arm",
+      "parts": [
+        "left_upper_arm"
+      ],
+      "bbox": {
+        "min": [
+          -322.6444396972656,
+          -69.78330993652344,
+          1165.2462158203125
+        ],
+        "max": [
+          -110.4316635131836,
+          61.701454162597656,
+          1478.45556640625
+        ],
+        "size": [
+          212.21277618408203,
+          131.4847640991211,
+          313.2093505859375
+        ]
+      }
+    },
+    {
+      "name": "left_forearm",
+      "parts": [
+        "left_forearm"
+      ],
+      "bbox": {
+        "min": [
+          -419.8621826171875,
+          -48.98073959350586,
+          961.2618408203125
+        ],
+        "max": [
+          -262.5555419921875,
+          44,
+          1212.9100341796875
+        ],
+        "size": [
+          157.306640625,
+          92.98073959350586,
+          251.648193359375
+        ]
+      }
+    },
+    {
+      "name": "left_hand",
+      "parts": [
+        "left_hand"
+      ],
+      "bbox": {
+        "min": [
+          -456.1861572265625,
+          -44.9470329284668,
+          858.1383056640625
+        ],
+        "max": [
+          -378.4688720703125,
+          34.83146667480469,
+          995.4021606445312
+        ],
+        "size": [
+          77.71728515625,
+          79.77849960327148,
+          137.26385498046875
+        ]
+      }
+    },
+    {
+      "name": "left_thigh",
+      "parts": [
+        "left_thigh"
+      ],
+      "bbox": {
+        "min": [
+          -175.6484832763672,
+          -66.65811920166016,
+          461.1492614746094
+        ],
+        "max": [
+          -30.35151481628418,
+          74.65811920166016,
+          979.7255249023438
+        ],
+        "size": [
+          145.296968460083,
+          141.3162384033203,
+          518.5762634277344
+        ]
+      }
+    },
+    {
+      "name": "left_calf",
+      "parts": [
+        "left_calf"
+      ],
+      "bbox": {
+        "min": [
+          -155,
+          -67.92295837402344,
+          75.13964080810547
+        ],
+        "max": [
+          -47,
+          68,
+          527.8218383789062
+        ],
+        "size": [
+          108,
+          135.92295837402344,
+          452.6821975708008
+        ]
+      }
+    },
+    {
+      "name": "left_foot",
+      "parts": [
+        "left_foot"
+      ],
+      "bbox": {
+        "min": [
+          -148,
+          -184,
+          0
+        ],
+        "max": [
+          -50,
+          60,
+          130.8122100830078
+        ],
+        "size": [
+          98,
+          244,
+          130.8122100830078
+        ]
+      }
+    },
+    {
+      "name": "right_upper_arm",
+      "parts": [
+        "right_upper_arm"
+      ],
+      "bbox": {
+        "min": [
+          110.4316635131836,
+          -69.78330993652344,
+          1165.2462158203125
+        ],
+        "max": [
+          322.6444396972656,
+          61.701454162597656,
+          1478.45556640625
+        ],
+        "size": [
+          212.21277618408203,
+          131.4847640991211,
+          313.2093505859375
+        ]
+      }
+    },
+    {
+      "name": "right_forearm",
+      "parts": [
+        "right_forearm"
+      ],
+      "bbox": {
+        "min": [
+          262.5555419921875,
+          -48.98073959350586,
+          961.2618408203125
+        ],
+        "max": [
+          419.8621826171875,
+          44,
+          1212.9100341796875
+        ],
+        "size": [
+          157.306640625,
+          92.98073959350586,
+          251.648193359375
+        ]
+      }
+    },
+    {
+      "name": "right_hand",
+      "parts": [
+        "right_hand"
+      ],
+      "bbox": {
+        "min": [
+          378.4688720703125,
+          -44.9470329284668,
+          858.1383056640625
+        ],
+        "max": [
+          456.1861572265625,
+          34.83146667480469,
+          995.4021606445312
+        ],
+        "size": [
+          77.71728515625,
+          79.77849960327148,
+          137.26385498046875
+        ]
+      }
+    },
+    {
+      "name": "right_thigh",
+      "parts": [
+        "right_thigh"
+      ],
+      "bbox": {
+        "min": [
+          30.35151481628418,
+          -66.65811920166016,
+          461.1492614746094
+        ],
+        "max": [
+          175.6484832763672,
+          74.65811920166016,
+          979.7255249023438
+        ],
+        "size": [
+          145.296968460083,
+          141.3162384033203,
+          518.5762634277344
+        ]
+      }
+    },
+    {
+      "name": "right_calf",
+      "parts": [
+        "right_calf"
+      ],
+      "bbox": {
+        "min": [
+          47,
+          -67.92295837402344,
+          75.13964080810547
+        ],
+        "max": [
+          155,
+          68,
+          527.8218383789062
+        ],
+        "size": [
+          108,
+          135.92295837402344,
+          452.6821975708008
+        ]
+      }
+    },
+    {
+      "name": "right_foot",
+      "parts": [
+        "right_foot"
+      ],
+      "bbox": {
+        "min": [
+          50,
+          -184,
+          0
+        ],
+        "max": [
+          148,
+          60,
+          130.8122100830078
+        ],
+        "size": [
+          98,
+          244,
+          130.8122100830078
+        ]
+      }
+    }
+  ],
+  "joints": [
+    {
+      "name": "pelvis_to_torso",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "torso",
+      "axis": "Z",
+      "anchor": [
+        0,
+        0,
+        1076
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "torso_to_neck",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "neck",
+      "axis": "Z",
+      "anchor": [
+        0,
+        -15,
+        1494
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "neck_to_head",
+      "type": "spherical",
+      "parent": "neck",
+      "child": "head",
+      "axis": "Z",
+      "anchor": [
+        0,
+        -12,
+        1590
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "torso_to_left_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "left_upper_arm",
+      "axis": "Y",
+      "anchor": [
+        -145,
+        -17,
+        1420
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "left_upper_arm_to_left_forearm",
+      "type": "revolute",
+      "parent": "left_upper_arm",
+      "child": "left_forearm",
+      "axis": "Y",
+      "anchor": [
+        -290,
+        -2,
+        1190
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "left_forearm_to_left_hand",
+      "type": "spherical",
+      "parent": "left_forearm",
+      "child": "left_hand",
+      "axis": "Y",
+      "anchor": [
+        -400,
+        -2,
+        974
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "pelvis_to_left_thigh",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "left_thigh",
+      "axis": "X",
+      "anchor": [
+        -101,
+        0,
+        935
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "left_thigh_to_left_calf",
+      "type": "revolute",
+      "parent": "left_thigh",
+      "child": "left_calf",
+      "axis": "X",
+      "anchor": [
+        -101,
+        -13,
+        491
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "left_calf_to_left_foot",
+      "type": "spherical",
+      "parent": "left_calf",
+      "child": "left_foot",
+      "axis": "X",
+      "anchor": [
+        -101,
+        17,
+        102
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "torso_to_right_upper_arm",
+      "type": "spherical",
+      "parent": "torso",
+      "child": "right_upper_arm",
+      "axis": "Y",
+      "anchor": [
+        145,
+        -17,
+        1420
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "right_upper_arm_to_right_forearm",
+      "type": "revolute",
+      "parent": "right_upper_arm",
+      "child": "right_forearm",
+      "axis": "Y",
+      "anchor": [
+        290,
+        -2,
+        1190
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "right_forearm_to_right_hand",
+      "type": "spherical",
+      "parent": "right_forearm",
+      "child": "right_hand",
+      "axis": "Y",
+      "anchor": [
+        400,
+        -2,
+        974
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "pelvis_to_right_thigh",
+      "type": "spherical",
+      "parent": "pelvis",
+      "child": "right_thigh",
+      "axis": "X",
+      "anchor": [
+        101,
+        0,
+        935
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "right_thigh_to_right_calf",
+      "type": "revolute",
+      "parent": "right_thigh",
+      "child": "right_calf",
+      "axis": "X",
+      "anchor": [
+        101,
+        -13,
+        491
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    },
+    {
+      "name": "right_calf_to_right_foot",
+      "type": "spherical",
+      "parent": "right_calf",
+      "child": "right_foot",
+      "axis": "X",
+      "anchor": [
+        101,
+        17,
+        102
+      ],
+      "anchorInsideParent": true,
+      "anchorInsideChild": true,
+      "distanceToParentBBox": 0,
+      "distanceToChildBBox": 0,
+      "issues": []
+    }
+  ],
+  "semanticExpectations": {
+    "mechanismHypotheses": [
+      {
+        "name": "sensor mast pan/tilt",
+        "evidenceParts": [
+          "braided_hair"
+        ],
+        "recommendedTopology": "Base mast pan joint around Z, followed by camera/head tilt joint around a horizontal axis.",
+        "recommendedJointTypes": [
+          "revolute"
+        ],
+        "notes": [
+          "Separate pan and tilt links when the geometry has distinct mast and head modules."
+        ]
+      }
+    ],
+    "anchorCandidates": [
+      {
+        "part": "pelvis",
+        "role": "unknown",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          0,
+          0,
+          834.082
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "torso",
+        "role": "spine",
+        "preferredJointType": "spherical",
+        "axis": "Z",
+        "anchor": [
+          0,
+          -6.433,
+          1068
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "neck",
+        "role": "neck",
+        "preferredJointType": "spherical",
+        "axis": "Z",
+        "anchor": [
+          0,
+          0,
+          1483
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "head",
+        "role": "head",
+        "preferredJointType": "spherical",
+        "axis": "Z",
+        "anchor": [
+          0,
+          -5.185,
+          1578.14
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "braided_hair",
+        "role": "tilt_sensor_head",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          0,
+          -74.134,
+          1717.356
+        ],
+        "confidence": "medium",
+        "reason": "Sensor-head-like part: tilt pivot is near the head support side."
+      },
+      {
+        "part": "brow_band",
+        "role": "unknown",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          0,
+          -42.45,
+          1723.048
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "left_upper_arm",
+        "role": "shoulder",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          -216.538,
+          -4.041,
+          1165.246
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "left_forearm",
+        "role": "elbow",
+        "preferredJointType": "revolute",
+        "axis": "Y",
+        "anchor": [
+          -262.556,
+          -2.49,
+          1087.086
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "left_hand",
+        "role": "wrist",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          -378.469,
+          -5.058,
+          926.77
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "right_upper_arm",
+        "role": "shoulder",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          216.538,
+          -4.041,
+          1165.246
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "right_forearm",
+        "role": "elbow",
+        "preferredJointType": "revolute",
+        "axis": "Y",
+        "anchor": [
+          262.556,
+          -2.49,
+          1087.086
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "right_hand",
+        "role": "wrist",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          378.469,
+          -5.058,
+          926.77
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "left_thigh",
+        "role": "hip",
+        "preferredJointType": "spherical",
+        "axis": "X",
+        "anchor": [
+          -103,
+          4,
+          979.726
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "left_calf",
+        "role": "knee",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          -101,
+          0.039,
+          527.822
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "left_foot",
+        "role": "ankle",
+        "preferredJointType": "spherical",
+        "axis": "X",
+        "anchor": [
+          -99,
+          -62,
+          130.812
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "right_thigh",
+        "role": "hip",
+        "preferredJointType": "spherical",
+        "axis": "X",
+        "anchor": [
+          103,
+          4,
+          979.726
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "right_calf",
+        "role": "knee",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          101,
+          0.039,
+          527.822
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "right_foot",
+        "role": "ankle",
+        "preferredJointType": "spherical",
+        "axis": "X",
+        "anchor": [
+          99,
+          -62,
+          130.812
+        ],
+        "confidence": "low",
+        "reason": "Generic candidate: nearest face center toward the model body."
+      },
+      {
+        "part": "brow_band",
+        "role": "contact_strip",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          -7.554093446442573,
+          -34.22965226801958,
+          1741.810511215672
+        ],
+        "confidence": "high",
+        "reason": "elongated near-contact strip with braided_hair (elongation 3.4); hinge lines run along such strips"
+      },
+      {
+        "part": "neck",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "Z",
+        "anchor": [
+          4.019,
+          -23.55,
+          1494.718
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "head",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "Z",
+        "anchor": [
+          2.345,
+          -11.634,
+          1589.887
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "left_upper_arm",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          -135.041,
+          -17.32,
+          1418.041
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "left_forearm",
+        "role": "incremental_declared",
+        "preferredJointType": "revolute",
+        "axis": "Y",
+        "anchor": [
+          -291.035,
+          0.094,
+          1190.083
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "left_hand",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          -400.896,
+          -1.088,
+          974.296
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "right_upper_arm",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          136.293,
+          -20.791,
+          1414.381
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "right_forearm",
+        "role": "incremental_declared",
+        "preferredJointType": "revolute",
+        "axis": "Y",
+        "anchor": [
+          289.376,
+          -5.118,
+          1187.765
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "right_hand",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "Y",
+        "anchor": [
+          399.125,
+          -1.611,
+          974.074
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "left_calf",
+        "role": "incremental_declared",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          -101.567,
+          -13.593,
+          491.065
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "left_foot",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "X",
+        "anchor": [
+          -97.043,
+          17.205,
+          101.716
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "right_calf",
+        "role": "incremental_declared",
+        "preferredJointType": "revolute",
+        "axis": "X",
+        "anchor": [
+          99.194,
+          -13.385,
+          491.371
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      },
+      {
+        "part": "right_foot",
+        "role": "incremental_declared",
+        "preferredJointType": "spherical",
+        "axis": "X",
+        "anchor": [
+          99.41,
+          18.13,
+          102.019
+        ],
+        "confidence": "high",
+        "reason": "declared moving by the incremental builder; anchor measured from the as-built assembly mesh"
+      }
+    ]
+  },
+  "likelyIssues": []
+}

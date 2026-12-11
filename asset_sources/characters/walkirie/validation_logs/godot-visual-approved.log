@@ -1,0 +1,30 @@
+Godot Engine v4.5.1.stable.official.f62fdbde1 - https://godotengine.org
+WARNING: XOpenIM failed
+     at: DisplayServerX11 (platform/linuxbsd/x11/display_server_x11.cpp:6973)
+WARNING: XCreateIC couldn't create wd.xic
+     at: _create_window (platform/linuxbsd/x11/display_server_x11.cpp:6568)
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:364)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+
+WALKIRIE_SKIN WalkirieBody triangles=38799 blended=10828
+WALKIRIE_SKIN WalkirieLOD1 triangles=19499 blended=6545
+WALKIRIE_SKIN WalkirieLOD2 triangles=5849 blended=2560
+WALKIRIE_SKIN WalkirieLOD3 triangles=1449 blended=897
+WALKIRIE_SKIN WalkirieLOD4 triangles=479 blended=510
+WALKIRIE_BUDGET tier_triangle_totals=[38799, 19499, 5849, 1449, 479]
+WALKIRIE_RUNTIME bones=24 bounds=[P: (-0.456184, 0.0, -0.184002), S: (0.912368, 1.799653, 0.323578)] clips=["RigCalibration", "attack", "idle", "walk"] errors=0
+WALKIRIE_RENDER front actual=(1280, 720) objects=48 primitives=38799 draws=48
+WALKIRIE_RENDER side actual=(1280, 720) objects=72 primitives=38799 draws=72
+WALKIRIE_RENDER back actual=(1280, 720) objects=48 primitives=38799 draws=48
+WALKIRIE_RENDER top actual=(1280, 720) objects=48 primitives=38799 draws=48
+WALKIRIE_RENDER fpp actual=(1280, 720) objects=48 primitives=38799 draws=48
+WALKIRIE_RENDER flex_front actual=(1280, 720) objects=48 primitives=38799 draws=48
+WALKIRIE_RENDER flex_side actual=(1280, 720) objects=72 primitives=38799 draws=72
+WALKIRIE_RENDER attack actual=(1280, 720) objects=72 primitives=38799 draws=72
+WALKIRIE_RENDER walk actual=(1280, 720) objects=72 primitives=38799 draws=72
+WALKIRIE_RENDER strategic actual=(1280, 720) objects=120 primitives=19499 draws=120
+WALKIRIE_RENDER mid actual=(1280, 720) objects=115 primitives=5849 draws=115
+WALKIRIE_RENDER distant actual=(1280, 720) objects=92 primitives=1449 draws=92
+WALKIRIE_RENDER far actual=(1280, 720) objects=57 primitives=479 draws=57
+WALKIRIE_VISUAL_DONE errors=0

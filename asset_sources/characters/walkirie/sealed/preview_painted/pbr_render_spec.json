@@ -1,0 +1,404 @@
+{
+ "parts": [
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c0/output.stl",
+   "name": "teal_dark_wool",
+   "color": [
+    0.21568627450980393,
+    0.3411764705882353,
+    0.32941176470588235
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.91,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c1/output.stl",
+   "name": "burnished_leather",
+   "color": [
+    0.4353,
+    0.2863,
+    0.2078
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.63,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c2/output.stl",
+   "name": "dark_brown_leather",
+   "color": [
+    0.298,
+    0.2118,
+    0.1765
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.8,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c3/output.stl",
+   "name": "bronze_rivets",
+   "color": [
+    0.549,
+    0.3765,
+    0.2118
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.42,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c4/output.stl",
+   "name": "brow_bronze",
+   "color": [
+    0.5961,
+    0.4431,
+    0.2627
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.44,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c5/output.stl",
+   "name": "band_center_aged_gold_bronze",
+   "color": [
+    0.7608,
+    0.5922,
+    0.3333
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.35,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c6/output.stl",
+   "name": "burnished_steel",
+   "color": [
+    0.4667,
+    0.4902,
+    0.502
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.41,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c7/output.stl",
+   "name": "warm_bronze_edging",
+   "color": [
+    0.6824,
+    0.5098,
+    0.3333
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.45,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c8/output.stl",
+   "name": "steel_edge",
+   "color": [
+    0.6471,
+    0.6667,
+    0.6784
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.34,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c9/output.stl",
+   "name": "skin_warm_neutral",
+   "color": [
+    0.7254901960784313,
+    0.5568627450980392,
+    0.4588235294117647
+   ],
+   "material": "painted",
+   "metalness": 0,
+   "roughness": 0.56,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c10/output.stl",
+   "name": "iris_gray_green",
+   "color": [
+    0.3843,
+    0.4549,
+    0.4078
+   ],
+   "material": "painted",
+   "metalness": 0,
+   "roughness": 0.36,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c11/output.stl",
+   "name": "lip_rose_umber",
+   "color": [
+    0.5725,
+    0.3529,
+    0.3333
+   ],
+   "material": "painted",
+   "metalness": 0,
+   "roughness": 0.53,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c12/output.stl",
+   "name": "ash_blond_hair",
+   "color": [
+    0.6666666666666666,
+    0.6,
+    0.4588235294117647
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.62,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c13/output.stl",
+   "name": "hair_shadow",
+   "color": [
+    0.4471,
+    0.3882,
+    0.2627
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.68,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c14/output.stl",
+   "name": "hair_light_strands",
+   "color": [
+    0.7686,
+    0.6824,
+    0.5137
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.56,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c15/output.stl",
+   "name": "braid_band",
+   "color": [
+    0.3961,
+    0.3137,
+    0.2667
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.72,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c16/output.stl",
+   "name": "muted_teal_wool",
+   "color": [
+    0.25882352941176473,
+    0.403921568627451,
+    0.403921568627451
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.9,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c17/output.stl",
+   "name": "teal_weave_binding",
+   "color": [
+    0.3373,
+    0.4941,
+    0.4745
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.83,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c18/output.stl",
+   "name": "leather_strap_shadow",
+   "color": [
+    0.2431,
+    0.1804,
+    0.1412
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.84,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c19/output.stl",
+   "name": "leather_edge",
+   "color": [
+    0.5333,
+    0.3529,
+    0.2667
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.72,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c20/output.stl",
+   "name": "glove_hide",
+   "color": [
+    0.34901960784313724,
+    0.2235294117647059,
+    0.17647058823529413
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.75,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c21/output.stl",
+   "name": "trouser_twill",
+   "color": [
+    0.23921568627450981,
+    0.2549019607843137,
+    0.2549019607843137
+   ],
+   "material": "fabric",
+   "metalness": 0,
+   "roughness": 0.92,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c22/output.stl",
+   "name": "burnished_leather_2",
+   "color": [
+    0.3764705882352941,
+    0.2627450980392157,
+    0.2
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.73,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c23/output.stl",
+   "name": "forged_knee_steel",
+   "color": [
+    0.4,
+    0.4314,
+    0.4471
+   ],
+   "material": "metal",
+   "metalness": 1,
+   "roughness": 0.48,
+   "clearcoat": 0,
+   "wear": 0.12,
+   "dirt": 0.03,
+   "emission": 0
+  },
+  {
+   "stl": "/home/kondar/Procedura/outputs/mcp/walkirie_rebuild_fj5hc75k/_paint_color/c24/output.stl",
+   "name": "sole_leather",
+   "color": [
+    0.1882,
+    0.1451,
+    0.1216
+   ],
+   "material": "leather",
+   "metalness": 0,
+   "roughness": 0.91,
+   "clearcoat": 0,
+   "wear": 0,
+   "dirt": 0.03,
+   "emission": 0
+  }
+ ]
+}

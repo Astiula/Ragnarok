@@ -1,0 +1,369 @@
+<?xml version="1.0"?>
+<robot name="robot">
+  <link name="pelvis">
+    <inertial>
+      <origin xyz="0 0 0.960040924" rpy="0 0 0"/>
+      <mass value="15"/>
+      <inertia ixx="0.176656346" ixy="0" ixz="0" iyy="0.279212891" iyz="0" izz="0.297212349"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/pelvis.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/pelvis.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="torso">
+    <inertial>
+      <origin xyz="0 -0.006432587 0.205" rpy="0 0 0"/>
+      <mass value="23"/>
+      <inertia ixx="0.453555495" ixy="0" ixz="0" iyy="0.574639667" iyz="0" izz="0.332537162"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/torso.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/torso.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="neck">
+    <inertial>
+      <origin xyz="0 0.015 0.046980713" rpy="0 0 0"/>
+      <mass value="0.75"/>
+      <inertia ixx="0.001369441" ixy="0" ixz="0" iyy="0.001416441" iyz="0" izz="0.001105"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/neck.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/neck.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="head">
+    <inertial>
+      <origin xyz="0 0.011483143 0.098894043" rpy="0 0 0"/>
+      <mass value="4.9"/>
+      <inertia ixx="0.037510045" ixy="0" ixz="0" iyy="0.031274324" iyz="0" izz="0.028713686"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/head.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/head.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_upper_arm">
+    <inertial>
+      <origin xyz="-0.071538052 0.012959072 -0.098149109" rpy="0 0 0"/>
+      <mass value="2.7"/>
+      <inertia ixx="0.025962377" ixy="0" ixz="0" iyy="0.032205231" iyz="0" izz="0.014022564"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_upper_arm.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/left_upper_arm.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_forearm">
+    <inertial>
+      <origin xyz="-0.051208862 -0.00049037 -0.102914063" rpy="0 0 0"/>
+      <mass value="1.7"/>
+      <inertia ixx="0.010196066" ixy="0" ixz="0" iyy="0.012476894" iyz="0" izz="0.004730363"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_forearm.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/left_forearm.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_hand">
+    <inertial>
+      <origin xyz="-0.017327515 -0.003057783 -0.047229767" rpy="0 0 0"/>
+      <mass value="0.52"/>
+      <inertia ixx="0.001092259" ixy="0" ixz="0" iyy="0.001078191" iyz="0" izz="0.000537532"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_hand.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/left_hand.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_thigh">
+    <inertial>
+      <origin xyz="-0.001999999 0.004 -0.214562607" rpy="0 0 0"/>
+      <mass value="7.2"/>
+      <inertia ixx="0.173334972" ixy="0" ixz="0" iyy="0.17401953" iyz="0" izz="0.024648893"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_thigh.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/left_thigh.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_calf">
+    <inertial>
+      <origin xyz="0 0.013038521 -0.18951926" rpy="0 0 0"/>
+      <mass value="3.8"/>
+      <inertia ixx="0.070742137" ixy="0" ixz="0" iyy="0.068585304" iyz="0" izz="0.009544033"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_calf.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/left_calf.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="left_foot">
+    <inertial>
+      <origin xyz="0.002 -0.079 -0.036593895" rpy="0 0 0"/>
+      <mass value="1.35"/>
+      <inertia ixx="0.008622881" ixy="0" ixz="0" iyy="0.003005531" iyz="0" izz="0.00777825"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/left_foot.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/left_foot.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_upper_arm">
+    <inertial>
+      <origin xyz="0.071538052 0.012959072 -0.098149109" rpy="0 0 0"/>
+      <mass value="2.7"/>
+      <inertia ixx="0.025962377" ixy="0" ixz="0" iyy="0.032205231" iyz="0" izz="0.014022564"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_upper_arm.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/right_upper_arm.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_forearm">
+    <inertial>
+      <origin xyz="0.051208862 -0.00049037 -0.102914063" rpy="0 0 0"/>
+      <mass value="1.7"/>
+      <inertia ixx="0.010196066" ixy="0" ixz="0" iyy="0.012476894" iyz="0" izz="0.004730363"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_forearm.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/right_forearm.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_hand">
+    <inertial>
+      <origin xyz="0.017327515 -0.003057783 -0.047229767" rpy="0 0 0"/>
+      <mass value="0.52"/>
+      <inertia ixx="0.001092259" ixy="0" ixz="0" iyy="0.001078191" iyz="0" izz="0.000537532"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_hand.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/right_hand.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_thigh">
+    <inertial>
+      <origin xyz="0.001999999 0.004 -0.214562607" rpy="0 0 0"/>
+      <mass value="7.2"/>
+      <inertia ixx="0.173334972" ixy="0" ixz="0" iyy="0.17401953" iyz="0" izz="0.024648893"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_thigh.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/right_thigh.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_calf">
+    <inertial>
+      <origin xyz="0 0.013038521 -0.18951926" rpy="0 0 0"/>
+      <mass value="3.8"/>
+      <inertia ixx="0.070742137" ixy="0" ixz="0" iyy="0.068585304" iyz="0" izz="0.009544033"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_calf.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/right_calf.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <link name="right_foot">
+    <inertial>
+      <origin xyz="-0.002 -0.079 -0.036593895" rpy="0 0 0"/>
+      <mass value="1.35"/>
+      <inertia ixx="0.008622881" ixy="0" ixz="0" iyy="0.003005531" iyz="0" izz="0.00777825"/>
+    </inertial>
+    <visual>
+      <geometry>
+        <mesh filename="meshes/right_foot.obj"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <mesh filename="meshes/right_foot.obj"/>
+      </geometry>
+    </collision>
+  </link>
+  <!-- joint "pelvis_to_torso" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="pelvis_to_torso" type="fixed">
+    <origin xyz="0 0 1.076" rpy="0 0 0"/>
+    <parent link="pelvis"/>
+    <child link="torso"/>
+  </joint>
+  <!-- joint "torso_to_neck" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="torso_to_neck" type="fixed">
+    <origin xyz="0 -0.015 0.418" rpy="0 0 0"/>
+    <parent link="torso"/>
+    <child link="neck"/>
+  </joint>
+  <!-- joint "neck_to_head" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="neck_to_head" type="fixed">
+    <origin xyz="0 0.003 0.096" rpy="0 0 0"/>
+    <parent link="neck"/>
+    <child link="head"/>
+  </joint>
+  <!-- joint "torso_to_left_upper_arm" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="torso_to_left_upper_arm" type="fixed">
+    <origin xyz="-0.145 -0.017 0.344" rpy="0 0 0"/>
+    <parent link="torso"/>
+    <child link="left_upper_arm"/>
+  </joint>
+  <joint name="left_upper_arm_to_left_forearm" type="revolute">
+    <origin xyz="-0.145 0.015 -0.23" rpy="0 0 0"/>
+    <parent link="left_upper_arm"/>
+    <child link="left_forearm"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-2.408554368" upper="0.06981317" effort="1000" velocity="1.745329252"/>
+  </joint>
+  <!-- joint "left_forearm_to_left_hand" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="left_forearm_to_left_hand" type="fixed">
+    <origin xyz="-0.11 0 -0.216" rpy="0 0 0"/>
+    <parent link="left_forearm"/>
+    <child link="left_hand"/>
+  </joint>
+  <!-- joint "pelvis_to_left_thigh" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="pelvis_to_left_thigh" type="fixed">
+    <origin xyz="-0.101 0 0.935" rpy="0 0 0"/>
+    <parent link="pelvis"/>
+    <child link="left_thigh"/>
+  </joint>
+  <joint name="left_thigh_to_left_calf" type="revolute">
+    <origin xyz="0 -0.013 -0.444" rpy="0 0 0"/>
+    <parent link="left_thigh"/>
+    <child link="left_calf"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.052359878" upper="2.35619449" effort="1000" velocity="1.745329252"/>
+  </joint>
+  <!-- joint "left_calf_to_left_foot" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="left_calf_to_left_foot" type="fixed">
+    <origin xyz="0 0.03 -0.389" rpy="0 0 0"/>
+    <parent link="left_calf"/>
+    <child link="left_foot"/>
+  </joint>
+  <!-- joint "torso_to_right_upper_arm" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="torso_to_right_upper_arm" type="fixed">
+    <origin xyz="0.145 -0.017 0.344" rpy="0 0 0"/>
+    <parent link="torso"/>
+    <child link="right_upper_arm"/>
+  </joint>
+  <joint name="right_upper_arm_to_right_forearm" type="revolute">
+    <origin xyz="0.145 0.015 -0.23" rpy="0 0 0"/>
+    <parent link="right_upper_arm"/>
+    <child link="right_forearm"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="-0.06981317" upper="2.408554368" effort="1000" velocity="1.745329252"/>
+  </joint>
+  <!-- joint "right_forearm_to_right_hand" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="right_forearm_to_right_hand" type="fixed">
+    <origin xyz="0.11 0 -0.216" rpy="0 0 0"/>
+    <parent link="right_forearm"/>
+    <child link="right_hand"/>
+  </joint>
+  <!-- joint "pelvis_to_right_thigh" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="pelvis_to_right_thigh" type="fixed">
+    <origin xyz="0.101 0 0.935" rpy="0 0 0"/>
+    <parent link="pelvis"/>
+    <child link="right_thigh"/>
+  </joint>
+  <joint name="right_thigh_to_right_calf" type="revolute">
+    <origin xyz="0 -0.013 -0.444" rpy="0 0 0"/>
+    <parent link="right_thigh"/>
+    <child link="right_calf"/>
+    <axis xyz="1 0 0"/>
+    <limit lower="-0.052359878" upper="2.35619449" effort="1000" velocity="1.745329252"/>
+  </joint>
+  <!-- joint "right_calf_to_right_foot" (spherical) degraded to fixed: URDF cannot express spherical joints -->
+  <joint name="right_calf_to_right_foot" type="fixed">
+    <origin xyz="0 0.03 -0.389" rpy="0 0 0"/>
+    <parent link="right_calf"/>
+    <child link="right_foot"/>
+  </joint>
+</robot>
