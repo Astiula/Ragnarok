@@ -1,0 +1,42 @@
+--- tests/characters/verify_dwalin.gd
++++ tests/characters/verify_dwalin.gd
+@@ -92,10 +92,20 @@
+     skeleton.force_update_all_bone_transforms()
+     await process_frame
+     var rest := probe.global_position
++    var head_index := skeleton.find_bone("Head")
++    var neck_index := skeleton.find_bone("Neck")
++    var head_rest := skeleton.get_bone_pose_rotation(head_index)
++    var neck_rest := skeleton.get_bone_pose_rotation(neck_index)
++    var head_socket: BoneAttachment3D = dwarf.attachment(&"HeadSocket")
+     player.seek(.8, true)
+     skeleton.force_update_all_bone_transforms()
+     await process_frame
+     check(probe.global_position.distance_to(rest) > .09, "Attachment failed to follow skeletal playback")
++    var head_turn := rad_to_deg(head_rest.angle_to(skeleton.get_bone_pose_rotation(head_index)))
++    var neck_flex := rad_to_deg(neck_rest.angle_to(skeleton.get_bone_pose_rotation(neck_index)))
++    check(head_turn > 5.0 and neck_flex > 3.0, "Head turn and neck flex playback")
++    check(head_socket.global_transform.is_equal_approx(skeleton.global_transform * skeleton.get_bone_global_pose(head_index)), "Head socket differs from animated bone")
++    print("DWALIN_HEAD_MOTION turn_degrees=", head_turn, " neck_flex_degrees=", neck_flex)
+     var hand := skeleton.find_bone("Hand.R")
+     check(right.global_transform.is_equal_approx(skeleton.global_transform * skeleton.get_bone_global_pose(hand)), "Socket differs from animated bone")
+     player.seek(1.6, true)
+@@ -168,6 +178,9 @@
+     var views := [
+         ["front", Vector3(0, .91, -3.1), Vector3(0, .74, 0), 0.0],
+         ["side", Vector3(3.1, .95, 0), Vector3(0, .74, 0), 0.0],
++        ["three_quarter", Vector3(1.75, 1.12, -2.57), Vector3(0, .74, 0), 0.0],
++        ["neck_profile", Vector3(1.25, 1.24, 0), Vector3(0, 1.22, 0), 0.0],
++        ["idle", Vector3(.3, 1.08, -3.1), Vector3(0, .76, 0), .5],
+         ["back", Vector3(.35, 1.15, 3.05), Vector3(0, .79, 0), 0.0],
+         ["top", Vector3(.03, 3.2, -.06), Vector3(0, .8, 0), 0.0],
+         ["fpp", Vector3(.27, 1.5, -1.29), Vector3(0, 1.13, 0), 0.0],
+@@ -183,7 +196,7 @@
+     for view: Array in views:
+         camera.position = view[1]
+         camera.look_at(view[2])
+-        player.play(view[0] if view[0] in ["attack", "walk"] else "RigCalibration")
++        player.play(view[0] if view[0] in ["attack", "walk", "idle"] else "RigCalibration")
+         player.pause()
+         player.seek(view[3], true)
+         for frame in 3:

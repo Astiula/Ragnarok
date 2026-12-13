@@ -1,0 +1,13 @@
+00:00.298  blend            | Read blend: "/home/kondar/Viking-Production/rebuild/tmp/job.SKDw1U9i/candidate/dwalin.blend"
+NECK_UV changed_faces=56 other_UVs=identical
+NECK_SKIN frame=0 baseline_self_intersections=0 candidate_self_intersections=0
+NECK_SKIN frame=12 baseline_self_intersections=0 candidate_self_intersections=0
+NECK_SKIN frame=24 baseline_self_intersections=0 candidate_self_intersections=0
+NECK_SKIN frame=36 baseline_self_intersections=0 candidate_self_intersections=0
+NECK_SKIN frame=48 baseline_self_intersections=0 candidate_self_intersections=0
+ANATOMY_METRICS baseline crown_m=1.480003 rear_collar_m=1.197002 nape_shelf_depth_m=0.026840 nape_shelf_rise_m=0.000000 collar_to_nape_outer_m=0.039997
+ANATOMY_METRICS candidate crown_m=1.473503 rear_collar_m=1.197997 nape_shelf_depth_m=0.001002 nape_shelf_rise_m=0.008996 collar_to_nape_outer_m=0.028118
+NECK_TOPOLOGY weights=identical polygons=identical other_rest_bones=identical
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

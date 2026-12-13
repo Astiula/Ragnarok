@@ -1,0 +1,26 @@
+00:00.300  blend            | Read blend: "/home/kondar/Viking-Gods/asset_sources/characters/dwalin/dwalin.blend"
+NECK_UV continuous_projection_faces=384
+ANATOMY vertices=7299 max_displacement_m=0.017796 head_drop_m=0.0065
+DWALIN_LOD_BUILD tier=1 triangles=19500
+DWALIN_LOD_BUILD tier=2 triangles=5850
+DWALIN_LOD_BUILD tier=3 triangles=1446
+DWALIN_LOD_BUILD tier=4 triangles=461
+Info: Saved as "dwalin.blend"
+INFO Draco is available, use library at /home/kondar/opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/kondar/opt/blender/lib/libbf_intern_meshopt_bridge.so
+12:21:22 | INFO: Starting glTF 2.0 export
+12:21:22 | INFO: Extracting primitive: DwalinBody
+12:21:24 | INFO: Primitives created: 17
+12:21:24 | INFO: Extracting primitive: DwalinLOD1
+12:21:24 | INFO: Primitives created: 17
+12:21:24 | INFO: Extracting primitive: DwalinLOD2
+12:21:24 | INFO: Primitives created: 17
+12:21:24 | INFO: Extracting primitive: DwalinLOD3
+12:21:24 | INFO: Primitives created: 17
+12:21:24 | INFO: Extracting primitive: DwalinLOD4
+12:21:24 | INFO: Primitives created: 17
+12:21:25 | INFO: Finished glTF 2.0 export in 3.0034501552581787 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit
