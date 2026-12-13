@@ -1,14 +1,16 @@
 extends Control
 ## Grywalny prototyp. Reguly walki i rozmieszczenie SA TYMCZASOWE.
 const BoardData = preload("res://scripts/board_30x30.gd")
+const RainbowBridge = preload("res://scripts/rainbow_bridge.gd")
+var bridge := RainbowBridge.new()
 const COLS := BoardData.COLS
 const ROWS := BoardData.ROWS
-# Fit all 900 regular pointy-top hexes above the existing game log.
+# Fit the 30x30 coordinate grid above the existing game log.
 const RADIUS := 13.0
 const DX := RADIUS * 1.7320508075688772
 const DY := RADIUS * 1.5
 const ORIGIN := Vector2(192, 116)
-const SAVE_PATH := "user://viking_save_30x30.json"
+const SAVE_PATH := "user://ragnarok_rainbow_bridge_v1.json"
 var intro_overlay: Control
 const BLUE := Color("#6ab9e8")
 const GOLD := Color("#f0be59")
@@ -94,7 +96,7 @@ func _setup_controls() -> void:
     subtitle.text = "Plansza 30 × 30  |  prototyp zasad"
     stack.add_child(subtitle)
     status_label = Label.new()
-    status_label.custom_minimum_size.y = 95
+    status_label.custom_minimum_size.y = 120
     status_label.add_theme_font_size_override("font_size", 18)
     stack.add_child(status_label)
     mode_picker = OptionButton.new()
@@ -126,7 +128,7 @@ func _setup_controls() -> void:
     var combat_help := _new_button(stack, "Tabela walki")
     combat_help.tooltip_text = "Encore: K6 i roznica sil. BP/AP: pokonany, BU/AU: ucieczka, DRAW: remis."
     var terrain_help := _new_button(stack, "Legenda")
-    terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: most\nNiebieskie zetony: Odin\nZlote zetony: Loki"
+    terrain_help.tooltip_text = "Zolty: rownina\nZielony: las\nNiebieski: rzeka\nBrazowy: wzgorza\nJasnoniebieski: lodowiec\nPomaranczowy: Tęczowy Most\nJasnożółty: łącznik\nCiemne tło: otchłań\nNiebieskie zetony: Odin\nZlote zetony: Loki"
     var note := Label.new()
     note.text = "KLIKNIJ ZETON, POTEM HEKS.\nNiebieski = ruch (do 2 pol).\nCzerwony = atak (sasiednie pole).\n\nEncore: czesciowa implementacja."
     note.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -140,7 +142,11 @@ func _new_button(parent: Node, title: String) -> Button:
     return b
 
 func new_game() -> void:
+    if ai_busy or battle_active:
+        return
     pieces.clear()
+    bridge.configure(randi_range(0, RainbowBridge.CONNECTORS.size()-1))
+    hover_hex = Vector2i(-1,-1)
     solo = mode_picker.selected == 0
     difficulty = difficulty_picker.selected
     free_disengage = disengage_picker.selected == 1 or (disengage_picker.selected == 0 and difficulty <= 1)
@@ -150,9 +156,16 @@ func new_game() -> void:
     turn_number = 1
     chosen = -1
     game_over = false
+    var starts := bridge.island.duplicate()
+    starts.sort_custom(func(a: Vector2i,b: Vector2i): return _distance(a,bridge.connector) < _distance(b,bridge.connector))
+    var island_index := 0
     for spawn in BoardData.STARTS:
-        _add_piece(str(spawn.label), int(spawn.team), int(spawn.power), Vector2i(int(spawn.q), int(spawn.r)))
-    log_lines = ["Nowa gra. Ruch Chaosu.", "Rozstawienie jest pogladowe."]
+        var cell := Vector2i(int(spawn.q),int(spawn.r))
+        if int(spawn.team) == 1 and str(spawn.label) != "Lodowy gigant":
+            cell = starts[island_index]
+            island_index += 1
+        _add_piece(str(spawn.label),int(spawn.team),int(spawn.power),cell)
+    log_lines = ["Nowa gra. Ruch Chaosu.", "Tęczowy Most: wariant %d. Dwie tury ochronne." % (bridge.variant+1)]
     _refresh()
 
 func _add_piece(label: String, team: int, strength: int, pos: Vector2i) -> void:
@@ -170,7 +183,7 @@ func _hex_at(mouse: Vector2) -> Vector2i:
             if d < dist:
                 dist = d
                 best = Vector2i(q, r)
-    if best.x >= 0 and Geometry2D.is_point_in_polygon(mouse, _hex_corners(_center(best), RADIUS)):
+    if bridge.valid(best) and Geometry2D.is_point_in_polygon(mouse, _hex_corners(_center(best), RADIUS)):
         return best
     return Vector2i(-1, -1)
 
@@ -205,7 +218,26 @@ func _occupied(cell: Vector2i) -> int:
     return -1
 
 func _terrain(cell: Vector2i) -> String:
-    return BoardData.terrain(cell)
+    if not bridge.valid(cell):
+        return "void"
+    if cell == bridge.connector:
+        return "lacznik"
+    if cell in bridge.island:
+        return "most"
+    var terrain := BoardData.terrain(cell)
+    return "rownina" if terrain == "most" else terrain
+
+func _collapse_after_round(completed_round: int) -> void:
+    var removed := bridge.collapse(completed_round)
+    if removed.is_empty():
+        return
+    chosen = -1
+    hover_hex = Vector2i(-1,-1)
+    _add_log("Tęczowy Most: rozpad %d pól; pozostało %d." % [removed.size(),bridge.remaining().size()])
+    for p in pieces.duplicate():
+        if _pos(p) in removed:
+            _add_log("%s: utracony w odchłani." % p.label)
+            _remove_piece(p)
 
 func _movement_cells(piece_index: int) -> Array[Vector2i]:
     var result: Array[Vector2i] = []
@@ -224,7 +256,7 @@ func _movement_cells(piece_index: int) -> Array[Vector2i]:
         for row in range(maxi(0, pos.y - 1), mini(ROWS, pos.y + 2)):
             for col in range(maxi(0, pos.x - 1), mini(COLS, pos.x + 2)):
                 var nxt := Vector2i(col, row)
-                if _distance(pos, nxt) != 1 or costs.has(nxt) or _occupied(nxt) >= 0:
+                if not bridge.valid(nxt) or _distance(pos, nxt) != 1 or costs.has(nxt) or _occupied(nxt) >= 0:
                     continue
                 var cost: int = int(costs[pos]) + 1
                 if cost > 2:
@@ -267,7 +299,7 @@ func _input(event: InputEvent) -> void:
         _click_board(_hex_at(event.position))
 
 func _click_board(cell: Vector2i) -> void:
-    if cell.x < 0:
+    if not bridge.valid(cell):
         return
     var occupant := _occupied(cell)
     if occupant >= 0 and int(pieces[occupant].team) == current_side and not pieces[occupant].acted:
@@ -337,7 +369,7 @@ func _retreat(p: Dictionary) -> void:
     for y in range(ROWS):
         for x in range(COLS):
             var cell := Vector2i(x,y)
-            if _distance(cell,_pos(p)) != 1 or _occupied(cell) >= 0:
+            if not bridge.valid(cell) or _distance(cell,_pos(p)) != 1 or _occupied(cell) >= 0:
                 continue
             options.append(cell)
             if not _enemy_near(cell,int(p.team)):
@@ -388,7 +420,7 @@ func _win(team: int) -> void:
     _add_log("KONIEC GRY: wygrywa %s" % ("Odin" if team == 0 else "Loki"))
 
 func end_turn() -> void:
-    if game_over or battle_active:
+    if game_over or battle_active or ai_busy:
         return
     if not attack_phase:
         attack_phase = true
@@ -396,7 +428,9 @@ func end_turn() -> void:
         attack_phase = false
         current_side = 1-current_side
         if current_side == 1:
-            turn_number += 1
+            _collapse_after_round(turn_number)
+            if not game_over:
+                turn_number += 1
     for p in pieces:
         if int(p.team) == current_side:
             p.acted = false
@@ -430,7 +464,7 @@ func _process(_delta: float) -> void:
                     goal = _pos(d)
             var best := _pos(p)
             var options := _movement_cells(idx)
-            if difficulty == 0 and not options.is_empty():
+            if difficulty == 0 and not options.is_empty() and _pos(p) not in bridge.island and _pos(p) != bridge.connector:
                 best = options.pick_random()
             else:
                 for cell in options:
@@ -443,6 +477,10 @@ func _process(_delta: float) -> void:
     end_turn()
 
 func _ai_move_score(cell: Vector2i, goal: Vector2i, p: Dictionary) -> float:
+    if _pos(p) in bridge.island or _pos(p) == bridge.connector:
+        if RainbowBridge.mainland(cell):
+            return 100.0 - float(_distance(cell,goal))
+        return -float(_distance(cell,bridge.connector))
     var score := -float(_distance(cell,goal))
     if difficulty >= 2:
         for other in pieces:
@@ -464,6 +502,9 @@ func _add_log(line: String) -> void:
 func _refresh() -> void:
     var side := "ODIN" if current_side == 0 else "LOKI"
     var info := "%s — %s\nRunda: %d" % [side, "atak" if attack_phase else "ruch", turn_number]
+    var remaining := bridge.remaining().size()
+    var phase := "zniknął" if remaining == 0 else ("ochrona: %d tur" % (3-turn_number) if turn_number <= 2 else "rozpad: 3/turę")
+    info += "\nMost: %d pól | %s" % [remaining,phase]
     if chosen >= 0 and chosen < pieces.size():
         info += "\nWybrano: %s (sila %d)" % [pieces[chosen].label, pieces[chosen].power]
     if game_over:
@@ -474,7 +515,9 @@ func _refresh() -> void:
     queue_redraw()
 
 func save_game() -> void:
-    var data := {"board_columns": COLS, "board_rows": ROWS, "pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase}
+    if ai_busy or battle_active:
+        return
+    var data := {"bridge":bridge.snapshot(), "board_columns": COLS, "board_rows": ROWS, "pieces": pieces, "side": current_side, "turn": turn_number, "over": game_over, "solo": solo, "difficulty": difficulty, "free_disengage": free_disengage, "disengage_option": disengage_picker.selected, "advanced": advanced, "attack_phase": attack_phase}
     var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
     if file == null:
         _add_log("Nie udalo sie zapisac gry.")
@@ -485,8 +528,10 @@ func save_game() -> void:
     _refresh()
 
 func load_game() -> void:
+    if ai_busy or battle_active:
+        return
     if not FileAccess.file_exists(SAVE_PATH):
-        _add_log("Brak zapisu planszy 30×30. Stary zapis 16×11 zachowano osobno.")
+        _add_log("Brak zapisu Tęczowego Mostu. Starsze zapisy zachowano osobno.")
         _refresh()
         return
     var file := FileAccess.open(SAVE_PATH, FileAccess.READ)
@@ -501,6 +546,11 @@ func load_game() -> void:
         _add_log("Zapis nie odpowiada planszy 30×30.")
         _refresh()
         return
+    var restored := RainbowBridge.new()
+    if not restored.restore(parsed.get("bridge")):
+        _add_log("Bledny zapis Tęczowego Mostu.")
+        _refresh()
+        return
     var loaded: Array = parsed["pieces"]
     var checked: Array[Dictionary] = []
     var occupied := {}
@@ -510,13 +560,15 @@ func load_game() -> void:
             _refresh()
             return
         var cell := Vector2i(int(p.q), int(p.r))
-        if not BoardData.valid(cell) or occupied.has(cell):
+        if not restored.valid(cell) or occupied.has(cell):
             _add_log("Bledne pole jednostki w zapisie.")
             _refresh()
             return
         occupied[cell] = true
         checked.append(p)
+    bridge = restored
     pieces = checked
+    hover_hex = Vector2i(-1,-1)
     current_side = int(parsed.get("side", 0))
     turn_number = int(parsed.get("turn", 1))
     game_over = bool(parsed.get("over", false))
@@ -536,10 +588,12 @@ func load_game() -> void:
 func _draw() -> void:
     draw_rect(Rect2(Vector2.ZERO, size), Color("#0a1422"))
     draw_string(ThemeDB.fallback_font, Vector2(45, 54), "VIKING GODS  •  RAGNAROK", HORIZONTAL_ALIGNMENT_LEFT, -1, 29, Color("#f5d490"))
-    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "30 × 30 • 900 pól — zasady prototypowe, w trakcie integracji", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
+    draw_string(ThemeDB.fallback_font, Vector2(47, 82), "30 × 30 • Tęczowy Most — główna mechanika gry", HORIZONTAL_ALIGNMENT_LEFT, -1, 16, Color("#b5bfd0"))
     for row in range(ROWS):
         for col in range(COLS):
             var cell := Vector2i(col, row)
+            if not bridge.valid(cell):
+                continue
             var center := _center(cell)
             var corners := _hex_corners(center, RADIUS)
             var type := _terrain(cell)
@@ -550,6 +604,7 @@ func _draw() -> void:
                 "rzeka": base = Color("#367eaf")
                 "lodowiec": base = Color("#b3dfea")
                 "most": base = Color("#c77735")
+                "lacznik": base = Color("#e8cf8c")
             draw_colored_polygon(corners, base)
             for k in range(6):
                 draw_line(corners[k], corners[(k + 1) % 6], Color("#27353a"), 0.8)
