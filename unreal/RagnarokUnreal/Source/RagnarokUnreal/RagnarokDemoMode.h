@@ -2,10 +2,39 @@
 #include "CoreMinimal.h"
 #include "GameFramework/GameModeBase.h"
 #include "GameFramework/HUD.h"
+#include "GameFramework/SaveGame.h"
 #include "RagnarokBoardState.h"
 #include "RagnarokDemoMode.generated.h"
 
 class UProceduralMeshComponent;
+
+USTRUCT()
+struct FRagnarokSavedUnit {
+    GENERATED_BODY()
+    UPROPERTY(SaveGame) FString Name;
+    UPROPERTY(SaveGame) int32 Side=0;
+    UPROPERTY(SaveGame) int32 Power=0;
+    UPROPERTY(SaveGame) FIntPoint Cell;
+    UPROPERTY(SaveGame) bool Acted=false;
+};
+
+UCLASS()
+class RAGNAROKUNREAL_API URagnarokDemoSave : public USaveGame {
+    GENERATED_BODY()
+public:
+    UPROPERTY(SaveGame) int32 Version=1;
+    UPROPERTY(SaveGame) int32 Variant=0;
+    UPROPERTY(SaveGame) int32 Round=1;
+    UPROPERTY(SaveGame) int32 Phase=0;
+    UPROPERTY(SaveGame) int32 Completed=0;
+    UPROPERTY(SaveGame) int32 Winner=-1;
+    UPROPERTY(SaveGame) int32 Seed=0;
+    UPROPERTY(SaveGame) bool Solo=false;
+    UPROPERTY(SaveGame) bool Advanced=true;
+    UPROPERTY(SaveGame) bool FreeDisengage=true;
+    UPROPERTY(SaveGame) TArray<FIntPoint> Gone;
+    UPROPERTY(SaveGame) TArray<FRagnarokSavedUnit> Units;
+};
 UCLASS()
 class RAGNAROKUNREAL_API ARagnarokBoardDemo : public AActor {
     GENERATED_BODY()
@@ -23,6 +52,8 @@ private:
     FIntPoint PickCell() const;
     void Click(FIntPoint P);
     void NewGame();
+    void SaveDemo();
+    void LoadDemo();
 };
 
 UCLASS()

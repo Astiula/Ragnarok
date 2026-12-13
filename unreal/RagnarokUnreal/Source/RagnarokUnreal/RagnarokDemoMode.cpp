@@ -71,6 +71,8 @@ void ARagnarokBoardDemo::Tick(float Dt){
     if(PC->WasInputKeyJustPressed(EKeys::N)){NewGame();return;}
     if(PC->WasInputKeyJustPressed(EKeys::Tab)){bSolo=!bSolo;Selected=INDEX_NONE;Rebuild();}
     if(PC->WasInputKeyJustPressed(EKeys::B)){State.bAdvanced=!State.bAdvanced;Rebuild();}
+    if(PC->WasInputKeyJustPressed(EKeys::F5)){SaveDemo();return;}
+    if(PC->WasInputKeyJustPressed(EKeys::F9)){LoadDemo();return;}
     if(State.Winner>=0)return;
     if(bSolo&&State.Side()==1){AIWait-=Dt;if(AIWait<=0){AIWait=.5f;State.AIPhase();Selected=INDEX_NONE;Rebuild();}return;}
     if(PC->WasInputKeyJustPressed(EKeys::SpaceBar)){State.Advance();Selected=INDEX_NONE;Rebuild();}
@@ -99,9 +101,35 @@ void ARagnarokDemoHUD::DrawHUD(){
     auto* D=Cast<ARagnarokBoardDemo>(UGameplayStatics::GetActorOfClass(this,ARagnarokBoardDemo::StaticClass()));if(!D)return;
     auto& S=D->State;
     DrawText(FString::Printf(TEXT("RAGNAROK | Round %d | %s %s | Bridge %d | Variant %d"),S.Round,S.Side()==1?TEXT("Chaos"):TEXT("Asgard"),S.AttackPhase()?TEXT("attack"):TEXT("move"),S.Remaining(),S.Variant+1),FLinearColor::White,20,20,nullptr,1.3f);
-    DrawText(FString::Printf(TEXT("LMB: select / act | Space: phase | N: new | Tab: %s | B: %s"),D->bSolo?TEXT("solo"):TEXT("hotseat"),S.bAdvanced?TEXT("advanced"):TEXT("basic")),FLinearColor::White,20,48);
+    DrawText(FString::Printf(TEXT("LMB: select / act | Space: phase | N: new | Tab: %s | B: %s | F5/F9 save/load"),D->bSolo?TEXT("solo"):TEXT("hotseat"),S.bAdvanced?TEXT("advanced"):TEXT("basic")),FLinearColor::White,20,48);
     DrawText(S.Winner<0?S.LastEvent:FString::Printf(TEXT("Winner: %s"),S.Winner==0?TEXT("Asgard"):TEXT("Chaos")),FLinearColor(.9,.8,.4),20,72);
     for(const auto& U:S.Units){FVector P=Project(FRagnarokBoardState::Center(U.Cell,15));DrawText(U.Name.Left(2)+FString::FromInt(U.Power),FLinearColor::White,P.X-9,P.Y-7);}
 }
 ARagnarokDemoMode::ARagnarokDemoMode(){HUDClass=ARagnarokDemoHUD::StaticClass();DefaultPawnClass=nullptr;}
 void ARagnarokDemoMode::StartPlay(){Super::StartPlay();if(!UGameplayStatics::GetActorOfClass(this,ARagnarokBoardDemo::StaticClass()))GetWorld()->SpawnActor<ARagnarokBoardDemo>();}
+
+void ARagnarokBoardDemo::SaveDemo(){
+    auto* S=Cast<URagnarokDemoSave>(UGameplayStatics::CreateSaveGameObject(URagnarokDemoSave::StaticClass()));
+    if(!S)return;
+    S->Variant=State.Variant;S->Round=State.Round;S->Phase=State.Phase;S->Completed=State.Completed;S->Winner=State.Winner;
+    S->Seed=State.Random.GetCurrentSeed();S->Solo=bSolo;S->Advanced=State.bAdvanced;S->FreeDisengage=State.bFreeDisengage;S->Gone=State.Gone.Array();
+    for(const auto& U:State.Units){FRagnarokSavedUnit R;R.Name=U.Name;R.Side=U.Side;R.Power=U.Power;R.Cell=U.Cell;R.Acted=U.Acted;S->Units.Add(R);}
+    State.LastEvent=UGameplayStatics::SaveGameToSlot(S,TEXT("RagnarokDemoV1"),0)?TEXT("Saved."):TEXT("Save failed.");
+}
+void ARagnarokBoardDemo::LoadDemo(){
+    auto* S=Cast<URagnarokDemoSave>(UGameplayStatics::LoadGameFromSlot(TEXT("RagnarokDemoV1"),0));
+    auto Fail=[&](){State.LastEvent=TEXT("Invalid or missing save; current game preserved.");};
+    if(!S||S->Version!=1||S->Variant<0||S->Variant>=5||S->Round<1||S->Round>100000||S->Phase<0||S->Phase>3||S->Winner<-1||S->Winner>1||S->Completed<0||S->Completed>S->Round||S->Completed<S->Round-1||S->Gone.Num()>50||S->Units.Num()>14){Fail();return;}
+    FRagnarokBoardState Next;Next.Reset(S->Seed,S->Variant);Next.Random.Initialize(S->Seed);
+    Next.Round=S->Round;Next.Phase=S->Phase;Next.Completed=S->Completed;Next.Winner=S->Winner;Next.bAdvanced=S->Advanced;Next.bFreeDisengage=S->FreeDisengage;
+    for(auto P:S->Gone){if((P!=Next.Connector&&!Next.Island.Contains(P))||Next.Gone.Contains(P)){Fail();return;}Next.Gone.Add(P);}
+    if(Next.Remaining()!=49-FMath::Min(49,FMath::Max(0,S->Completed-2)*3)||(Next.Remaining()==0)!=Next.Gone.Contains(Next.Connector)){Fail();return;}
+    for(auto P:Next.Gone)if(P!=Next.Connector)for(auto Q:Next.Island)if(!Next.Gone.Contains(Q)&&Next.Distance(P,Next.Connector)<Next.Distance(Q,Next.Connector)){Fail();return;}
+    Next.Units.Reset();TSet<FIntPoint> Occupied;
+    for(const auto& R:S->Units){
+        bool Known=false;for(const auto& Start:RagnarokData::Starts)if(R.Name==Start.Name&&R.Side==Start.Side&&R.Power==Start.Power){Known=true;break;}
+        if(!Known||!Next.Valid(R.Cell)||Occupied.Contains(R.Cell)){Fail();return;}
+        Occupied.Add(R.Cell);FRagnarokUnit U;U.Name=R.Name;U.Side=R.Side;U.Power=R.Power;U.Cell=R.Cell;U.Acted=R.Acted;Next.Units.Add(U);
+    }
+    State=MoveTemp(Next);bSolo=S->Solo;Selected=INDEX_NONE;AIWait=.5f;State.LastEvent=TEXT("Loaded.");Rebuild();
+}
