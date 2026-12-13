@@ -1,6 +1,10 @@
-# Ragnarok — mechanika Tęczowego Mostu
+# Ragnarok — główna mechanika gry: Tęczowy Most
 
-Status: zatwierdzona specyfikacja projektowa; implementacja i testy pozostają do wykonania.
+Status: zatwierdzona główna mechanika rozgrywki (core mechanic); implementacja i testy pozostają do wykonania.
+
+## Ranga mechaniki
+
+Tęczowy Most, jego losowe położenie i nieodwracalny rozpad stanowią główną mechanikę projektu Ragnarok, a nie opcjonalny moduł ani dodatek. Mechanika jest obowiązkowa w rozgrywce jedno- i dwuosobowej, w zasadach podstawowych i rozszerzonych. Projekt planszy, rozstawienie jednostek, przebieg pełnej tury, AI, interfejs i balans rozgrywki należy podporządkować tej mechanice. Jej założenia mają pierwszeństwo przed wcześniejszymi sprzecznymi ustaleniami dotyczącymi mostu. Zmiany jej zatwierdzonych zasad wymagają akceptacji użytkownika.
 
 ## Plansza i położenie
 
