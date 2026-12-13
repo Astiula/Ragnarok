@@ -1,0 +1,10 @@
+00:00.295  blend            | Read blend: "/home/kondar/Viking-Production/rebuild/tmp/job.oQv5PTaZ/export/refined/einheriar.blend"
+lateral_neck_base 4298 before_mm [69.0, -7.0, 1483.0] after_mm [77.62, -7.0, 1489.0]
+throat 5057 before_mm [0.0, 45.12, 1521.37] after_mm [0.0, 41.16, 1520.62]
+nape 5107 before_mm [0.0, -52.09, 1554.02] after_mm [0.53, -57.73, 1549.42]
+jaw 4993 before_mm [0.0, 75.0, 1551.0] after_mm [0.0, 70.78, 1546.0]
+shoulder 18126 before_mm [175.73, -0.0, 1470.42] after_mm [175.73, -0.0, 1470.42]
+skull_top 7345 before_mm [0.0, -3.08, 1798.88] after_mm [0.0, -3.08, 1793.88]
+EINHERIAR_SOURCE_CHECK errors=0
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+pa_write() failed while trying to wake up the mainloop: Operation not permitted
