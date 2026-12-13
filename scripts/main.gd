@@ -478,7 +478,7 @@ func _process(_delta: float) -> void:
 
 func _ai_move_score(cell: Vector2i, goal: Vector2i, p: Dictionary) -> float:
     if _pos(p) in bridge.island or _pos(p) == bridge.connector:
-        if bridge.mainland(cell):
+        if RainbowBridge.mainland(cell):
             return 100.0 - float(_distance(cell,goal))
         return -float(_distance(cell,bridge.connector))
     var score := -float(_distance(cell,goal))

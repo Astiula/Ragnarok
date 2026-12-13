@@ -1,5 +1,6 @@
 extends SceneTree
 const Bridge = preload("res://scripts/rainbow_bridge.gd")
+const Game = preload("res://scripts/main.gd")
 var failures := 0
 
 func check(ok: bool, message: String) -> void:
@@ -49,5 +50,41 @@ func _initialize() -> void:
             check(restored.remaining() == remaining and restored.connector == board.connector,"save preserves exact layout")
             round_number += 1
         check(not board.valid(board.connector) and board.collapse(round_number).is_empty(),"complete collapse")
-    print("Rainbow Bridge geometry and collapse: ", "PASS" if failures == 0 else "FAIL")
+    _test_game_phases(false)
+    _test_game_phases(true)
+    print("Rainbow Bridge geometry, collapse and phase integration: ", "PASS" if failures == 0 else "FAIL")
     quit(0 if failures == 0 else 1)
+
+# Exercise the real game phase transition and casualty handling in both modes.
+# Do not run _ready, start AI timers or touch the player's saved files.
+func _test_game_phases(solo_mode: bool) -> void:
+    var game := Game.new()
+    game._setup_controls()
+    game.mode_picker.select(0 if solo_mode else 1)
+    game.new_game()
+    check(game.solo == solo_mode,"requested mode")
+    var occupied := {}
+    for p in game.pieces:
+        var cell := game._pos(p)
+        check(game.bridge.valid(cell) and not occupied.has(cell),"valid unique initial placements")
+        occupied[cell] = true
+    game.pieces.clear()
+    game.bridge.configure(3)
+    for cell in game.bridge.island:
+        game._add_piece("Test unit",0,1,cell)
+    game._add_piece("Connector unit",1,1,game.bridge.connector)
+    game._add_piece("Mainland unit",0,1,Vector2i(15,10))
+    for round_number in range(1,20):
+        var before := game.bridge.remaining().size()
+        for phase in range(3):
+            game.end_turn()
+            check(game.bridge.remaining().size() == before,"no collapse during an incomplete full round")
+        game.end_turn()
+        var expected := before if round_number <= 2 else maxi(0,before-3)
+        check(game.bridge.remaining().size() == expected,"collapse after both factions")
+        check(game.turn_number == round_number+1,"full turn counter")
+        for p in game.pieces:
+            check(game.bridge.valid(game._pos(p)),"all units on abyss eliminated")
+        check(game.pieces.size() == expected+1+(0 if expected == 0 else 1),"exact casualty count including final connector")
+    check(game.pieces.size() == 1 and game.pieces[0].label == "Mainland unit","mainland unit survives final collapse")
+    game.free()
