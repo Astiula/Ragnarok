@@ -1314,7 +1314,8 @@
     "protected_rounds": 2,
     "tiles_per_round": 3,
     "priority": "hex_distance_descending_random_ties",
-    "connector_last": true
+    "connector_last": true,
+    "tie_break": "random among equally distant candidates, prefer preserving connection of surviving cells; never remove a closer cell"
   },
   "notes": [
     "River remains prototype tile terrain until edge-river port.",

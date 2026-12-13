@@ -17,6 +17,11 @@ bool FRagnarokBridgeTest::RunTest(const FString& Parameters){
             for(int32 P=0;P<3;++P){B.Advance();TestEqual(TEXT("partial round"),B.Remaining(),Before);}
             B.Advance();TestEqual(TEXT("full round"),B.Remaining(),R<=2?Before:FMath::Max(0,Before-3));
             TestEqual(TEXT("counter"),B.Round,R+1);
+            if(B.Remaining()>0){
+                TSet<FIntPoint> Seen;TArray<FIntPoint> Queue{B.Connector};Seen.Add(B.Connector);
+                for(int32 I=0;I<Queue.Num();++I)for(auto N:B.Neighbors(Queue[I]))if(B.Island.Contains(N)&&B.Valid(N)&&!Seen.Contains(N)){Seen.Add(N);Queue.Add(N);}
+                TestEqual(TEXT("survivors connected"),Seen.Num(),B.Remaining()+1);
+            }
             TestTrue(TEXT("idempotent collapse"),B.Collapse(R).IsEmpty());
             for(auto A:B.Gone)if(A!=B.Connector)for(auto C:B.Island)if(!B.Gone.Contains(C))TestTrue(TEXT("farthest priority"),B.Distance(A,B.Connector)>=B.Distance(C,B.Connector));
         }

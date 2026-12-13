@@ -2,6 +2,7 @@
 from pathlib import Path
 import json
 from collections import deque
+import random
 data=json.loads((Path(__file__).parent/"board_core.json").read_text())
 main={(q,r) for r,(a,b) in enumerate(data["mainland_bounds"]) for q in range(a,b+1)}
 def neighbors(p):
@@ -23,11 +24,20 @@ for i,v in enumerate(data["variants"]):
     assert not any(n in main for p in island for n in neighbors(p))
     assert reachable(c,main|island|{c})==main|island|{c}
     assert reachable(next(iter(island)),main|island)==island
-    left=set(island)
-    for r in range(1,20):
-        if r<=2:continue
-        removed=set(sorted(left,key=lambda p:(-distance(p,c),p))[:3]);left-=removed
-        assert all(distance(a,c)>=distance(b,c) for a in removed for b in left)
-        if left:assert reachable(c,left|{c})==left|{c}
-    assert not left
-    print("PASS variant",i+1,"49 island tiles, 17 collapse phases")
+    for trial in range(100):
+        rng=random.Random(trial)
+        left=set(island)
+        for r in range(1,20):
+            if r<=2:continue
+            removed=set()
+            for step in range(min(3,len(left))):
+                far=max(distance(p,c) for p in left)
+                candidates=sorted(p for p in left if distance(p,c)==far)
+                rng.shuffle(candidates)
+                chosen=next((p for p in candidates if reachable(c,(left-{p})|{c})==(left-{p})|{c}),None)
+                assert chosen is not None, "No connected farthest candidate"
+                left.remove(chosen);removed.add(chosen)
+            assert all(distance(a,c)>=distance(b,c) for a in removed for b in left)
+            if left:assert reachable(c,left|{c})==left|{c}
+        assert not left
+    print("PASS variant",i+1,"100 seeds, 49 island tiles, 17 collapse phases")

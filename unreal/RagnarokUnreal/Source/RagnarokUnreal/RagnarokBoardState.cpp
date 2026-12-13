@@ -27,10 +27,27 @@ TArray<FIntPoint> FRagnarokBoardState::Collapse(int32 FullRound){
     if(Left.IsEmpty())return Removed;
     Left.Sort([](FIntPoint A,FIntPoint B){return A.Y!=B.Y?A.Y<B.Y:A.X<B.X;});
     for(int32 I=Left.Num()-1;I>0;--I)Left.Swap(I,Random.RandRange(0,I));
-    TMap<FIntPoint,int32> Rank;for(int32 I=0;I<Left.Num();++I)Rank.Add(Left[I],I);
-    Left.Sort([&](FIntPoint A,FIntPoint B){int32 DA=Distance(A,Connector),DB=Distance(B,Connector);return DA!=DB?DA>DB:Rank.FindChecked(A)<Rank.FindChecked(B);});
-    for(int32 I=0;I<FMath::Min(3,Left.Num());++I)Removed.Add(Left[I]);
-    if(Left.Num()<=3)Removed.Add(Connector);
+    // Random order within the current farthest distance. Prefer a tie that keeps
+    // all surviving tiles connected to the single connector. Never remove a closer tile.
+    auto ConnectedWithout=[&](FIntPoint Drop){
+        TSet<FIntPoint> Allowed,Seen;Allowed.Add(Connector);
+        for(auto P:Left)if(P!=Drop)Allowed.Add(P);
+        TArray<FIntPoint> Queue{Connector};Seen.Add(Connector);
+        for(int32 I=0;I<Queue.Num();++I)for(auto N:Neighbors(Queue[I]))if(Allowed.Contains(N)&&!Seen.Contains(N)){Seen.Add(N);Queue.Add(N);}
+        return Seen.Num()==Allowed.Num();
+    };
+    for(int32 Step=0;Step<3&&!Left.IsEmpty();++Step){
+        int32 MaxD=-1;for(auto P:Left)MaxD=FMath::Max(MaxD,Distance(P,Connector));
+        int32 Choice=INDEX_NONE,Fallback=INDEX_NONE;
+        for(int32 I=0;I<Left.Num();++I)if(Distance(Left[I],Connector)==MaxD){
+            if(Fallback==INDEX_NONE)Fallback=I;
+            if(ConnectedWithout(Left[I])){Choice=I;break;}
+        }
+        // For future unvalidated board shapes, distance priority still takes precedence.
+        if(Choice==INDEX_NONE)Choice=Fallback;
+        Removed.Add(Left[Choice]);Left.RemoveAt(Choice);
+    }
+    if(Left.IsEmpty())Removed.Add(Connector);
     for(auto P:Removed)Gone.Add(P);
     int32 Lost=0;
     for(int32 I=Units.Num()-1;I>=0;--I)if(Removed.Contains(Units[I].Cell)){Remove(I);++Lost;}
