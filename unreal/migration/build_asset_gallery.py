@@ -1,7 +1,7 @@
 """Assemble an isolated inspection level using actual imports, not guessed package names.
 Run after import_assets.py and build_demo_level.py. Never replace existing gallery.
 """
-import json, os
+import json, os, runpy
 from pathlib import Path
 import unreal
 root=Path(os.environ["RAGNAROK_SOURCE"]).resolve()
@@ -13,7 +13,8 @@ actors=unreal.get_editor_subsystem(unreal.EditorActorSubsystem)
 dest="/Game/Ragnarok/Maps/AssetGallery"
 if lib.does_asset_exist(dest): raise RuntimeError("Gallery already exists; preserve reviewed map.")
 # Resolve only exact current revision receipt, or original compatible receipt.
-items=[]
+forest=runpy.run_path(str(root/'unreal/migration/nordgran/forest.py'))
+items=[(forest['MESH'],forest['OBJECT'],forest['run'](allow_import=False))]
 for item in manifest["assets"]:
     base=item["source"].replace("/","__")
     candidates=[saved/"receipts"/(base+"__"+item["git_blob"][:12]+".json"),saved/"receipts"/(base+".json")]

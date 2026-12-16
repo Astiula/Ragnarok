@@ -1,5 +1,7 @@
 ## Nordland UE 5.5.2
 
+Use the single four-LOD Nordgran Forest FBX for every spruce in UE, including close-ups, the cinematic, the board and both combat views. Use URagnarokVegetation::GetNordgranForest() or its Blueprint node. The trees import set resolves that same FBX. The current allowlist includes 16 GLBs, with the older Godot spruce excluded. Run python3 unreal/migration/nordgran/check_forest.py to check bindings and source hashes.
+
 See [Nordland setup and remaining checks](nordgran/README_PL.md). This integration candidate merges the published Einheriar revision from ba8d6ac and imports it into a distinct folder. Earlier pin and status notes below are historical. The new playable-map source needs an editor build and PIE verification.
 
 # Unreal Engine 5.5.2 migration — unified main

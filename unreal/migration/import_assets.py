@@ -4,6 +4,7 @@ Imports are staged, never overwrite existing packages, and never certify visual/
 import hashlib
 import json
 import os
+import runpy
 from pathlib import Path
 import struct
 import traceback
@@ -85,10 +86,20 @@ board_groups = {"board", "terrain", "characters", "landmarks"}
 selected = [a for a in manifest["assets"] if requested == "all"
             or requested in (a["source"], Path(a["source"]).stem)
             or (requested=="nordland" and Path(a["source"]).parts[3] in board_groups)]
-if not selected:
+include_spruce = requested in ("trees", "nordland", "all")
+if not selected and not include_spruce:
     raise RuntimeError("No matching import set: " + requested)
 result = {"source_commit":manifest["source_commit"],"engine":unreal.SystemLibrary.get_engine_version(),"requested":requested,"results":[],"status":"running"}
 save(report,result)
+if include_spruce:
+    try:
+        forest = runpy.run_path(str(root / "unreal/migration/nordgran/forest.py"))
+        result["spruce"] = forest["run"]().get_path_name()
+        save(report, result)
+    except Exception:
+        result.update(status="failed", spruce_error=traceback.format_exc())
+        save(report, result)
+        raise
 for item in selected:
     try:
         row = import_one(item)

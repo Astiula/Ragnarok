@@ -1,21 +1,21 @@
 """Nordgran • Unreal Editor 5.5 • Execute Python Script. No map changes."""
 import hashlib
+import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-VARIANT = "Forest"
-FOREST = VARIANT == "Forest"
-TARGET = "Ragnarok/Environment/Trees/Nordgran/" + VARIANT + "_v01"
+TARGET = "Ragnarok/Environment/Trees/Nordgran/Forest_v01"
 DEST = "/Game/" + TARGET
-MESH = "SM_Nordgran_" + VARIANT
-LEAF = "Spray_BCA" if FOREST else "Needle_BC"
-LODS = [MESH + "_LOD" + str(k) + ".fbx" for k in (1, 2, 3)] if FOREST else []
+MESH = "SM_Nordgran_Forest"
+OBJECT = f"{DEST}/{MESH}.{MESH}"
+LEAF = "Spray_BCA"
+LODS = [f"{MESH}_LOD{k}.fbx" for k in (1, 2, 3)]
 
 def check(condition, message):
     if not condition:
         raise RuntimeError("Nordgran | " + message)
 
-def preflight(root):
+def preflight(root, digest=None):
     hashes = {}
     for line in (root / "SHA256.txt").read_text(encoding="utf-8").splitlines():
         h, name = line.split("  ", 1)
@@ -29,6 +29,8 @@ def preflight(root):
             for buf in iter(lambda: f.read(1048576), b""):
                 sha.update(buf)
         check(sha.hexdigest() == hashes[name], "Niezgodna suma pliku " + name)
+        if digest is not None:
+            digest.update(sha.digest())
     return names
 
 def verify_target(project, content, registered):
@@ -36,7 +38,7 @@ def verify_target(project, content, registered):
     check(not registered and not (Path(content)/TARGET).exists(),
           "Folder docelowy już istnieje. Zachowano wszystkie jego pliki. " + DEST)
 
-def run():
+def _import():
     import unreal as ue
     lib = ue.EditorAssetLibrary
     sm = ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
@@ -46,7 +48,6 @@ def run():
     verify_target(ue.Paths.get_project_file_path(),
                   ue.Paths.convert_relative_path_to_full(ue.Paths.project_content_dir()),
                   lib.does_directory_exist(DEST))
-    preflight(ROOT)
     check(sm is not None, "Brak StaticMeshEditorSubsystem.")
     check(lib.make_directory(DEST), "Nie można utworzyć " + DEST)
 
@@ -119,6 +120,7 @@ def run():
               generate_lightmap_u_vs=False, build_nanite=False, import_mesh_lo_ds=False,
               normal_import_method=ue.FBXNormalImportMethod.FBXNIM_IMPORT_NORMALS)
     mesh = load(MESH+".fbx", ue.StaticMesh, options)
+    check(mesh.get_path_name() == OBJECT, "Nieoczekiwana ścieżka FBX " + mesh.get_path_name())
     height = 2.0 * mesh.get_bounds().box_extent.z
     check(1310 < height < 1340, "Nieprawidłowa wysokość w cm " + str(height))
     check(sm.get_simple_collision_count(mesh) == 1, "Sprawdź import kolizji UCX.")
@@ -128,14 +130,14 @@ def run():
         for index, slot in enumerate(mesh.get_editor_property("static_materials")):
             names = [str(slot.get_editor_property(key)).lower() for key in
                      ("material_slot_name", "imported_material_slot_name")]
-            for key in ("bark", "sprays" if FOREST else "needles"):
+            for key in ("bark", "sprays"):
                 if any("nordgran_"+key in n for n in names):
                     result[key] = index
         check(len(set(result.values()))==2, "Sprawdź nazwy slotów materiałów.")
         return result
     mapping = slots()
     bark = material("M_Nordgran_Bark", texture("Bark_BC"), texture("Bark_N_DX", True))
-    crown = material("M_Nordgran_"+("Sprays" if FOREST else "Needles"), texture(LEAF), masked=FOREST)
+    crown = material("M_Nordgran_Sprays", texture(LEAF), masked=True)
     for key, index in mapping.items():
         mesh.set_material(index, bark if key=="bark" else crown)
     save(mesh)
@@ -149,6 +151,49 @@ def run():
     ue.log("NORDGRAN_IMPORT_OK | %s | %.1f cm | LOD %d | UCX 1 | sprawdź wygląd w edytorze" %
            (mesh.get_path_name(), height, sm.get_lod_count(mesh)))
 
+    return mesh
+
+
+def validate(ue, mesh):
+    check(isinstance(mesh, ue.StaticMesh) and mesh.get_path_name() == OBJECT,
+          "Oczekiwano " + OBJECT)
+    sm = ue.get_editor_subsystem(ue.StaticMeshEditorSubsystem)
+    check(sm.get_lod_count(mesh) == 4 and sm.get_simple_collision_count(mesh) == 1,
+          "Nieprawidłowa liczba LOD lub kolizji")
+    slots = mesh.get_editor_property("static_materials")
+    paths = {m.get_editor_property("material_interface").get_path_name() for m in slots
+             if m.get_editor_property("material_interface")}
+    check(len(slots) == 2 and paths == {f"{DEST}/{n}.{n}" for n in
+          ("M_Nordgran_Bark", "M_Nordgran_Sprays")}, "Inne materiały świerka")
+    return mesh
+
+def run(allow_import=True):
+    """Reuse a checked import for the board, gallery, cinematic or any other level."""
+    import unreal as ue
+    lib = ue.EditorAssetLibrary
+    check(Path(ue.Paths.get_project_file_path()).name == "RagnarokUnreal.uproject",
+          "Otwórz projekt RagnarokUnreal.")
+    digest = hashlib.sha256()
+    preflight(ROOT, digest)
+    saved = Path(ue.Paths.convert_relative_path_to_full(ue.Paths.project_saved_dir())) / "Migration"
+    receipt = saved / "nordgran-forest.json"
+    expected = {"path": OBJECT, "source_sha256": digest.hexdigest()}
+    if receipt.exists():
+        check(json.loads(receipt.read_text()) == expected, "Niezgodny zapis importu Forest")
+        return validate(ue, lib.load_asset(OBJECT))
+    if lib.does_asset_exist(OBJECT):
+        # Older Nordland checkouts recorded the tree in the board report only.
+        old = saved / "nordland.json"
+        row = json.loads(old.read_text()).get("tree", {}) if old.is_file() else {}
+        check(row == {"path":OBJECT, "digest":hashlib.sha256((ROOT/"SHA256.txt").read_bytes()).hexdigest()},
+              "Istniejący świerk nie ma potwierdzonego pochodzenia")
+        mesh = validate(ue, lib.load_asset(OBJECT))
+    else:
+        check(allow_import, "Najpierw zaimportuj Nordgran Forest")
+        mesh = validate(ue, _import())
+    saved.mkdir(parents=True, exist_ok=True)
+    with receipt.open("x", encoding="utf-8") as file:
+        json.dump(expected, file, indent=2)
     return mesh
 
 if __name__ == "__main__":

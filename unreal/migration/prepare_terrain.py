@@ -2,7 +2,7 @@
 Offline preparation only. No engine import, no final visual or collision acceptance.
 Each adjacent hex shares boundary vertices; no geometry spans an abyss cell.
 """
-import argparse,json,math,random
+import argparse,json,math,random,runpy
 from pathlib import Path
 p=argparse.ArgumentParser()
 p.add_argument("--out",type=Path,required=True)
@@ -50,11 +50,12 @@ with (out/"mainland.obj").open("w") as f:
     for x,y,z in verts:f.write(f"v {x/100:.6f} {y/100:.6f} {z/100:.6f}\n")
     for i,j,k in faces:f.write(f"f {i} {j} {k}\n")
 rng=random.Random(301219)
+spruce=runpy.run_path(str(Path(__file__).parent/'nordgran/forest.py'))['OBJECT']
 placements=[]
 for q,r in sorted(cells):
     t=terrain(q,r)
     if t not in ("F","M"):continue
     x,y=center(q,r);x+=rng.uniform(-45,45);y+=rng.uniform(-45,45)
-    placements.append({"asset":"trees" if t=="F" else "rocks","cell":[q,r],"position_cm":[x,y,height(x,y)],"yaw_deg":rng.randrange(360),"scale":round(rng.uniform(.8,1.15),3)})
+    placements.append({"asset":spruce if t=="F" else "rocks","cell":[q,r],"position_cm":[x,y,height(x,y)],"yaw_deg":rng.randrange(360),"scale":round(rng.uniform(.15,.243) if t=="F" else rng.uniform(.8,1.15),3)})
 (out/"placement-plan.json").write_text(json.dumps({"status":"working_plan_unvalidated","coordinate_system":"UE cm Z-up","mainland_cells":len(cells),"ridge_regions":len(groups),"variants":data["variants"],"placements":placements,"limitations":["low-resolution blockout mesh, needs sculpted detail and UV/materials","collision and navigation are separate","forest/rock placement requires reviewed asset bindings","bridge surfaces remain runtime-generated"]},indent=2))
 print(f"Prepared {len(cells)} mainland hexes, {len(groups)} connected mountain regions, {len(placements)} placement candidates.")

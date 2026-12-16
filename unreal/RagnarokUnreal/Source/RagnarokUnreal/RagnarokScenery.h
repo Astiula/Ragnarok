@@ -1,6 +1,7 @@
 #pragma once
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
+#include "Kismet/BlueprintFunctionLibrary.h"
 #include "RagnarokScenery.generated.h"
 
 class UInstancedStaticMeshComponent;
@@ -9,6 +10,16 @@ class USkeletalMesh;
 class UStaticMesh;
 class UAnimSequence;
 struct FRagnarokBoardState;
+
+// All camera modes and cinematics share the board's four-LOD spruce.
+UCLASS()
+class RAGNAROKUNREAL_API URagnarokVegetation : public UBlueprintFunctionLibrary
+{
+    GENERATED_BODY()
+public:
+    UFUNCTION(BlueprintCallable, Category="Ragnarok|Environment")
+    static UStaticMesh* GetNordgranForest();
+};
 
 // Present only in the opt-in board level. Serialized references are discoverable by the cooker.
 UCLASS()

@@ -29,7 +29,7 @@ def verify():
         require(sha==item['git_blob'] and len(data)==item['bytes'],str(path))
         selected[path.stem] = item
         del data
-    require(set(selected)==set('rocks trees dwalin einheriar walkirie die counter loki_prison loki_chains'.split()),'allowlist')
+    require(set(selected)==set('rocks dwalin einheriar walkirie die counter loki_prison loki_chains'.split()),'allowlist')
     return selected
 
 def pick(names, tokens):
@@ -108,7 +108,8 @@ def build():
         prev=dict(os.environ)
         try:
             os.environ.update(RAGNAROK_SOURCE=str(HERE.parents[2]),RAGNAROK_IMPORT_SET='nordland')
-            rows=runpy.run_path(str(HERE.parent/'import_assets.py'))['result']['results']
+            batch=runpy.run_path(str(HERE.parent/'import_assets.py'))['result']
+            rows=batch['results']
         finally:
             for k in ['RAGNAROK_SOURCE','RAGNAROK_IMPORT_SET']:
                 if k in prev:os.environ[k]=prev[k]
@@ -119,7 +120,7 @@ def build():
             require(all(p.startswith(selected[key]['destination']+'/') for p in row['packages']),key)
             results[key]=row
         require(set(results)==set(selected),'receipt set')
-        return results
+        return results, batch["spruce"]
     def ground():
         require(not lib.does_directory_exist(LAND),'inspect previous terrain import')
         opts=setting(ue.FbxImportUI(),automated_import_should_detect_type=False,
@@ -153,11 +154,14 @@ def build():
                 state[key]={'path':obj.get_path_name(),'digest':stamp}
                 record()
             return obj
-        spruce=component('tree',forest['DEST'],forest['run'])
         land=component('ground',LAND,ground)
         bounds=land.get_bounds()
         yaw,sx,sy=orientation(bounds.box_extent*2.0,bounds.origin)
-        results=glbs()
+        results,tree_path=glbs()
+        require(tree_path==forest['OBJECT'],'unexpected spruce')
+        spruce=forest['validate'](ue, lib.load_asset(tree_path))
+        state['tree']={'path':tree_path,'digest':hashlib.sha256((HERE/'SHA256.txt').read_bytes()).hexdigest()}
+        record()
         def entries(key,kind):
             return [p for p,cls in results[key]['classes'].items() if cls==kind]
         def model(key):

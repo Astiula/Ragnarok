@@ -6,6 +6,18 @@
 #include "Engine/SkeletalMesh.h"
 #include "Animation/AnimSequence.h"
 
+UStaticMesh* URagnarokVegetation::GetNordgranForest()
+{
+    static const TCHAR* const Path = TEXT("/Game/Ragnarok/Environment/Trees/Nordgran/Forest_v01/SM_Nordgran_Forest.SM_Nordgran_Forest");
+    UStaticMesh* Model = LoadObject<UStaticMesh>(nullptr, Path);
+    if (!Model || Model->GetPathName() != Path)
+    {
+        UE_LOG(LogTemp, Error, TEXT("Missing canonical Nordgran Forest mesh: %s"), Path);
+        return nullptr;
+    }
+    return Model;
+}
+
 ARagnarokScenery::ARagnarokScenery()
 {
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Origin")));
@@ -37,6 +49,8 @@ void ARagnarokScenery::SyncBoard(const FRagnarokBoardState& State)
     {
         Forest->ClearInstances();
         Stones->ClearInstances();
+        // Keep the serialized reference for cooking, but never render a per-level override.
+        if (!bPopulated) Spruce=URagnarokVegetation::GetNordgranForest();
         Forest->SetStaticMesh(Spruce.Get());
         Stones->SetStaticMesh(Outcrop.Get());
         TArray<FTransform> Trees, Rocks;
