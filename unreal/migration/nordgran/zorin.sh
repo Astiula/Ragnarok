@@ -22,17 +22,41 @@ if pgrep -u "$UID" -f '(^|/)([U]nrealEditor(-Cmd)?|[b]lender|[g]odot[^ /]*|[p]ro
     stop "Wykryto równoległą pracę. Nie zamknięto żadnego procesu."
 fi
 cd "$root"
+python3 "$here/check_forest.py"
 python3 "$here/check_nordland.py"
 python3 "$here/../check_board_core.py"
-[[ "${1:-}" != --check ]] || exit 0
 guard=(bwrap --die-with-parent --bind / / --dev-bind /dev /dev --ro-bind "$disk/UnrealEngine" "$disk/UnrealEngine")
 "${guard[@]}" /bin/true || stop "Nie można zabezpieczyć katalogu UE"
 mkdir -p "$project/Saved/Migration"
 log="$project/Saved/Migration/run-$(date +%Y%m%d-%H%M%S)-$$"
 map="$project/Content/Ragnarok/Maps/Nordland.umap"
 report="$project/Saved/Migration/nordland.json"
+# UE 5.5.2 setup always tries to chmod its bundled .NET host. Inside the
+# build namespace only, point that one file at a private, disposable copy.
+build_editor() (
+    set -euo pipefail
+    local host="$engine/Binaries/ThirdParty/DotNet/8.0.300/linux-x64/dotnet"
+    local work
+    [[ -f "$host" && -r "$host" && ! -L "$host" ]] || stop "Brak pliku .NET UE 5.5.2 w $host"
+    work=$(mktemp -d "$project/Saved/Migration/dotnet.XXXXXXXX")
+    trap 'rm -f -- "$work/dotnet"; rmdir -- "$work"' EXIT
+    install -m 700 -- "$host" "$work/dotnet"
+    local -a isolated=("${guard[@]}" --bind "$work/dotnet" "$host")
+    "${isolated[@]}" bash -ec '
+        [[ "$1" -ef "$2" && -w "$1" && -x "$1" && ! -w "$3" ]]
+    ' _ "$host" "$work/dotnet" "$engine" || stop "Nie można odizolować programu dotnet"
+    echo "UE 5.5.2 chroniony. Kompilator używa tymczasowej kopii dotnet."
+    if [[ "${1:-}" == --check ]]; then
+        exit 0
+    fi
+    "${isolated[@]}" bash "$build" RagnarokUnrealEditor Linux Development -Project="$uproject" -NoEngineChanges -MaxParallelActions=1 -NoHotReloadFromIDE
+)
+if [[ "${1:-}" == --check ]]; then
+    build_editor --check
+    exit 0
+fi
 if [[ ! -s "$map" ]]; then
-    "${guard[@]}" bash "$build" RagnarokUnrealEditor Linux Development -Project="$uproject" -NoEngineChanges -MaxParallelActions=1 -NoHotReloadFromIDE 2>&1 | tee "$log-build.log"
+    build_editor 2>&1 | tee "$log-build.log"
     "${guard[@]}" "$editor" "$uproject" /Engine/Maps/Entry -ExecutePythonScript="$here/build_nordland.py" -unattended -nop4 -NoSound -nosplash -NoLiveCoding -abslog="$log-import.log"
 fi
 [[ -s "$map" && -s "$report" ]] || stop "Import nieukończony. Zobacz $log-import.log"
