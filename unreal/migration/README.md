@@ -1,3 +1,7 @@
+## Nordland UE 5.5.2
+
+See [Nordland setup and remaining checks](nordgran/README_PL.md). This integration candidate merges the published Einheriar revision from ba8d6ac and imports it into a distinct folder. Earlier pin and status notes below are historical. The new playable-map source needs an editor build and PIE verification.
+
 # Unreal Engine 5.5.2 migration — unified main
 Main is the sole active development line. It includes the newest 120-second Godot cinematic intro from af9952dcf39e080b0b4e4fd936e99d5b3cd5bfd4, the existing verified art and historical source receipts, the character anatomy repair queue, the exact 30×30 prototype board, and this Unreal bootstrap. Old feature refs are preserved as archival references; do not develop separate copies.
 Godot/Blender/Procedura production continues under its existing single-worker supervisor. Do not start another expensive process alongside it. Work on Unreal in an isolated checkout of main. The Godot project remains the reference until Unreal tests and gameplay parity pass. Unreal assets and the cinematic have NOT been ported or validated yet.

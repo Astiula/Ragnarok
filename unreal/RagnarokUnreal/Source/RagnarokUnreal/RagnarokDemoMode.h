@@ -14,7 +14,7 @@ struct FRagnarokSavedUnit {
     UPROPERTY(SaveGame) FString Name;
     UPROPERTY(SaveGame) int32 Side=0;
     UPROPERTY(SaveGame) int32 Power=0;
-    UPROPERTY(SaveGame) FIntPoint Cell;
+    UPROPERTY(SaveGame) FIntPoint Cell=FIntPoint(0,0);
     UPROPERTY(SaveGame) bool Acted=false;
 };
 

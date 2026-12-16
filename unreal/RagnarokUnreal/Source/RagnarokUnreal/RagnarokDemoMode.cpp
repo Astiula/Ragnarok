@@ -1,4 +1,5 @@
 #include "RagnarokDemoMode.h"
+#include "RagnarokScenery.h"
 #include "ProceduralMeshComponent.h"
 #include "Camera/CameraActor.h"
 #include "Camera/CameraComponent.h"
@@ -43,7 +44,7 @@ void ARagnarokBoardDemo::BeginPlay(){
     auto* PC=GetWorld()->GetFirstPlayerController();
     if(PC){
         const FVector Mid=FRagnarokBoardState::Center({15,15});
-        auto* Camera=GetWorld()->SpawnActor<ACameraActor>(Mid+FVector(0,0,11000),FRotator(-90,0,0));
+        auto* Camera=GetWorld()->SpawnActor<ACameraActor>(Mid+FVector(0,0,11000),FRotator(-90,UGameplayStatics::GetActorOfClass(this,ARagnarokScenery::StaticClass()) ? -90 : 0,0));
         if(Camera){auto* C=Camera->GetCameraComponent();C->SetProjectionMode(ECameraProjectionMode::Orthographic);C->SetOrthoWidth(14500.f);PC->SetViewTarget(Camera);}
         PC->bShowMouseCursor=true;PC->SetInputMode(FInputModeGameAndUI());
     }
@@ -79,18 +80,23 @@ void ARagnarokBoardDemo::Tick(float Dt){
     else if(PC->WasInputKeyJustPressed(EKeys::LeftMouseButton))Click(PickCell());
 }
 void ARagnarokBoardDemo::Rebuild(){
+    auto* Art=Cast<ARagnarokScenery>(UGameplayStatics::GetActorOfClass(this,ARagnarokScenery::StaticClass()));
+    if (Art && !Art->Ready()) Art=nullptr;
+    if (Art) Art->SyncBoard(State);
+    auto Surface=[Art](FIntPoint P){ return Art ? Art->Top(P) : 0.f; };
     FMeshBuilder Board,Markers;constexpr float R=FRagnarokBoardState::Radius;
     for(int32 Y=0;Y<30;++Y)for(int32 X=0;X<30;++X){
         FIntPoint P(X,Y);if(!State.Valid(P))continue;
-        FVector C=FRagnarokBoardState::Center(P);Board.Hex(C,R-1,TileColor(State.Terrain(P)));Board.Rim(C+FVector(0,0,1),R-1,3,FLinearColor(.025,.035,.04));
+        FVector C=FRagnarokBoardState::Center(P);if(!Art || !State.Mainland(P)) Board.Hex(C,R-1,TileColor(State.Terrain(P)));
+        Board.Rim(C+FVector(0,0,Surface(P)+1),R-1,3,FLinearColor(.025,.035,.04));
     }
     if(State.Units.IsValidIndex(Selected)){
-        Markers.Rim(FRagnarokBoardState::Center(State.Units[Selected].Cell,5),R-4,9,FLinearColor(.02,.85,1));
-        for(auto P:State.Moves(Selected))Markers.Rim(FRagnarokBoardState::Center(P,5),R-8,5,FLinearColor(.02,.35,.55));
-        for(int32 I=0;I<State.Units.Num();++I)if(State.CanAttack(Selected,I))Markers.Rim(FRagnarokBoardState::Center(State.Units[I].Cell,5),R-5,8,FLinearColor(1,.03,.02));
+        Markers.Rim(FRagnarokBoardState::Center(State.Units[Selected].Cell,5+Surface(State.Units[Selected].Cell)),R-4,9,FLinearColor(.02,.85,1));
+        for(auto P:State.Moves(Selected))Markers.Rim(FRagnarokBoardState::Center(P,5+Surface(P)),R-8,5,FLinearColor(.02,.35,.55));
+        for(int32 I=0;I<State.Units.Num();++I)if(State.CanAttack(Selected,I))Markers.Rim(FRagnarokBoardState::Center(State.Units[I].Cell,5+Surface(State.Units[I].Cell)),R-5,8,FLinearColor(1,.03,.02));
     }
     for(const auto& U:State.Units){
-        FVector C=FRagnarokBoardState::Center(U.Cell,9);
+        FVector C=FRagnarokBoardState::Center(U.Cell,9+(Art ? Art->Seat(U.Cell) : 0.f));
         Markers.Hex(C,83,U.Side==0?FLinearColor(.04,.42,.9):U.Side==1?FLinearColor(.95,.65,.06):FLinearColor(.55,.2,.7));
         Markers.Rim(C+FVector(0,0,1),83,6,U.Acted?FLinearColor(.12,.12,.12):FLinearColor(.85,.85,.85));
     }

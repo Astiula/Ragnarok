@@ -1,0 +1,32 @@
+00:00.295  blend            | Read blend: "/home/kondar/Viking-Gods/asset_sources/characters/einheriar/einheriar.blend"
+ANATOMY vertices=19327 max_delta_m=0.022613
+ANATOMY landmark original_m corrected_m
+neck_base_lateral (0.069, -0.007, 1.483) (0.077625, -0.007, 1.489)
+throat_reference (0, 0.048, 1.52) (0.0, 0.043657, 1.51967)
+nape_reference (0, -0.052, 1.551) (0.0, -0.056991, 1.546003)
+shoulder_reference (0.191, 0, 1.445) (0.191, -0.0, 1.445)
+jaw_reference (0, 0.075, 1.551) (0.0, 0.07078, 1.546003)
+skull_top (0, 0.008, 1.798875331878662) (0.0, 0.008, 1.793875)
+EINHERIAR_LOD_BUILD tier=1 triangles=19500
+EINHERIAR_LOD_BUILD tier=2 triangles=5848
+EINHERIAR_LOD_BUILD tier=3 triangles=1437
+EINHERIAR_LOD_BUILD tier=4 triangles=286
+Info: Saved as "einheriar.blend"
+INFO Draco is available, use library at /home/kondar/opt/blender/lib/libbf_intern_draco_bridge.so
+INFO MeshOptimizer is available, use library at /home/kondar/opt/blender/lib/libbf_intern_meshopt_bridge.so
+12:29:20 | INFO: Starting glTF 2.0 export
+12:29:20 | INFO: Extracting primitive: EinheriarBody
+12:29:21 | INFO: Primitives created: 14
+12:29:21 | INFO: Extracting primitive: EinheriarLOD1.001
+12:29:21 | INFO: Primitives created: 14
+12:29:21 | INFO: Extracting primitive: EinheriarLOD2.001
+12:29:21 | INFO: Primitives created: 14
+12:29:21 | INFO: Extracting primitive: EinheriarLOD3.001
+12:29:21 | INFO: Primitives created: 14
+12:29:21 | INFO: Extracting primitive: EinheriarFarSilhouette.001
+12:29:21 | INFO: Primitives created: 7
+12:29:22 | INFO: Finished glTF 2.0 export in 2.113924980163574 s
+
+Blender 5.3.0 (hash 02f0899d78e3 built 2026-11-10 01:31:18)
+
+Blender quit

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_commit": "3a57cc5084b6e7ab5acc90d905f50a0b251772fe",
+  "source_commit": "ba8d6acbc4e90f94c5c2c2e6e69dc885709f3046",
   "assets": [
     {
       "source": "assets/packs/default/animations/humanoid_rig/humanoid_rig.glb",
@@ -32,9 +32,9 @@
     },
     {
       "source": "assets/packs/default/characters/einheriar/einheriar.glb",
-      "git_blob": "e5befaeb278267452e5df98ee06d523332e9c328",
-      "bytes": 23108304,
-      "destination": "/Game/Ragnarok/characters/einheriar/einheriar",
+      "git_blob": "e67f1c71c403ba993b73d5bddf3a900bf3f9210c",
+      "bytes": 23130120,
+      "destination": "/Game/Ragnarok/characters/einheriar/einheriar_rev_e67f1c71c403",
       "kind": "skeletal"
     },
     {
@@ -126,7 +126,7 @@
     "Legacy mjolnir_v5.glb excluded; primary runtime GLB selected.",
     "Helmet: accepted tar.gz source requires inspection/export; no regeneration.",
     "Ability markers: Godot shader/scene requires Unreal reconstruction.",
-    "Einheriar refinement approved locally but not yet published at pinned revision; use published version only.",
+    "Published Einheriar anatomy_v1 only. Nape exception is specific to this revision. Unreal review is still required.",
     "Changed assets import into separate revision paths; never overwrite existing packages."
   ]
 }

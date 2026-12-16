@@ -14,7 +14,7 @@ project = Path(unreal.Paths.project_dir()).resolve()
 manifest = json.loads((root / "unreal/migration/assets.json").read_text())
 out = project / "Saved" / "Migration"
 out.mkdir(parents=True, exist_ok=True)
-report = out / "import-report.json"
+report = out / ("nordland-import.json" if os.getenv("RAGNAROK_IMPORT_SET")=="nordland" else "import-report.json")
 receipts = out / "receipts"
 receipts.mkdir(exist_ok=True)
 tools = unreal.AssetToolsHelpers.get_asset_tools()
@@ -51,7 +51,7 @@ def import_one(item):
     if existing:
         if receipt.is_file() or legacy_receipt.is_file():
             old = json.loads((receipt if receipt.is_file() else legacy_receipt).read_text())
-            if old.get("sha256") == digest and sorted(old.get("packages", [])) == existing and all(lib.load_asset(p) for p in existing):
+            if old.get("source")==item["source"] and old.get("sha256") == digest and sorted(old.get("packages", [])) == existing and all(lib.load_asset(p) for p in existing):
                 return dict(old, status="already_imported")
         raise RuntimeError("Destination contains unverified assets: " + dest)
     task = unreal.AssetImportTask()
@@ -81,7 +81,10 @@ def import_one(item):
     save(receipt,result)
     return result
 
-selected = [a for a in manifest["assets"] if requested == "all" or requested in (a["source"], Path(a["source"]).stem)]
+board_groups = {"board", "terrain", "characters", "landmarks"}
+selected = [a for a in manifest["assets"] if requested == "all"
+            or requested in (a["source"], Path(a["source"]).stem)
+            or (requested=="nordland" and Path(a["source"]).parts[3] in board_groups)]
 if not selected:
     raise RuntimeError("No matching import set: " + requested)
 result = {"source_commit":manifest["source_commit"],"engine":unreal.SystemLibrary.get_engine_version(),"requested":requested,"results":[],"status":"running"}
