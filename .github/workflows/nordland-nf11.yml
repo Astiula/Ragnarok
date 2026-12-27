@@ -1,0 +1,45 @@
+name: Nordland NF11 UE 5.5 Shipping
+on:
+  push:
+    branches: [codex/nordland-nf11]
+    paths: ['.github/workflows/nordland-nf11.yml', 'ci/nordland-nf11.trigger']
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: nordland-nf11
+  cancel-in-progress: false
+
+# Use isolated, dedicated machines only. No PRs, no checkout, no project files
+# or compiled game in public Actions artifacts. Private build logs stay local.
+# Enable each job only after provisioning the matching runner and its local
+# NORD_BUILDER (absolute path to the Python file), NORD_PROJECT and UE_ENGINE.
+jobs:
+  windows:
+    if: github.actor == github.repository_owner && vars.NORD_WINDOWS_READY == '1'
+    runs-on: [self-hosted, Windows, nordland-ue55]
+    timeout-minutes: 300
+    steps:
+      - name: Build and verify Windows Shipping
+        shell: powershell
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($n in 'NORD_BUILDER','NORD_PROJECT','UE_ENGINE') {
+            $p = [Environment]::GetEnvironmentVariable($n)
+            if (!$p -or ![IO.Path]::IsPathRooted($p) -or !(Test-Path -LiteralPath $p)) { throw "Missing $n" }
+          }
+          $log = Join-Path $env:RUNNER_TEMP "NF11-$env:GITHUB_RUN_ID.log"
+          & python -I $env:NORD_BUILDER --platform Win64 --projekt $env:NORD_PROJECT --silnik $env:UE_ENGINE *> $log
+          if ($LASTEXITCODE -ne 0) { throw 'Shipping failed. Check the private runner log.' }
+          'Windows Shipping verified locally. See Saved/last-Win64.txt.' >> $env:GITHUB_STEP_SUMMARY
+  macos:
+    if: github.actor == github.repository_owner && vars.NORD_MAC_READY == '1'
+    runs-on: [self-hosted, macOS, nordland-ue55]
+    timeout-minutes: 300
+    steps:
+      - name: Build and verify macOS Shipping
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "${NORD_BUILDER:-}" = /* && -f "$NORD_BUILDER" && "${NORD_PROJECT:-}" = /* && -d "$NORD_PROJECT" && "${UE_ENGINE:-}" = /* && -d "$UE_ENGINE" ]]
+          python3 -I "$NORD_BUILDER" --platform Mac --projekt "$NORD_PROJECT" --silnik "$UE_ENGINE" > "$RUNNER_TEMP/NF11-$GITHUB_RUN_ID.log" 2>&1
+          echo 'macOS Shipping verified locally. See Saved/last-Mac.txt.' >> "$GITHUB_STEP_SUMMARY"
