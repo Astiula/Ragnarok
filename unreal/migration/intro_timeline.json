@@ -1,0 +1,82 @@
+{
+  "source_commit": "3a57cc5084b6e7ab5acc90d905f50a0b251772fe",
+  "status": "timing and captions port only; no rendered UE cinematic",
+  "duration_seconds": 120,
+  "chapter_seconds": [
+    20,
+    16,
+    20,
+    24,
+    20,
+    20
+  ],
+  "shot_start_source": "scripts/intro_story.gd::STARTS",
+  "captions": [
+    "Przed narodzinami świata istniała otchłań Ginnungagap.",
+    "Z Niflheimu ku otchłani płynęły lodowate wody Élivágar.",
+    "Z Muspelheimu nadciągał żar zdolny roztopić pradawny lód.",
+    "Gdy spotkały się mróz i żar, w topniejącym lodzie przebudziło się życie.",
+    "Z odwilży wyłonił się Ymir, najdawniejszy z olbrzymów.",
+    "Od Ymira wywodził się ród olbrzymów mrozu.",
+    "Mleko pierwotnej krowy Audhumli podtrzymywało życie Ymira.",
+    "Liżąc słony lód, Audhumla odsłoniła Búriego, przodka bogów.",
+    "Wnukowie Búriego — Odyn, Wili i We — położyli kres życiu Ymira.",
+    "Kości pokonanego olbrzyma dały początek górom.",
+    "Z ciała Ymira bogowie ukształtowali ziemię.",
+    "Krew dała początek wodom, a czaszka stała się sklepieniem nieba.",
+    "Asowie obrali Asgard za swoją siedzibę.",
+    "Bifröst otworzył drogę między światem ludzi a siedzibą bogów.",
+    "W Walhalli Einherjar przygotowywali się na ostatnią bitwę.",
+    "Yggdrasil, drzewo świata, rozpościerał konary nad dziewięcioma krainami.",
+    "Po śmierci Baldra bogowie uwięzili Lokiego.",
+    "Skrępowany Loki nie mógł uciec przed swym losem.",
+    "W pradawnej opowieści Sigyn chroniła go przed jadem węża.",
+    "Więzy pękają. Fenrir i Jörmungandr, potomstwo Lokiego, zwiastują zagładę.",
+    "Brzmi Gjallarhorn Heimdalla. Wojownicy Odyna stają do walki.",
+    "Thrym gromadzi olbrzymów mrozu. Z północy nadciąga jego armia.",
+    "Surtr niesie z Muspelheimu ogień, który strawi dawny świat.",
+    "Nadchodzi Ragnarök. Bogowie stają do walki z losem, a za kresem świata czeka nowy początek."
+  ],
+  "notes": [
+    "Sequencer, Niagara, actual animation, camera, shaders, audio and render parity remain pending.",
+    "Preserve source attribution docs/licenses/intro-shaders-MIT.txt."
+  ],
+  "shot_starts": [
+    [
+      0,
+      5,
+      10,
+      15
+    ],
+    [
+      0,
+      4,
+      8,
+      12
+    ],
+    [
+      0,
+      4,
+      10,
+      15
+    ],
+    [
+      0,
+      6,
+      12,
+      17
+    ],
+    [
+      0,
+      4,
+      8,
+      12
+    ],
+    [
+      0,
+      4,
+      8,
+      12
+    ]
+  ]
+}

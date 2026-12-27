@@ -23,6 +23,17 @@
     {
       "Name": "Niagara",
       "Enabled": true
+    },
+    {
+      "Name": "ProceduralMeshComponent",
+      "Enabled": true
+    }
+  ],
+  "Modules": [
+    {
+      "Name": "RagnarokUnreal",
+      "Type": "Runtime",
+      "LoadingPhase": "Default"
     }
   ]
 }

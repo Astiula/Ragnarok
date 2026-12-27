@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "source_commit": "98bd413b55148ed45ee3aff31573fb49b245c24c",
+  "source_commit": "3a57cc5084b6e7ab5acc90d905f50a0b251772fe",
   "assets": [
     {
       "source": "assets/packs/default/animations/humanoid_rig/humanoid_rig.glb",
@@ -25,9 +25,9 @@
     },
     {
       "source": "assets/packs/default/characters/dwalin/dwalin.glb",
-      "git_blob": "5b9eae02d5f2173ef0dfc6898db92a56939fa1f6",
-      "bytes": 21505172,
-      "destination": "/Game/Ragnarok/characters/dwalin/dwalin",
+      "git_blob": "fd755db883ef364e934df666ae6eb691adb900cc",
+      "bytes": 21500968,
+      "destination": "/Game/Ragnarok/characters/dwalin/dwalin_rev_fd755db883ef",
       "kind": "skeletal"
     },
     {
@@ -125,6 +125,8 @@
   "exceptions": [
     "Legacy mjolnir_v5.glb excluded; primary runtime GLB selected.",
     "Helmet: accepted tar.gz source requires inspection/export; no regeneration.",
-    "Ability markers: Godot shader/scene requires Unreal reconstruction."
+    "Ability markers: Godot shader/scene requires Unreal reconstruction.",
+    "Einheriar refinement approved locally but not yet published at pinned revision; use published version only.",
+    "Changed assets import into separate revision paths; never overwrite existing packages."
   ]
 }

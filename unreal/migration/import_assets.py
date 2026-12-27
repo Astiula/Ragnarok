@@ -45,11 +45,12 @@ def import_one(item):
     digest = hashlib.sha256(data).hexdigest()
     del data
     dest = item["destination"]
-    receipt = receipts / (item["source"].replace("/", "__") + ".json")
+    legacy_receipt = receipts / (item["source"].replace("/", "__") + ".json")
+    receipt = receipts / (item["source"].replace("/", "__") + "__" + blob[:12] + ".json")
     existing = inventory(dest)
     if existing:
-        if receipt.is_file():
-            old = json.loads(receipt.read_text())
+        if receipt.is_file() or legacy_receipt.is_file():
+            old = json.loads((receipt if receipt.is_file() else legacy_receipt).read_text())
             if old.get("sha256") == digest and sorted(old.get("packages", [])) == existing and all(lib.load_asset(p) for p in existing):
                 return dict(old, status="already_imported")
         raise RuntimeError("Destination contains unverified assets: " + dest)
